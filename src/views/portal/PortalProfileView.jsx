@@ -5,7 +5,10 @@ import { store } from '@/services/store/StoreService.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
-import { FIELD, LABEL, PanelCard, SpecList, PanelButton } from '@components/panel/PanelUI.jsx';
+import { FIELD, LABEL } from '@constants/panel/PanelConstants.js';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { SpecList } from '@components/panel/SpecList.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 
 function Flash({ show, children }) {
   if (!show) return null;

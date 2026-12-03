@@ -9,7 +9,9 @@ import { buildFileRecords, formatBytes, isImageType } from '@utils/files/FileUti
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import UploadDrop from '@components/panel/UploadDrop.jsx';
-import { AREA, FIELD, LABEL, PanelCard, PanelButton } from '@components/panel/PanelUI.jsx';
+import { AREA, FIELD, LABEL } from '@constants/panel/PanelConstants.js';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 
 export default function NewOrderView() {
   const { user } = useAuth();

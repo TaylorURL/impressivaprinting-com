@@ -15,16 +15,14 @@ import ArtworkTile from '@components/panel/ArtworkTile.jsx';
 import NoteComposer from '@components/panel/NoteComposer.jsx';
 import OrderActions from '@components/panel/OrderActions.jsx';
 import UploadDrop from '@components/panel/UploadDrop.jsx';
-import {
-  EmptyState,
-  LABEL,
-  PanelCard,
-  PanelError,
-  PanelLoading,
-  SpecList,
-  StatusChip,
-  PanelButton,
-} from '@components/panel/PanelUI.jsx';
+import { LABEL } from '@constants/panel/PanelConstants.js';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
+import { SpecList } from '@components/panel/SpecList.jsx';
+import { StatusChip } from '@components/panel/StatusChip.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 
 // While a job sits in review or proofing, the shop can attach proof files
 // for the customer to check before approving.

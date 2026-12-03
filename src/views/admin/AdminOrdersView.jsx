@@ -6,7 +6,10 @@ import { ORDER_STATUSES } from '@constants/orders/OrderConstants.js';
 import { adminOrderPath } from '@constants/routes/RouteConstants.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
-import { FIELD, FilterTabs, PanelError, PanelLoading } from '@components/panel/PanelUI.jsx';
+import { FIELD } from '@constants/panel/PanelConstants.js';
+import { FilterTabs } from '@components/panel/FilterTabs.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
 
 export default function AdminOrdersView() {
   const [filter, setFilter] = useState('all');

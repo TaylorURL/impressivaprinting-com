@@ -15,15 +15,13 @@ import ArtworkTile from '@components/panel/ArtworkTile.jsx';
 import UploadDrop from '@components/panel/UploadDrop.jsx';
 import NoteComposer from '@components/panel/NoteComposer.jsx';
 import OrderActions from '@components/panel/OrderActions.jsx';
-import {
-  EmptyState,
-  PanelCard,
-  PanelError,
-  PanelLoading,
-  SpecList,
-  StatusChip,
-  PanelButton,
-} from '@components/panel/PanelUI.jsx';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
+import { SpecList } from '@components/panel/SpecList.jsx';
+import { StatusChip } from '@components/panel/StatusChip.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 
 // Customers can change files while the job is theirs to change — before a
 // proof goes out. After that the artwork is locked to what was proofed.

@@ -5,7 +5,7 @@ import { ROUTES } from '@constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
 import Reveal from '@components/motion/Reveal.jsx';
 import WorkTile from '@components/sections/WorkTile.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 export default function WorkView() {
@@ -28,7 +28,7 @@ export default function WorkView() {
             city.
           </p>
         </div>
-        <ColorBar className="h-2" />
+        <PrintMarks className="h-2" />
       </section>
 
       <section className="skip-offscreen relative bg-paper-50 text-ink-950">

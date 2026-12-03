@@ -8,7 +8,10 @@ import { ROUTES, portalOrderPath } from '@constants/routes/RouteConstants.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
-import { FilterTabs, PanelButton, PanelError, PanelLoading } from '@components/panel/PanelUI.jsx';
+import { FilterTabs } from '@components/panel/FilterTabs.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
 
 const FILTERS = {
   all: () => true,

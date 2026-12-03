@@ -14,8 +14,8 @@ import HomeView from '@views/home/HomeView.jsx';
 // is its own chunk, which keeps the portal and admin out of the storefront download.
 const ProductsView = lazy(withBuildRefresh(() => import('@views/products/ProductsView.jsx')));
 const WorkView = lazy(withBuildRefresh(() => import('@views/work/WorkView.jsx')));
-const AboutView = lazy(withBuildRefresh(() => import('@views/company/AboutView.jsx')));
-const ContactView = lazy(withBuildRefresh(() => import('@views/company/ContactView.jsx')));
+const AboutView = lazy(withBuildRefresh(() => import('@views/companies/AboutView.jsx')));
+const ContactView = lazy(withBuildRefresh(() => import('@views/companies/ContactView.jsx')));
 const PrivacyView = lazy(withBuildRefresh(() => import('@views/legal/PrivacyView.jsx')));
 const TermsView = lazy(withBuildRefresh(() => import('@views/legal/TermsView.jsx')));
 const LoginView = lazy(withBuildRefresh(() => import('@views/auth/LoginView.jsx')));

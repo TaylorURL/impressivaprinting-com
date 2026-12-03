@@ -5,7 +5,7 @@ import { useAuth } from '@hooks/auth/useAuth.js';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
 import AuthShell from '@components/layout/AuthShell.jsx';
-import { fieldLabel, fieldInput } from '@components/ui/Field.jsx';
+import { fieldLabel, fieldInput } from '@utils/ui/FieldUtility.js';
 
 const LABEL = fieldLabel();
 const INPUT = fieldInput();

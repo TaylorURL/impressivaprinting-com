@@ -7,7 +7,10 @@ import { ACTIVE_STATUSES } from '@constants/orders/OrderConstants.js';
 import { adminCustomerPath } from '@constants/routes/RouteConstants.js';
 import { formatDate, initials } from '@utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
-import { EmptyState, FIELD, PanelError, PanelLoading } from '@components/panel/PanelUI.jsx';
+import { FIELD } from '@constants/panel/PanelConstants.js';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
 
 export default function AdminCustomersView() {
   const [query, setQuery] = useState('');
