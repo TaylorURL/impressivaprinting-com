@@ -9,7 +9,7 @@ import {
   ORDER_ACTIONS,
   ORDER_STATUSES,
   SHOP_ACTIONS,
-} from '@/constants/orders/OrderConstants.js';
+} from '@constants/orders/OrderConstants.js';
 import { supabase } from '@/services/supabase/SupabaseClientService.js';
 
 // List views only need file names and counts; the ~megabyte data URLs are

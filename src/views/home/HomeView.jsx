@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { FEATURED_PRODUCTS, PRODUCTS } from '@/constants/products/ProductConstants.js';
-import { PORTFOLIO } from '@/constants/content/ContentConstants.js';
-import { SITE } from '@/constants/site/SiteConstants.js';
-import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@/components/ui/Button.jsx';
-import Reveal from '@/components/motion/Reveal.jsx';
-import Picture from '@/components/ui/Picture.jsx';
-import ProductPlate from '@/components/sections/ProductPlate.jsx';
-import SectionHeading from '@/components/ui/SectionHeading.jsx';
-import WorkTile from '@/components/sections/WorkTile.jsx';
-import SocialIcons from '@/components/social/SocialIcons.jsx';
-import SocialSection from '@/components/social/SocialSection.jsx';
-import { ColorBar } from '@/components/ui/PrintMarks.jsx';
-import { WRAP } from '@/constants/layout/LayoutConstants.js';
+import { FEATURED_PRODUCTS, PRODUCTS } from '@constants/products/ProductConstants.js';
+import { PORTFOLIO } from '@constants/content/ContentConstants.js';
+import { SITE } from '@constants/site/SiteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import Button from '@components/ui/Button.jsx';
+import Reveal from '@components/motion/Reveal.jsx';
+import Picture from '@components/ui/Picture.jsx';
+import ProductPlate from '@components/sections/ProductPlate.jsx';
+import SectionHeading from '@components/ui/SectionHeading.jsx';
+import WorkTile from '@components/sections/WorkTile.jsx';
+import SocialIcons from '@components/social/SocialIcons.jsx';
+import SocialSection from '@components/social/SocialSection.jsx';
+import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 const CATEGORIES = [
   {

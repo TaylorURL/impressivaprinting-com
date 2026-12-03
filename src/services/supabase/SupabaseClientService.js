@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@/constants/supabase/SupabaseConfig.js';
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@constants/supabase/SupabaseConfig.js';
 
 // The Supabase project behind the shop. The publishable key is safe to ship
 // in the bundle — it only ever reaches the database through row level

@@ -1,6 +1,6 @@
 import { Download, FileText, Trash2 } from 'lucide-react';
-import { formatBytes, isImageType } from '@/utils/files/FileUtility.js';
-import { formatDate } from '@/utils/format/FormatUtility.js';
+import { formatBytes, isImageType } from '@utils/files/FileUtility.js';
+import { formatDate } from '@utils/format/FormatUtility.js';
 
 // PDFs get a document plate instead of an inline preview, because a PDF data
 // URL has nothing an image element can decode. Files the shop attached are

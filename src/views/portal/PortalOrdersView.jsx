@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { useAuth } from '@/hooks/auth/useAuth.js';
-import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
+import { useAuth } from '@hooks/auth/useAuth.js';
+import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
-import { ACTIVE_STATUSES, CLOSED_STATUSES } from '@/constants/orders/OrderConstants.js';
-import { ROUTES, portalOrderPath } from '@/constants/routes/RouteConstants.js';
+import { ACTIVE_STATUSES, CLOSED_STATUSES } from '@constants/orders/OrderConstants.js';
+import { ROUTES, portalOrderPath } from '@constants/routes/RouteConstants.js';
 
-import PanelPage from '@/components/panel/PanelPage.jsx';
-import OrderList from '@/components/panel/OrderList.jsx';
-import { FilterTabs, PanelButton, PanelError, PanelLoading } from '@/components/panel/PanelUI.jsx';
+import PanelPage from '@components/panel/PanelPage.jsx';
+import OrderList from '@components/panel/OrderList.jsx';
+import { FilterTabs, PanelButton, PanelError, PanelLoading } from '@components/panel/PanelUI.jsx';
 
 const FILTERS = {
   all: () => true,

@@ -1,5 +1,5 @@
 import { Check, Ban } from 'lucide-react';
-import { ORDER_STATUSES, PIPELINE_STEPS } from '@/constants/orders/OrderConstants.js';
+import { ORDER_STATUSES, PIPELINE_STEPS } from '@constants/orders/OrderConstants.js';
 
 // The pipeline the shop runs: artwork, review, proof, press, ready, done. A
 // canceled order sits outside it, so it gets a notice in place of the rail.

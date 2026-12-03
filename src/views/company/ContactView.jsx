@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { SITE } from '@/constants/site/SiteConstants.js';
-import Button from '@/components/ui/Button.jsx';
-import Reveal from '@/components/motion/Reveal.jsx';
-import { ColorBar } from '@/components/ui/PrintMarks.jsx';
-import { fieldLabel, fieldInput } from '@/components/ui/Field.jsx';
-import { WRAP } from '@/constants/layout/LayoutConstants.js';
+import { SITE } from '@constants/site/SiteConstants.js';
+import Button from '@components/ui/Button.jsx';
+import Reveal from '@components/motion/Reveal.jsx';
+import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { fieldLabel, fieldInput } from '@components/ui/Field.jsx';
+import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 const LABEL = fieldLabel('paper');
 const INPUT = fieldInput('paper');

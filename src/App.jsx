@@ -1,63 +1,59 @@
 import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import ClickSpark from '@/components/motion/ClickSpark.jsx';
-import Layout from '@/components/layout/Layout.jsx';
-import ProtectedRoute from '@/components/routing/ProtectedRoute.jsx';
-import RouteErrorBoundary from '@/components/routing/RouteErrorBoundary.jsx';
-import RouteFallback from '@/components/routing/RouteFallback.jsx';
-import RouteHead from '@/components/routing/RouteHead.jsx';
-import { ROUTES } from '@/constants/routes/RouteConstants.js';
+import ClickSpark from '@components/motion/ClickSpark.jsx';
+import Layout from '@components/layout/Layout.jsx';
+import ProtectedRoute from '@components/routing/ProtectedRoute.jsx';
+import RouteErrorBoundary from '@components/routing/RouteErrorBoundary.jsx';
+import RouteFallback from '@components/routing/RouteFallback.jsx';
+import RouteHead from '@components/routing/RouteHead.jsx';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
-import HomeView from '@/views/home/HomeView.jsx';
+import HomeView from '@views/home/HomeView.jsx';
 
 // Home ships with the entry chunk because it is the page most arrivals land
 // on; every other route is its own chunk, fetched when someone navigates to
 // it. The portal and the admin panel carry the whole tool surface, so keeping
 // them out of the storefront download is most of the saving.
-const ProductsView = lazy(withBuildRefresh(() => import('@/views/products/ProductsView.jsx')));
-const WorkView = lazy(withBuildRefresh(() => import('@/views/work/WorkView.jsx')));
-const AboutView = lazy(withBuildRefresh(() => import('@/views/company/AboutView.jsx')));
-const ContactView = lazy(withBuildRefresh(() => import('@/views/company/ContactView.jsx')));
-const PrivacyView = lazy(withBuildRefresh(() => import('@/views/legal/PrivacyView.jsx')));
-const TermsView = lazy(withBuildRefresh(() => import('@/views/legal/TermsView.jsx')));
-const LoginView = lazy(withBuildRefresh(() => import('@/views/auth/LoginView.jsx')));
-const SignupView = lazy(withBuildRefresh(() => import('@/views/auth/SignupView.jsx')));
+const ProductsView = lazy(withBuildRefresh(() => import('@views/products/ProductsView.jsx')));
+const WorkView = lazy(withBuildRefresh(() => import('@views/work/WorkView.jsx')));
+const AboutView = lazy(withBuildRefresh(() => import('@views/company/AboutView.jsx')));
+const ContactView = lazy(withBuildRefresh(() => import('@views/company/ContactView.jsx')));
+const PrivacyView = lazy(withBuildRefresh(() => import('@views/legal/PrivacyView.jsx')));
+const TermsView = lazy(withBuildRefresh(() => import('@views/legal/TermsView.jsx')));
+const LoginView = lazy(withBuildRefresh(() => import('@views/auth/LoginView.jsx')));
+const SignupView = lazy(withBuildRefresh(() => import('@views/auth/SignupView.jsx')));
 const ForgotPasswordView = lazy(
-  withBuildRefresh(() => import('@/views/auth/ForgotPasswordView.jsx')),
+  withBuildRefresh(() => import('@views/auth/ForgotPasswordView.jsx')),
 );
-const ResetPasswordView = lazy(
-  withBuildRefresh(() => import('@/views/auth/ResetPasswordView.jsx')),
-);
-const NotFoundView = lazy(withBuildRefresh(() => import('@/views/errors/NotFoundView.jsx')));
+const ResetPasswordView = lazy(withBuildRefresh(() => import('@views/auth/ResetPasswordView.jsx')));
+const NotFoundView = lazy(withBuildRefresh(() => import('@views/errors/NotFoundView.jsx')));
 
-const PortalLayout = lazy(withBuildRefresh(() => import('@/components/layout/PortalLayout.jsx')));
+const PortalLayout = lazy(withBuildRefresh(() => import('@components/layout/PortalLayout.jsx')));
 const PortalDashboardView = lazy(
-  withBuildRefresh(() => import('@/views/portal/PortalDashboardView.jsx')),
+  withBuildRefresh(() => import('@views/portal/PortalDashboardView.jsx')),
 );
-const PortalOrdersView = lazy(
-  withBuildRefresh(() => import('@/views/portal/PortalOrdersView.jsx')),
-);
-const NewOrderView = lazy(withBuildRefresh(() => import('@/views/portal/NewOrderView.jsx')));
+const PortalOrdersView = lazy(withBuildRefresh(() => import('@views/portal/PortalOrdersView.jsx')));
+const NewOrderView = lazy(withBuildRefresh(() => import('@views/portal/NewOrderView.jsx')));
 const PortalOrderDetailView = lazy(
-  withBuildRefresh(() => import('@/views/portal/PortalOrderDetailView.jsx')),
+  withBuildRefresh(() => import('@views/portal/PortalOrderDetailView.jsx')),
 );
 const PortalProfileView = lazy(
-  withBuildRefresh(() => import('@/views/portal/PortalProfileView.jsx')),
+  withBuildRefresh(() => import('@views/portal/PortalProfileView.jsx')),
 );
 
-const AdminLayout = lazy(withBuildRefresh(() => import('@/components/layout/AdminLayout.jsx')));
+const AdminLayout = lazy(withBuildRefresh(() => import('@components/layout/AdminLayout.jsx')));
 const AdminDashboardView = lazy(
-  withBuildRefresh(() => import('@/views/admin/AdminDashboardView.jsx')),
+  withBuildRefresh(() => import('@views/admin/AdminDashboardView.jsx')),
 );
-const AdminOrdersView = lazy(withBuildRefresh(() => import('@/views/admin/AdminOrdersView.jsx')));
+const AdminOrdersView = lazy(withBuildRefresh(() => import('@views/admin/AdminOrdersView.jsx')));
 const AdminOrderDetailView = lazy(
-  withBuildRefresh(() => import('@/views/admin/AdminOrderDetailView.jsx')),
+  withBuildRefresh(() => import('@views/admin/AdminOrderDetailView.jsx')),
 );
 const AdminCustomersView = lazy(
-  withBuildRefresh(() => import('@/views/admin/AdminCustomersView.jsx')),
+  withBuildRefresh(() => import('@views/admin/AdminCustomersView.jsx')),
 );
 const AdminCustomerDetailView = lazy(
-  withBuildRefresh(() => import('@/views/admin/AdminCustomerDetailView.jsx')),
+  withBuildRefresh(() => import('@views/admin/AdminCustomerDetailView.jsx')),
 );
 
 export default function App() {

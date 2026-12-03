@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ORDER_STATUSES } from '@/constants/orders/OrderConstants.js';
+import { ORDER_STATUSES } from '@constants/orders/OrderConstants.js';
 
 // Panel design tokens. The marketing site is deliberately hard-edged; the
 // panels are software, so surfaces here get radii, elevation, and quieter

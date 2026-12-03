@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
-import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
+import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
-import { ROUTES, adminOrderPath } from '@/constants/routes/RouteConstants.js';
-import { formatDateTime, plural } from '@/utils/format/FormatUtility.js';
-import PanelPage from '@/components/panel/PanelPage.jsx';
-import OrderList from '@/components/panel/OrderList.jsx';
+import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
+import { formatDateTime, plural } from '@utils/format/FormatUtility.js';
+import PanelPage from '@components/panel/PanelPage.jsx';
+import OrderList from '@components/panel/OrderList.jsx';
 import {
   PanelCard,
   PanelError,
   PanelLoading,
   SectionTitle,
   StatGrid,
-} from '@/components/panel/PanelUI.jsx';
+} from '@components/panel/PanelUI.jsx';
 
 export default function AdminDashboardView() {
   const { data, loading, error, reload } = useStoreQuery(async () => {

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { useAuth } from '@/hooks/auth/useAuth.js';
+import { useAuth } from '@hooks/auth/useAuth.js';
 import { store } from '@/services/store/StoreService.js';
-import { formatDate } from '@/utils/format/FormatUtility.js';
+import { formatDate } from '@utils/format/FormatUtility.js';
 
-import PanelPage from '@/components/panel/PanelPage.jsx';
-import { FIELD, LABEL, PanelCard, SpecList, PanelButton } from '@/components/panel/PanelUI.jsx';
+import PanelPage from '@components/panel/PanelPage.jsx';
+import { FIELD, LABEL, PanelCard, SpecList, PanelButton } from '@components/panel/PanelUI.jsx';
 
 function Flash({ show, children }) {
   if (!show) return null;

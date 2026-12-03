@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileText, Image as ImageIcon, X } from 'lucide-react';
-import { useAuth } from '@/hooks/auth/useAuth.js';
+import { useAuth } from '@hooks/auth/useAuth.js';
 import { store } from '@/services/store/StoreService.js';
-import { PRODUCTS } from '@/constants/products/ProductConstants.js';
-import { portalOrderPath } from '@/constants/routes/RouteConstants.js';
-import { buildFileRecords, formatBytes, isImageType } from '@/utils/files/FileUtility.js';
+import { PRODUCTS } from '@constants/products/ProductConstants.js';
+import { portalOrderPath } from '@constants/routes/RouteConstants.js';
+import { buildFileRecords, formatBytes, isImageType } from '@utils/files/FileUtility.js';
 
-import PanelPage from '@/components/panel/PanelPage.jsx';
-import UploadDrop from '@/components/panel/UploadDrop.jsx';
-import { AREA, FIELD, LABEL, PanelCard, PanelButton } from '@/components/panel/PanelUI.jsx';
+import PanelPage from '@components/panel/PanelPage.jsx';
+import UploadDrop from '@components/panel/UploadDrop.jsx';
+import { AREA, FIELD, LABEL, PanelCard, PanelButton } from '@components/panel/PanelUI.jsx';
 
 export default function NewOrderView() {
   const { user } = useAuth();

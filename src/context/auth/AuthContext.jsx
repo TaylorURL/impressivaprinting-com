@@ -1,5 +1,5 @@
 import { createContext, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
-import { mayHoldSession } from '@/constants/supabase/SupabaseConfig.js';
+import { mayHoldSession } from '@constants/supabase/SupabaseConfig.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
 
 // Holds the module a loader fetched, so a second caller reuses the first

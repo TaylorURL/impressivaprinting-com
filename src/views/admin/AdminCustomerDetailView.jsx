@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Check, UserX } from 'lucide-react';
-import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
+import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
-import { ACTIVE_STATUSES } from '@/constants/orders/OrderConstants.js';
-import { ROUTES, adminOrderPath } from '@/constants/routes/RouteConstants.js';
-import { formatDate } from '@/utils/format/FormatUtility.js';
+import { ACTIVE_STATUSES } from '@constants/orders/OrderConstants.js';
+import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
+import { formatDate } from '@utils/format/FormatUtility.js';
 
-import PanelPage from '@/components/panel/PanelPage.jsx';
-import { PanelButton } from '@/components/panel/PanelUI.jsx';
-import OrderList from '@/components/panel/OrderList.jsx';
+import PanelPage from '@components/panel/PanelPage.jsx';
+import { PanelButton } from '@components/panel/PanelUI.jsx';
+import OrderList from '@components/panel/OrderList.jsx';
 import {
   AREA,
   EmptyState,
@@ -19,7 +19,7 @@ import {
   SectionTitle,
   SpecList,
   StatGrid,
-} from '@/components/panel/PanelUI.jsx';
+} from '@components/panel/PanelUI.jsx';
 
 export default function AdminCustomerDetailView() {
   const { customerId } = useParams();

@@ -1,6 +1,6 @@
-import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@/components/ui/Button.jsx';
-import { ColorBar } from '@/components/ui/PrintMarks.jsx';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import Button from '@components/ui/Button.jsx';
+import { ColorBar } from '@components/ui/PrintMarks.jsx';
 
 export default function NotFoundView() {
   return (
