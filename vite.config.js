@@ -45,21 +45,8 @@ function inlineErrorReporter() {
 export default defineConfig({
   plugins: [inlineErrorReporter(), react()],
   build: {
-    // The browsers named here before were read off what runs a module script,
-    // which is the wrong reading: module scripts landed years before the syntax
-    // that baseline permits, so the range between the two is browsers that
-    // fetch the bundle and then cannot parse it. Nothing caught it while the
-    // output happened to stay inside their reach, and the first ES2021 operator
-    // to reach the entry chunk broke every one of them at once.
-    //
-    // The entry arrives through a dynamic import, so a parse failure is not one
-    // dead feature: the import rejects, React never mounts, and the first screen
-    // the document carries sits there looking like a page that loaded. That is
-    // the whole site, silently, for anyone below the line.
-    //
-    // ES2020 is the floor the code actually needs. Naming it holds the output to
-    // it, so syntax past it is lowered on the way out rather than shipped and
-    // discovered by a reader.
+    // ES2020 is the newest syntax the code needs. Naming it makes the build rewrite anything
+    // newer, so older browsers can still run the entry; if they can't, the whole site breaks.
     target: 'es2020',
     rollupOptions: {
       output: { manualChunks },

@@ -5,11 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07080a" />
 
-    <!-- The wordmark is the largest thing on the first screen at every width,
-         so it is asked for before anything else in the head. What follows it
-         here is ordered the same way: the browser starts requests in the order
-         it finds them, and on a phone connection the order is the difference
-         between the mark landing first and it landing behind everything. -->
+    <!-- Browsers request files in the order they find them, so the wordmark (the largest
+         thing on the first screen) comes first and the rest follow by importance. -->
     <link
       rel="preload"
       as="image"
@@ -20,10 +17,8 @@
       fetchpriority="high"
     />
 
-    <!-- The two faces the first screen sets. The rest load with the stylesheet.
-         These name the source files rather than the served ones: the faces are
-         emitted under a hash of their own bytes, and the build rewrites both
-         these hrefs and the sheet's own url() to whatever it emitted. -->
+    <!-- The two fonts the first screen uses; the rest load with the stylesheet. These point
+         at the source files, and the build rewrites them to the hashed names. -->
     <link
       rel="preload"
       as="font"
@@ -39,11 +34,9 @@
       crossorigin
     />
 
-    <!-- The four faces that stand in for the real ones while they load, each
-         wearing the metrics of the file it stands in for so the swap moves no
-         line of text. They are in the document rather than only in the sheet
-         that defines them, because that sheet arrives after the first paint
-         and the swap they protect happens before it. -->
+    <!-- Fallback fonts sized like the real ones, so text doesn't shift when they swap.
+         They are here, not only in the stylesheet, because the swap happens before the
+         stylesheet arrives. -->
     <style>
       @font-face {
         font-family: 'Anton Fallback';
@@ -83,10 +76,8 @@
       }
     </style>
 
-    <!-- The tracker's origin, which nothing reaches before the largest paint:
-         its script attaches on the load event. The handshake is opened here so
-         it does not pay for one later, and below the first screen's own files
-         so it does not take a turn ahead of them. -->
+    <!-- Opens the connection to the analytics server early, but after the first screen's
+         own files, since its script only loads on the load event. -->
     <link rel="preconnect" href="https://gujgtjqqurildqurpffh.supabase.co" crossorigin />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
