@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 import { SITE } from '@constants/site/SiteConstants.js';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import Parallax from '@components/motion/Parallax.jsx';
 import Picture from '@components/ui/Picture.jsx';
 import { SOCIAL_ICONS } from '@constants/social/SocialIconConstants.jsx';
@@ -10,7 +10,7 @@ import { currentYear } from '@utils/format/FormatUtility.js';
 export default function Footer({ children }) {
   return (
     <footer className="relative mt-32 bg-ink-950">
-      <ColorBar className="h-2" />
+      <PrintMarks className="h-2" />
 
       <div className="overflow-hidden border-b border-paper-100/10 py-10">
         <Parallax

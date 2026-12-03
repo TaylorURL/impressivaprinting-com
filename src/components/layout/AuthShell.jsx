@@ -1,4 +1,4 @@
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 
 export default function AuthShell({ index, kicker, headline, children }) {
   return (
@@ -11,7 +11,7 @@ export default function AuthShell({ index, kicker, headline, children }) {
         <h2 className="display relative text-7xl leading-[0.82] text-paper-100 xl:text-8xl">
           {headline}
         </h2>
-        <ColorBar className="relative h-2" />
+        <PrintMarks className="relative h-2" />
       </div>
 
       <div className="flex items-center justify-center px-5 py-16 sm:px-10">

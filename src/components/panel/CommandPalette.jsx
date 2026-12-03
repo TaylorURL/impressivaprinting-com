@@ -7,7 +7,7 @@ import {
   adminOrderPath,
   portalOrderPath,
 } from '@constants/routes/RouteConstants.js';
-import { StatusChip } from '@components/panel/PanelUI.jsx';
+import { StatusChip } from '@components/panel/StatusChip.jsx';
 
 // Cmd/Ctrl+K. Searches orders (number, product, customer), customers on the
 // admin side, and panel actions — arrow keys to move, Enter to jump.

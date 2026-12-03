@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ORDER_ACTIONS } from '@constants/orders/OrderConstants.js';
 
-import { AREA, LABEL, PanelButton } from '@components/panel/PanelUI.jsx';
+import { AREA, LABEL } from '@constants/panel/PanelConstants.js';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 
 // Renders whichever pipeline moves the current status allows. Actions that
 // carry a message (change requests, proof notes) expand into an inline
