@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import { SITE } from '@/constants/site/SiteConstants.js';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import Parallax from '@/components/motion/Parallax.jsx';
-import Picture from '@components/ui/Picture.jsx';
+import Picture from '@/components/ui/Picture.jsx';
 import { SOCIAL_ICONS } from '@/constants/social/SocialIconConstants.jsx';
 import { currentYear } from '@/utils/format/FormatUtility.js';
 

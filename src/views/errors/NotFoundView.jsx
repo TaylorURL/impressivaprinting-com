@@ -1,8 +1,8 @@
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import Button from '@/components/ui/Button.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 
-export default function NotFound() {
+export default function NotFoundView() {
   return (
     <section className="mx-auto flex min-h-[70dvh] max-w-[1400px] flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
       <span className="kicker text-flare">Error 404</span>

@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, MailCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/auth/useAuth.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
+import Button from '@/components/ui/Button.jsx';
 import AuthShell from '@/components/layout/AuthShell.jsx';
-import { fieldLabel, fieldInput } from '@components/ui/Field.jsx';
+import { fieldLabel, fieldInput } from '@/components/ui/Field.jsx';
 
 const LABEL = fieldLabel();
 const INPUT = fieldInput();

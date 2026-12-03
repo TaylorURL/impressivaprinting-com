@@ -1,5 +1,5 @@
 import Reveal from '@/components/motion/Reveal.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
 // The shell every legal page renders into: dark hero, then a narrow prose

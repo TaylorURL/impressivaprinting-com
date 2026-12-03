@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { PRODUCTS } from '@/constants/products/ProductConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
+import Button from '@/components/ui/Button.jsx';
 import Reveal from '@/components/motion/Reveal.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
 const FILTERS = [
@@ -71,7 +71,7 @@ function CatalogRow({ product, index }) {
   );
 }
 
-export default function Products() {
+export default function ProductsView() {
   const [filter, setFilter] = useState('all');
   const list = filter === 'featured' ? PRODUCTS.filter((p) => p.featured) : PRODUCTS;
 

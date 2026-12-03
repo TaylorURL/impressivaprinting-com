@@ -21,7 +21,7 @@ import {
   StatGrid,
 } from '@/components/panel/PanelUI.jsx';
 
-export default function AdminCustomerDetail() {
+export default function AdminCustomerDetailView() {
   const { customerId } = useParams();
   const navigate = useNavigate();
   const {

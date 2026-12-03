@@ -1,11 +1,11 @@
 import { STATS, SITE } from '@/constants/site/SiteConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
+import Button from '@/components/ui/Button.jsx';
 import Reveal from '@/components/motion/Reveal.jsx';
 import CountUp from '@/components/motion/CountUp.jsx';
-import Timeline from '@components/sections/Timeline.jsx';
-import SectionHeading from '@components/ui/SectionHeading.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import Timeline from '@/components/sections/Timeline.jsx';
+import SectionHeading from '@/components/ui/SectionHeading.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
 const VALUES = [
@@ -27,7 +27,7 @@ const VALUES = [
   },
 ];
 
-export default function About() {
+export default function AboutView() {
   return (
     <>
       <section className="cropmarks border-b border-paper-100/10 bg-ink-950 text-paper-100/40">

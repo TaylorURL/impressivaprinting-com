@@ -3,8 +3,8 @@ import { SITE } from '@/constants/site/SiteConstants.js';
 import { PORTFOLIO } from '@/constants/content/ContentConstants.js';
 import { SOCIAL_ICONS } from '@/constants/social/SocialIconConstants.jsx';
 import Reveal from '@/components/motion/Reveal.jsx';
-import SectionHeading from '@components/ui/SectionHeading.jsx';
-import Picture from '@components/ui/Picture.jsx';
+import SectionHeading from '@/components/ui/SectionHeading.jsx';
+import Picture from '@/components/ui/Picture.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
 const INSTAGRAM = SITE.socials.find((s) => s.icon === 'instagram');

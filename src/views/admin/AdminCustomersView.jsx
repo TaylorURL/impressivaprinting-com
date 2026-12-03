@@ -9,7 +9,7 @@ import { formatDate, initials } from '@/utils/format/FormatUtility.js';
 import PanelPage from '@/components/panel/PanelPage.jsx';
 import { EmptyState, FIELD, PanelError, PanelLoading } from '@/components/panel/PanelUI.jsx';
 
-export default function AdminCustomers() {
+export default function AdminCustomersView() {
   const [query, setQuery] = useState('');
   const { data, loading, error, reload } = useStoreQuery(async () => {
     const [customers, orders] = await Promise.all([store.getCustomers(), store.getOrders()]);

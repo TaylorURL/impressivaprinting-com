@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CATEGORIES, PORTFOLIO } from '@/constants/content/ContentConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
+import Button from '@/components/ui/Button.jsx';
 import Reveal from '@/components/motion/Reveal.jsx';
-import WorkTile from '@components/sections/WorkTile.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import WorkTile from '@/components/sections/WorkTile.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
-export default function Work() {
+export default function WorkView() {
   const [cat, setCat] = useState('All');
   const list = cat === 'All' ? PORTFOLIO : PORTFOLIO.filter((w) => w.category === cat);
 

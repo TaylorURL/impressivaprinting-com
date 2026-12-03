@@ -1,7 +1,7 @@
 import { Component } from 'react';
 import { useLocation } from 'react-router-dom';
-import Button from '@components/ui/Button.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import Button from '@/components/ui/Button.jsx';
+import { ColorBar } from '@/components/ui/PrintMarks.jsx';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 
 /**
