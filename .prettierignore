@@ -3,3 +3,4 @@ dist
 dist-ssr
 package-lock.json
 public
+src/services/errors/ErrorReporterService.js

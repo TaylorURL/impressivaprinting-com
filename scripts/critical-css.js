@@ -1,23 +1,9 @@
 /*
- * Puts the rules the first screen needs into the document.
+ * Puts the CSS the first screen needs into the page and loads the full stylesheet
+ * without holding up the first paint. Rules for data- and aria- attributes and the font
+ * faces always go in, because those states appear only after the page loads.
  *
- * The stylesheet is asked for by a link in the head, and a link in the head
- * holds the first paint until the sheet has made its own round trip. The
- * document already carries the first screen as markup, so the rules that
- * markup needs are known at build time. They go into a style block in the
- * head, and the sheet itself is asked for on a media query that matches
- * nothing, fetched without holding the paint, and switched on when it lands.
- * What arrives late is only what the page has no element for yet.
- *
- * The exceptions are the states the page takes on after it is served: a
- * control takes an attribute when it is pressed or current, a section takes
- * one as it is revealed, and none of those are on any element at build time.
- * Every rule keyed on a data- or aria- attribute rides along regardless. So
- * do the font faces: a preloaded font file with no @font-face naming it is
- * text set in the fallback and reset when the sheet lands.
- *
- * Run by `npm run build`, after the bundle exists and before the entry is
- * rewritten to run after the first frame.
+ * Run by `npm run build`, after the bundle exists and before paint-first.js.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import Beasties from 'beasties';

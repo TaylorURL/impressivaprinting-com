@@ -10,14 +10,8 @@ root="$(cd "$(dirname "$0")/.." && pwd)/public"
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$root"
 
-# Every AVIF sips writes carries a clean aperture cropping the frame to itself
-# less one row or column, and marks it essential. A reader that implements the
-# property applies a crop nobody wanted; a reader that does not is required to
-# refuse the whole picture rather than ignore it, so the file answers perfectly
-# on the wire and draws nothing at all. That is why this runs over every AVIF
-# below rather than over the one that was noticed: the encoder writes it into
-# all of them and the ones that go unreported are the ones further down the
-# page.
+# sips writes a clean-aperture crop into every AVIF and marks it essential, and a browser
+# that doesn't support that must refuse the whole image. So it is stripped from every AVIF.
 avif() {
   local scaled="$1" quality="$2" out="$3"
   sips -s format avif -s formatOptions "$quality" "$scaled" --out "$out" >/dev/null
@@ -50,31 +44,19 @@ for width in 560 800 1200; do
   rm -f "$scaled"
 done
 
-# The faces are vendored rather than built, so a fresh drop from the foundry
-# arrives carrying everything. These are the cuts that take one back down to
-# what the site can render, recorded beside the images so a replacement does
-# not quietly reinstate the rest. Run them from src/fonts after dropping a new
-# file in; they need fonttools with brotli.
+# The font files are checked in, not built. After adding a new one, run these cuts from
+# src/styles/fonts to trim it again; they need fonttools with brotli.
 #
-# They live under src rather than in public because a file in public keeps its
-# name forever and one under src is emitted with a hash of its own bytes, and
-# the host is told to cache these for a year. A face served from a name that
-# does not move when its bytes do is a year a corrected file cannot reach
-# anyone who already has the old one.
+# The fonts live under src, not public, so the build hashes their names. The host
+# caches them for a year, so a fixed file needs a new name to reach anyone.
 #
-# Inter and Archivo ship the whole 100 to 900 axis and nothing in the project
-# asks for a weight outside 400 to 800, so the axis is narrowed to that range.
-# Every weight the design sets still interpolates from the same masters.
+# Inter and Archivo are cut to weights 400-800, the only ones the design uses.
 #
 #   python3 -m fontTools.varLib.instancer inter-variable.woff2 wght=400:800 -o inter-variable.woff2
 #   python3 -m fontTools.varLib.instancer archivo-variable.woff2 wght=400:800 -o archivo-variable.woff2
 #
-# Anton reaches text through the .display class alone, and that class sets
-# text-transform: uppercase, so a lowercase codepoint whose uppercase form is
-# also in the file can never be drawn. Those are the only ones dropped, which
-# is why the range below reads as the file's own coverage with the letters cut
-# out of it: every punctuation mark, symbol, currency sign and accented capital
-# stays, because a future line of copy may well reach one.
+# Anton is only ever shown in capitals (.display), so the only characters cut are
+# lowercase letters whose capitals are in the file. Everything else stays.
 #
 #   python3 -m fontTools.subset anton-400-normal.woff2 --output-file=anton-400-normal.woff2 \
 #     --flavor=woff2 --layout-features='*' --unicodes="U+0000,U+000D,U+0020-0060,U+007B-007E,\

@@ -15,8 +15,6 @@ npm-debug.log*
 .vscode/
 *.iml
 *.sql
-# Database migrations are code, not dumps — they ride along.
-!supabase/migrations/*.sql
 .fleet/
 .junie/
 

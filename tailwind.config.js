@@ -1,16 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 
-// Colours resolve from the token block in src/index.css so a class works in
+// Colours resolve from the token block in src/styles/index.css so a class works in
 // all three themes. The channel form is what lets `bg-ink-950/70` still apply
 // an alpha on top of a variable.
 const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
-  // index.html carries the fallback @font-face blocks, and the scanner
-  // reads `font-display` there as a request for the Anton family utility.
-  // Nothing sets that class, so what it emits is a rule on the sheet that
-  // blocks the first paint and that no element can ever match.
+  // The fallback @font-face blocks in index.html contain `font-display`, which Tailwind
+  // would turn into an unused rule that slows the first paint.
   blocklist: ['font-display'],
   theme: {
     extend: {
