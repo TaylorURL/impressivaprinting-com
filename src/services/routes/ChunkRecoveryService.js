@@ -98,7 +98,7 @@ function spendReload() {
   try {
     sessionStorage.setItem(RELOAD_MARK, BUILD);
   } catch {
-    // Nothing to spend when the store is closed to us.
+    // sessionStorage can be blocked; then there is no reload mark to spend.
   }
 }
 
