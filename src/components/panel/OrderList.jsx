@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { formatDate } from '@utils/format/FormatUtility.js';
-import { CARD_CLASS, StatusChip, EmptyState } from '@components/panel/PanelUI.jsx';
+import { CARD_CLASS } from '@constants/panel/PanelConstants.js';
+import { StatusChip } from '@components/panel/StatusChip.jsx';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
 
 // One order table for both panels. Passing `customerFor` resolves an order's
 // owner and adds the customer column; the portal leaves it out.

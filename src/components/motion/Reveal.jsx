@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Three independent paths to visible — intersection, an at-mount bounds check,
-// and a timeout — because content stuck invisible is far worse than content
-// that reveals early. `immediate` opts out of all three: the static shell in
-// index.html has already painted that content opaque, so entering it from
-// transparent would blink it out and fade it back in as React takes over.
+// Three paths to visible (intersection, a mount bounds check, a timeout): stuck invisible is worse
+// than early. `immediate` skips them for content the static shell already painted opaque.
 export default function Reveal({
   as = 'div',
   delay = 0,

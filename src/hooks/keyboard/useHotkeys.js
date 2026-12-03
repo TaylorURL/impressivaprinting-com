@@ -1,12 +1,7 @@
 import { useEffect } from 'react';
 
-// The modifier as this keyboard carries it. A Mac shown Ctrl and a PC shown
-// Command are each being told to press a key they do not have. `navigator.platform`
-// is deprecated and reads empty in some browsers, so `userAgent` answers there.
-//
-// The trailing space is part of the value: `Ctrl` needs one before the letter
-// and the command glyph does not, so every place a key is drawn writes
-// `{MODIFIER}K` and one shortcut cannot be spelled two ways.
+// The command glyph on a Mac, `Ctrl ` elsewhere; the trailing space lets every shortcut be written
+// `{MODIFIER}K`. `userAgent` answers where `navigator.platform` reads empty.
 export const MODIFIER = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
   ? '\u2318'
   : 'Ctrl ';

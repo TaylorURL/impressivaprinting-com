@@ -34,9 +34,8 @@ function readFileAsDataUrl(file) {
   });
 }
 
-// Shared by every upload surface: validates, reads, and shapes browser File
-// objects into the records the store keeps on an order. Invalid files are
-// skipped; the last problem message comes back so the UI can surface it.
+// Validates and reads File objects into order records. Invalid files are skipped;
+// returns the last problem message for the UI to show.
 export async function buildFileRecords(fileList) {
   const records = [];
   let error = null;

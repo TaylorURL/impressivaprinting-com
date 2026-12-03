@@ -1,16 +1,10 @@
-// The shop's zone. A stamp on an order is an instant, and the hour a person
-// reads off it belongs to the counter the order was taken at rather than to
-// whichever browser opened the panel.
+// The shop's time zone: an order's hour is read as the counter saw it, not the viewing browser.
 const ZONE = 'America/Chicago';
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-// Fixed en-US locale so the mono spec type lines up the same for everyone.
-//
-// A date-only value is a square on a calendar rather than a moment: a due date
-// somebody picked is the 5th wherever it is read. It is held at UTC midnight
-// and written back out of UTC so it prints the square it came from, while a
-// full timestamp is written in the shop's zone.
+// Fixed en-US so mono spec type lines up for everyone. A date-only value is held at UTC midnight
+// and printed in UTC, so a picked due date is the same day everywhere.
 export function formatDate(value) {
   if (!value) return '-';
   const dateOnly = DATE_ONLY.exec(value);

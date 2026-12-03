@@ -5,7 +5,7 @@ import Reveal from '@components/motion/Reveal.jsx';
 import CountUp from '@components/motion/CountUp.jsx';
 import Timeline from '@components/sections/Timeline.jsx';
 import SectionHeading from '@components/ui/SectionHeading.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 const VALUES = [
@@ -40,7 +40,7 @@ export default function AboutView() {
             Our <span className="text-flare">Story</span>
           </h1>
         </div>
-        <ColorBar className="h-2" />
+        <PrintMarks className="h-2" />
       </section>
 
       <section className="skip-offscreen relative bg-paper-50 text-ink-950">

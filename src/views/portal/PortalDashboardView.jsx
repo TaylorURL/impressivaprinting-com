@@ -12,18 +12,16 @@ import { ROUTES, portalOrderPath } from '@constants/routes/RouteConstants.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
-import { PanelButton } from '@components/panel/PanelUI.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
-import {
-  EmptyState,
-  PanelCard,
-  PanelError,
-  PanelLoading,
-  SectionTitle,
-  SpecList,
-  StatGrid,
-  StatusChip,
-} from '@components/panel/PanelUI.jsx';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
+import { SectionTitle } from '@components/panel/SectionTitle.jsx';
+import { SpecList } from '@components/panel/SpecList.jsx';
+import { StatGrid } from '@components/panel/StatGrid.jsx';
+import { StatusChip } from '@components/panel/StatusChip.jsx';
 
 const ATTENTION_CTA = {
   'awaiting-artwork': 'Upload Artwork',

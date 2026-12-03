@@ -1,6 +1,5 @@
-// `distance` is total px of travel across the whole scroll window; negative
-// values move the content up. The travel comes off a view timeline, so it
-// runs on the compositor and stops on its own under reduced motion.
+// `distance` is total px of travel over the scroll window; negative moves content up. Runs on a
+// view timeline, so it stays on the compositor and stops on its own under reduced motion.
 export default function Parallax({
   as = 'div',
   axis = 'y',

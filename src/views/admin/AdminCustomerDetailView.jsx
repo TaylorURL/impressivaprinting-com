@@ -8,18 +8,16 @@ import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
-import { PanelButton } from '@components/panel/PanelUI.jsx';
+import { PanelButton } from '@components/panel/PanelButton.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
-import {
-  AREA,
-  EmptyState,
-  PanelCard,
-  PanelError,
-  PanelLoading,
-  SectionTitle,
-  SpecList,
-  StatGrid,
-} from '@components/panel/PanelUI.jsx';
+import { AREA } from '@constants/panel/PanelConstants.js';
+import { EmptyState } from '@components/panel/EmptyState.jsx';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
+import { SectionTitle } from '@components/panel/SectionTitle.jsx';
+import { SpecList } from '@components/panel/SpecList.jsx';
+import { StatGrid } from '@components/panel/StatGrid.jsx';
 
 export default function AdminCustomerDetailView() {
   const { customerId } = useParams();

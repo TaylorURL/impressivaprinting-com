@@ -1,10 +1,5 @@
-/*
- * Puts the CSS the first screen needs into the page and loads the full stylesheet
- * without holding up the first paint. Rules for data- and aria- attributes and the font
- * faces always go in, because those states appear only after the page loads.
- *
- * Run by `npm run build`, after the bundle exists and before paint-first.js.
- */
+// Inlines the first screen's CSS. data-, aria- and font-face rules always go in: those states
+// appear only after load. Runs in `npm run build`, after the bundle and before paint-first.js.
 import { readFileSync, writeFileSync } from 'node:fs';
 import Beasties from 'beasties';
 

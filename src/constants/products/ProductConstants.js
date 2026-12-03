@@ -1,6 +1,5 @@
-// No prices here on purpose — every job is quoted on request. `code` is the
-// shop SKU, shown as a print-spec accent; `swatch` is one ink chip, never used
-// as a full-card fill.
+// No prices: every job is quoted on request. `code` is the shop SKU; `swatch` is one ink chip,
+// never a full-card fill.
 export const PRODUCTS = [
   {
     id: 'business-cards',

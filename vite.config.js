@@ -3,9 +3,8 @@ import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
-// Dependencies are split away from application code so a route change ships
-// only the route. The order of the tests matters: lucide-react and
-// react-router both contain "react" in their paths.
+// Vendor code is split from app code so a route change ships only the route. Test order matters:
+// lucide-react and react-router both contain "react" in their paths.
 function manualChunks(id) {
   if (!id.includes('node_modules')) return undefined;
   if (id.includes('lucide-react')) return 'icons';
@@ -53,9 +52,8 @@ export default defineConfig({
     },
   },
   resolve: {
-    // One copy of each of these resolves for the whole graph, so a transitive
-    // dependency cannot pull a second React or a second Supabase client into
-    // the bundle.
+    // One copy of each for the whole graph, so no dependency pulls in a second React or
+    // a second Supabase client.
     dedupe: ['react', 'react-dom', 'react-router', 'react-router-dom', '@supabase/supabase-js'],
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

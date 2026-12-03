@@ -3,8 +3,8 @@ import { ArrowRight, Check } from 'lucide-react';
 import { SITE } from '@constants/site/SiteConstants.js';
 import Button from '@components/ui/Button.jsx';
 import Reveal from '@components/motion/Reveal.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
-import { fieldLabel, fieldInput } from '@components/ui/Field.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
+import { fieldLabel, fieldInput } from '@utils/ui/FieldUtility.js';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 const LABEL = fieldLabel('paper');
@@ -38,7 +38,7 @@ export default function ContactView() {
             Get in <span className="text-flare">Touch</span>
           </h1>
         </div>
-        <ColorBar className="h-2" />
+        <PrintMarks className="h-2" />
       </section>
 
       <section className="skip-offscreen relative bg-paper-50 text-ink-950">

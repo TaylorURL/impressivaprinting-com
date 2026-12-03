@@ -1,8 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
-// Colours resolve from the token block in src/styles/index.css so a class works in
-// all three themes. The channel form is what lets `bg-ink-950/70` still apply
-// an alpha on top of a variable.
+// Colours resolve from the token block in src/styles/index.css so classes work in all three
+// themes; the channel form lets `bg-ink-950/70` apply an alpha on a variable.
 const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 export default {
@@ -70,9 +69,8 @@ export default {
         body: ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', '"Space Mono Fallback"', 'ui-monospace', 'monospace'],
       },
-      // The codebase writes weights numerically (font-700) and leans on
-      // off-scale alpha steps (/2, /8, /12); without these entries Tailwind
-      // silently generates nothing for any of them.
+      // The code writes numeric weights (font-700) and off-scale alphas (/2, /8, /12);
+      // without these entries Tailwind silently generates nothing for them.
       fontWeight: {
         400: '400',
         500: '500',

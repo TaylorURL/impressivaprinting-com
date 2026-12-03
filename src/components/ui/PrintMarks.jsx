@@ -1,7 +1,7 @@
 // Print marks read as structure, not ornament — keep them to the
 // red-and-steel duotone rather than letting them drift into a CMYK rainbow.
 
-export function ColorBar({ className = '' }) {
+export function PrintMarks({ className = '' }) {
   return (
     <div className={`colorbar ${className}`} aria-hidden>
       <span className="bg-flare" />

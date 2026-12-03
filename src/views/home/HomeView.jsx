@@ -12,7 +12,7 @@ import SectionHeading from '@components/ui/SectionHeading.jsx';
 import WorkTile from '@components/sections/WorkTile.jsx';
 import SocialIcons from '@components/social/SocialIcons.jsx';
 import SocialSection from '@components/social/SocialSection.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
 const CATEGORIES = [
@@ -89,7 +89,7 @@ function Hero() {
           </div>
         </Reveal>
       </div>
-      <ColorBar className="h-2" />
+      <PrintMarks className="h-2" />
     </section>
   );
 }

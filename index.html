@@ -34,9 +34,8 @@
       crossorigin
     />
 
-    <!-- Fallback fonts sized like the real ones, so text doesn't shift when they swap.
-         They are here, not only in the stylesheet, because the swap happens before the
-         stylesheet arrives. -->
+    <!-- Fallback fonts sized like the real ones so text doesn't shift on swap. Inline, because
+         the swap happens before the stylesheet arrives. -->
     <style>
       @font-face {
         font-family: 'Anton Fallback';
@@ -257,9 +256,8 @@
       }
     </script>
     <script data-inline="/src/services/errors/ErrorReporterService.js"></script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. Deferred, so nothing on the page waits for it. -->
+    <!-- Traffic analytics. The site key is public by design: the collector accepts it only from
+         this site's origins. Deferred, so nothing waits for it. -->
     <script>
       addEventListener('load', function () {
         var tracker = document.createElement('script');
@@ -272,9 +270,8 @@
     </script>
   </head>
   <body>
-    <!-- The first screen, in the document. It paints before the bundle has
-         downloaded and the app replaces it on mount, so a reader on a slow
-         connection and a crawler with no JavaScript both get the page. -->
+    <!-- The first screen, in the document: it paints before the bundle loads and the app replaces
+         it on mount, so slow connections and crawlers without JavaScript still get the page. -->
     <div id="root">
       <main class="mx-auto max-w-[1400px] px-5 pb-20 pt-16 text-center sm:px-8 sm:pb-28 sm:pt-24">
         <picture>

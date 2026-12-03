@@ -8,9 +8,8 @@ import {
   metaFor,
 } from '@constants/seo/SEOConstants.js';
 
-// index.html carries the home page's head so a crawler that runs no script
-// still gets a title, a description and a share card. This rewrites that head
-// on every route change, which is the only way an SPA gives each URL its own.
+// index.html carries the home page's head for crawlers that run no script; this rewrites it on
+// each route change so every URL gets its own title, description and share card.
 const MANAGED = 'data-route-head';
 
 function upsert(tag, keyAttr, keyValue) {

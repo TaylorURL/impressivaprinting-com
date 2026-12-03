@@ -1,6 +1,5 @@
-// The order pipeline mirrors the process the marketing site promises:
-// submit art, proof, production, pickup. `step` drives the stepper;
-// canceled sits outside the pipeline entirely.
+// The pipeline matches the process the marketing site promises. `step` drives the stepper;
+// canceled sits outside the pipeline.
 export const ORDER_STATUSES = {
   'awaiting-artwork': {
     label: 'Awaiting Artwork',

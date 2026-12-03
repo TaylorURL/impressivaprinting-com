@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 
-// A registration mark strikes the page where the pointer lands and fades out.
-// It draws on its own fixed layer, so it answers the click without standing
-// between the reader and anything they meant to hit.
+// Draws on its own fixed layer, so the spark never stands between the pointer and
+// what it meant to hit.
 export default function ClickSpark() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');

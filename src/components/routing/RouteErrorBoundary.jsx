@@ -1,15 +1,12 @@
 import { Component } from 'react';
 import { useLocation } from 'react-router-dom';
 import Button from '@components/ui/Button.jsx';
-import { ColorBar } from '@components/ui/PrintMarks.jsx';
+import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 
-/**
- * Shown when a page's chunk cannot load, so React does not blank the whole page.
- * Built only from code that is already loaded, since anything it fetched could fail too.
- * React still logs the error, so the reporter sees it.
- */
-class RouteErrorBoundary extends Component {
+// Shown when a page's chunk fails to load. Built only from loaded code, since anything it
+// fetched could fail too. React still logs the error, so the reporter sees it.
+class RouteErrorCatcher extends Component {
   constructor(props) {
     super(props);
     this.state = { failed: false };
@@ -40,7 +37,7 @@ class RouteErrorBoundary extends Component {
         <h1 className="display mt-6 max-w-2xl text-4xl leading-[0.95] text-paper-100 sm:text-6xl">
           This Page Didn&apos;t Load
         </h1>
-        <ColorBar className="mt-4 h-2 w-40" />
+        <PrintMarks className="mt-4 h-2 w-40" />
         <p className="mt-6 max-w-md text-paper-100/55">
           Something went wrong fetching this page. Reloading usually sorts it out.
         </p>
@@ -58,7 +55,7 @@ class RouteErrorBoundary extends Component {
 }
 
 /** Gets the current location so it can reset on navigation. */
-export default function RouteBoundary({ children }) {
+export default function RouteErrorBoundary({ children }) {
   const location = useLocation();
-  return <RouteErrorBoundary resetKey={location.pathname}>{children}</RouteErrorBoundary>;
+  return <RouteErrorCatcher resetKey={location.pathname}>{children}</RouteErrorCatcher>;
 }

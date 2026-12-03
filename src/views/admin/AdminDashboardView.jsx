@@ -5,13 +5,11 @@ import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
 import { formatDateTime, plural } from '@utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
-import {
-  PanelCard,
-  PanelError,
-  PanelLoading,
-  SectionTitle,
-  StatGrid,
-} from '@components/panel/PanelUI.jsx';
+import { PanelCard } from '@components/panel/PanelCard.jsx';
+import { PanelError } from '@components/panel/PanelError.jsx';
+import { PanelLoading } from '@components/panel/PanelLoading.jsx';
+import { SectionTitle } from '@components/panel/SectionTitle.jsx';
+import { StatGrid } from '@components/panel/StatGrid.jsx';
 
 export default function AdminDashboardView() {
   const { data, loading, error, reload } = useStoreQuery(async () => {

@@ -15,9 +15,8 @@ function once(load) {
   };
 }
 
-// The auth client and store are loaded after the first screen, not in front of it:
-// most visitors never sign in. They retry like the routes do, so a tab open across a
-// deploy does not report a failed login for a session that is real.
+// Loaded after the first screen, since most visitors never sign in. Retries like the routes do,
+// so a tab open across a deploy does not report a failed login for a real session.
 const loadClient = once(
   withBuildRefresh(() => import('@/services/supabase/SupabaseClientService.js')),
 );
