@@ -197,8 +197,8 @@
   function failedUrl(target) {
     return target.currentSrc || target.src || target.href || '';
   }
-  // One AVIF failure turns AVIF off for the visit and falls back to the WebP; Picture reads the flag.
-  // The file name is passed in because currentSrc changes once the source is removed.
+  // One AVIF failure turns AVIF off for the visit and falls back to the WebP; Picture reads the
+  // flag. The file name is passed in because currentSrc changes once the source is removed.
   window.impressivaAvif = true;
   function noAvif(target, url) {
     if (!window.impressivaAvif) return;
