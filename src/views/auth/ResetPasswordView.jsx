@@ -13,7 +13,7 @@ const INPUT = fieldInput();
 // Where the emailed recovery link lands. Opening the link signs the visitor
 // in for this one purpose; without that session the form can only point back
 // at the request page.
-export default function ResetPassword() {
+export default function ResetPasswordView() {
   const { isAuthed, ready, completePasswordReset } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ password: '', confirm: '' });

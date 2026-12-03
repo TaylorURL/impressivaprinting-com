@@ -13,7 +13,7 @@ import {
   StatGrid,
 } from '@/components/panel/PanelUI.jsx';
 
-export default function AdminDashboard() {
+export default function AdminDashboardView() {
   const { data, loading, error, reload } = useStoreQuery(async () => {
     const [orders, users] = await Promise.all([store.getOrders(), store.getUsers()]);
     return { orders, users };

@@ -8,7 +8,7 @@ import PanelPage from '@/components/panel/PanelPage.jsx';
 import OrderList from '@/components/panel/OrderList.jsx';
 import { FIELD, FilterTabs, PanelError, PanelLoading } from '@/components/panel/PanelUI.jsx';
 
-export default function AdminOrders() {
+export default function AdminOrdersView() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const { data, loading, error, reload } = useStoreQuery(async () => {

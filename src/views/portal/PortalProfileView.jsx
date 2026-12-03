@@ -16,7 +16,7 @@ function Flash({ show, children }) {
   );
 }
 
-export default function PortalProfile() {
+export default function PortalProfileView() {
   const { user, refresh, changePassword } = useAuth();
   const [profile, setProfile] = useState({
     name: user.name,

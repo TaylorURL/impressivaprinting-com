@@ -11,7 +11,7 @@ import PanelPage from '@/components/panel/PanelPage.jsx';
 import UploadDrop from '@/components/panel/UploadDrop.jsx';
 import { AREA, FIELD, LABEL, PanelCard, PanelButton } from '@/components/panel/PanelUI.jsx';
 
-export default function NewOrder() {
+export default function NewOrderView() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({

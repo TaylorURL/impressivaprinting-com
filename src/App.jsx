@@ -18,27 +18,41 @@ const ProductsView = lazy(withBuildRefresh(() => import('@/views/products/Produc
 const WorkView = lazy(withBuildRefresh(() => import('@/views/work/WorkView.jsx')));
 const AboutView = lazy(withBuildRefresh(() => import('@/views/company/AboutView.jsx')));
 const ContactView = lazy(withBuildRefresh(() => import('@/views/company/ContactView.jsx')));
-const Privacy = lazy(withBuildRefresh(() => import('@views/legal/Privacy.jsx')));
-const Terms = lazy(withBuildRefresh(() => import('@views/legal/Terms.jsx')));
-const Login = lazy(withBuildRefresh(() => import('@views/auth/Login.jsx')));
-const Signup = lazy(withBuildRefresh(() => import('@views/auth/Signup.jsx')));
-const ForgotPassword = lazy(withBuildRefresh(() => import('@views/auth/ForgotPassword.jsx')));
-const ResetPassword = lazy(withBuildRefresh(() => import('@views/auth/ResetPassword.jsx')));
+const PrivacyView = lazy(withBuildRefresh(() => import('@/views/legal/PrivacyView.jsx')));
+const TermsView = lazy(withBuildRefresh(() => import('@/views/legal/TermsView.jsx')));
+const LoginView = lazy(withBuildRefresh(() => import('@/views/auth/LoginView.jsx')));
+const SignupView = lazy(withBuildRefresh(() => import('@/views/auth/SignupView.jsx')));
+const ForgotPasswordView = lazy(
+  withBuildRefresh(() => import('@/views/auth/ForgotPasswordView.jsx')),
+);
+const ResetPasswordView = lazy(
+  withBuildRefresh(() => import('@/views/auth/ResetPasswordView.jsx')),
+);
 const NotFoundView = lazy(withBuildRefresh(() => import('@/views/errors/NotFoundView.jsx')));
 
 const PortalLayout = lazy(withBuildRefresh(() => import('@/components/layout/PortalLayout.jsx')));
-const PortalDashboard = lazy(withBuildRefresh(() => import('@views/portal/PortalDashboard.jsx')));
-const PortalOrders = lazy(withBuildRefresh(() => import('@views/portal/PortalOrders.jsx')));
-const NewOrder = lazy(withBuildRefresh(() => import('@views/portal/NewOrder.jsx')));
-const PortalOrderDetail = lazy(
-  withBuildRefresh(() => import('@views/portal/PortalOrderDetail.jsx')),
+const PortalDashboardView = lazy(
+  withBuildRefresh(() => import('@/views/portal/PortalDashboardView.jsx')),
 );
-const PortalProfile = lazy(withBuildRefresh(() => import('@views/portal/PortalProfile.jsx')));
+const PortalOrdersView = lazy(
+  withBuildRefresh(() => import('@/views/portal/PortalOrdersView.jsx')),
+);
+const NewOrderView = lazy(withBuildRefresh(() => import('@/views/portal/NewOrderView.jsx')));
+const PortalOrderDetailView = lazy(
+  withBuildRefresh(() => import('@/views/portal/PortalOrderDetailView.jsx')),
+);
+const PortalProfileView = lazy(
+  withBuildRefresh(() => import('@/views/portal/PortalProfileView.jsx')),
+);
 
 const AdminLayout = lazy(withBuildRefresh(() => import('@/components/layout/AdminLayout.jsx')));
-const AdminDashboard = lazy(withBuildRefresh(() => import('@views/admin/AdminDashboard.jsx')));
-const AdminOrders = lazy(withBuildRefresh(() => import('@views/admin/AdminOrders.jsx')));
-const AdminOrderDetail = lazy(withBuildRefresh(() => import('@views/admin/AdminOrderDetail.jsx')));
+const AdminDashboardView = lazy(
+  withBuildRefresh(() => import('@/views/admin/AdminDashboardView.jsx')),
+);
+const AdminOrdersView = lazy(withBuildRefresh(() => import('@/views/admin/AdminOrdersView.jsx')));
+const AdminOrderDetailView = lazy(
+  withBuildRefresh(() => import('@/views/admin/AdminOrderDetailView.jsx')),
+);
 const AdminCustomersView = lazy(
   withBuildRefresh(() => import('@/views/admin/AdminCustomersView.jsx')),
 );
@@ -63,12 +77,12 @@ export default function App() {
               <Route path={ROUTES.work} element={<WorkView />} />
               <Route path={ROUTES.about} element={<AboutView />} />
               <Route path={ROUTES.contact} element={<ContactView />} />
-              <Route path={ROUTES.privacy} element={<Privacy />} />
-              <Route path={ROUTES.terms} element={<Terms />} />
-              <Route path={ROUTES.login} element={<Login />} />
-              <Route path={ROUTES.signup} element={<Signup />} />
-              <Route path={ROUTES.forgotPassword} element={<ForgotPassword />} />
-              <Route path={ROUTES.resetPassword} element={<ResetPassword />} />
+              <Route path={ROUTES.privacy} element={<PrivacyView />} />
+              <Route path={ROUTES.terms} element={<TermsView />} />
+              <Route path={ROUTES.login} element={<LoginView />} />
+              <Route path={ROUTES.signup} element={<SignupView />} />
+              <Route path={ROUTES.forgotPassword} element={<ForgotPasswordView />} />
+              <Route path={ROUTES.resetPassword} element={<ResetPasswordView />} />
               <Route path="*" element={<NotFoundView />} />
             </Route>
 
@@ -85,11 +99,11 @@ export default function App() {
                 </ProtectedRoute>
               }
             >
-              <Route index element={<PortalDashboard />} />
-              <Route path="orders" element={<PortalOrders />} />
-              <Route path="orders/new" element={<NewOrder />} />
-              <Route path="orders/:orderId" element={<PortalOrderDetail />} />
-              <Route path="profile" element={<PortalProfile />} />
+              <Route index element={<PortalDashboardView />} />
+              <Route path="orders" element={<PortalOrdersView />} />
+              <Route path="orders/new" element={<NewOrderView />} />
+              <Route path="orders/:orderId" element={<PortalOrderDetailView />} />
+              <Route path="profile" element={<PortalProfileView />} />
             </Route>
 
             <Route
@@ -100,9 +114,9 @@ export default function App() {
                 </ProtectedRoute>
               }
             >
-              <Route index element={<AdminDashboard />} />
-              <Route path="orders" element={<AdminOrders />} />
-              <Route path="orders/:orderId" element={<AdminOrderDetail />} />
+              <Route index element={<AdminDashboardView />} />
+              <Route path="orders" element={<AdminOrdersView />} />
+              <Route path="orders/:orderId" element={<AdminOrderDetailView />} />
               <Route path="customers" element={<AdminCustomersView />} />
               <Route path="customers/:customerId" element={<AdminCustomerDetailView />} />
             </Route>

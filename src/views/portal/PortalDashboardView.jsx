@@ -66,7 +66,7 @@ function AttentionRow({ order }) {
   );
 }
 
-export default function PortalDashboard() {
+export default function PortalDashboardView() {
   const { user } = useAuth();
   const { data, loading, error, reload } = useStoreQuery(
     () => store.getOrdersForUser(user.id),

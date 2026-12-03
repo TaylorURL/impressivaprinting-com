@@ -17,7 +17,7 @@ const FILTERS = {
   closed: (o) => CLOSED_STATUSES.includes(o.status),
 };
 
-export default function PortalOrders() {
+export default function PortalOrdersView() {
   const { user } = useAuth();
   const [filter, setFilter] = useState('all');
   const { data, loading, error, reload } = useStoreQuery(

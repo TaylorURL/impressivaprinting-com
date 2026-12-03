@@ -30,7 +30,7 @@ import {
 // for the customer to check before approving.
 const PROOF_STATUSES = ['in-review', 'proofing'];
 
-export default function AdminOrderDetail() {
+export default function AdminOrderDetailView() {
   const { orderId } = useParams();
   const navigate = useNavigate();
   const [error, setError] = useState('');

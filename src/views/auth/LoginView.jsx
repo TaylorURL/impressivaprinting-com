@@ -10,7 +10,7 @@ import { fieldLabel, fieldInput } from '@/components/ui/Field.jsx';
 const LABEL = fieldLabel();
 const INPUT = fieldInput();
 
-export default function Login() {
+export default function LoginView() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

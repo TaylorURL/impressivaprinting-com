@@ -29,7 +29,7 @@ import {
 // proof goes out. After that the artwork is locked to what was proofed.
 const EDITABLE_STATUSES = ['awaiting-artwork', 'in-review'];
 
-export default function PortalOrderDetail() {
+export default function PortalOrderDetailView() {
   const { orderId } = useParams();
   const { user } = useAuth();
   const [error, setError] = useState('');

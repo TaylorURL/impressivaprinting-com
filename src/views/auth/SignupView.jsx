@@ -15,7 +15,7 @@ function PageTitle({ children }) {
   return <h1 className="display mt-4 text-5xl text-paper-100">{children}</h1>;
 }
 
-export default function Signup() {
+export default function SignupView() {
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', company: '', email: '', password: '', confirm: '' });

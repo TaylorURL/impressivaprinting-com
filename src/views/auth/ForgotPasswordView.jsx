@@ -10,7 +10,7 @@ import { fieldLabel, fieldInput } from '@/components/ui/Field.jsx';
 const LABEL = fieldLabel();
 const INPUT = fieldInput();
 
-export default function ForgotPassword() {
+export default function ForgotPasswordView() {
   const { requestPasswordReset } = useAuth();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);

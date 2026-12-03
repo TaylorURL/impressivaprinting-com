@@ -1,7 +1,7 @@
 import { SITE } from '@/constants/site/SiteConstants.js';
 import LegalPage, { LegalSection, LegalText } from '@/components/layout/LegalPage.jsx';
 
-export default function Privacy() {
+export default function PrivacyView() {
   return (
     <LegalPage
       kicker="Privacy"
