@@ -1,5 +1,5 @@
-import { SITE } from '@constants/site.js';
-import { SOCIAL_ICONS } from '@components/social/socialIconMap.jsx';
+import { SITE } from '@/constants/site/SiteConstants.js';
+import { SOCIAL_ICONS } from '@/constants/social/SocialIconConstants.jsx';
 
 export default function SocialIcons({
   className = '',

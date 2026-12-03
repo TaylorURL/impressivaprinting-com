@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { ORDER_STATUSES, SHOP_ACTIONS } from '@constants/orders.js';
-import { ROUTES, adminCustomerPath } from '@constants/routes.js';
-import { buildFileRecords } from '@utils/files.js';
-import { formatDate } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { ORDER_STATUSES, SHOP_ACTIONS } from '@/constants/orders/OrderConstants.js';
+import { ROUTES, adminCustomerPath } from '@/constants/routes/RouteConstants.js';
+import { buildFileRecords } from '@/utils/files/FileUtility.js';
+import { formatDate } from '@/utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderStepper from '@components/panel/OrderStepper.jsx';

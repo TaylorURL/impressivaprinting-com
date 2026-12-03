@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Check, UserX } from 'lucide-react';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { ACTIVE_STATUSES } from '@constants/orders.js';
-import { ROUTES, adminOrderPath } from '@constants/routes.js';
-import { formatDate } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { ACTIVE_STATUSES } from '@/constants/orders/OrderConstants.js';
+import { ROUTES, adminOrderPath } from '@/constants/routes/RouteConstants.js';
+import { formatDate } from '@/utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import { PanelButton } from '@components/panel/ui.jsx';

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { UploadCloud } from 'lucide-react';
-import { ACCEPTED_EXTENSIONS } from '@utils/files.js';
+import { ACCEPTED_EXTENSIONS } from '@/utils/files/FileUtility.js';
 
 export default function UploadDrop({ onFiles, compact = false }) {
   const inputRef = useRef(null);

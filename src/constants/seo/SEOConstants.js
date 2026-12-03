@@ -1,4 +1,4 @@
-import { ROUTES } from '@constants/routes.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
 
 // The public origin every canonical, share card and structured-data URL is
 // built from. It has to be absolute: a relative og:image is dropped by every

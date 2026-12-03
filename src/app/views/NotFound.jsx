@@ -1,4 +1,4 @@
-import { ROUTES } from '@constants/routes.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
 import { ColorBar } from '@components/ui/PrintMarks.jsx';
 

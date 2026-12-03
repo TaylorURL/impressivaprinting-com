@@ -6,8 +6,8 @@ import ProtectedRoute from '@components/routing/ProtectedRoute.jsx';
 import RouteErrorBoundary from '@components/routing/RouteErrorBoundary.jsx';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
 import RouteHead from '@components/routing/RouteHead.jsx';
-import { ROUTES } from '@constants/routes.js';
-import { withBuildRefresh } from '@utils/chunk-recovery.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
+import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
 import Home from '@views/Home.jsx';
 
 // Home ships with the entry chunk because it is the page most arrivals land

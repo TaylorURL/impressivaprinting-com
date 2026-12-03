@@ -1,4 +1,4 @@
-import { TIMELINE } from '@constants/content.js';
+import { TIMELINE } from '@/constants/content/ContentConstants.js';
 
 // The rail fills as the section travels the viewport and each milestone lifts
 // to full strength as it arrives. Both come off view timelines, so the scroll

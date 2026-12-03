@@ -1,7 +1,6 @@
-import { startTransition, useCallback, useEffect, useMemo, useState } from 'react';
-import { AuthContext } from '@context/authContext.js';
-import { mayHoldSession } from '@data/supabaseProject.js';
-import { withBuildRefresh } from '@utils/chunk-recovery.js';
+import { createContext, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
+import { mayHoldSession } from '@/constants/supabase/SupabaseConfig.js';
+import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
 
 // Holds the module a loader fetched, so a second caller reuses the first
 // caller's work instead of asking for the same chunk again. A rejection is
@@ -32,10 +31,12 @@ function once(load) {
 // sharper reason: a tab left open across a deploy asks for a filename the
 // host has replaced, and a sign-in that loses the store there would tell
 // somebody their login failed while the session it opened is real.
-const loadClient = once(withBuildRefresh(() => import('@data/supabaseClient.js')));
+const loadClient = once(
+  withBuildRefresh(() => import('@/services/supabase/SupabaseClientService.js')),
+);
 const getSupabase = () => loadClient().then((m) => m.supabase);
 
-const loadStore = once(withBuildRefresh(() => import('@data/store.js')));
+const loadStore = once(withBuildRefresh(() => import('@/services/store/StoreService.js')));
 const getStore = () => loadStore().then((m) => m.store);
 
 // Runs the work once the page has finished and the browser has nothing better
@@ -68,6 +69,8 @@ function friendlyAuthError(error) {
     return 'Too many attempts. Wait a minute and try again.';
   return message || 'Something went wrong. Try again.';
 }
+
+export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   // The Supabase session says who is signed in; `user` is their profile row,

@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowUp, CornerDownLeft, Package, Search, UserRound } from 'lucide-react';
-import { store } from '@data/store.js';
-import { adminCustomerPath, adminOrderPath, portalOrderPath } from '@constants/routes.js';
+import { store } from '@/services/store/StoreService.js';
+import {
+  adminCustomerPath,
+  adminOrderPath,
+  portalOrderPath,
+} from '@/constants/routes/RouteConstants.js';
 import { StatusChip } from '@components/panel/ui.jsx';
 
 // Cmd/Ctrl+K. Searches orders (number, product, customer), customers on the

@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@hooks/useAuth.js';
-import { ROUTES } from '@constants/routes.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
 
 export default function ProtectedRoute({ children, adminOnly = false }) {
   const { isAuthed, isAdmin, ready } = useAuth();

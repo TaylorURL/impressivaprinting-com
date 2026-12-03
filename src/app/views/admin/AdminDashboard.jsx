@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { ROUTES, adminOrderPath } from '@constants/routes.js';
-import { formatDateTime, plural } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { ROUTES, adminOrderPath } from '@/constants/routes/RouteConstants.js';
+import { formatDateTime, plural } from '@/utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
 import {

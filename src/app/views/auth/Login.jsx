@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth.js';
-import { ROUTES } from '@constants/routes.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
 import AuthShell from '@components/layout/AuthShell.jsx';
 import { fieldLabel, fieldInput } from '@components/ui/Field.jsx';

@@ -2,10 +2,14 @@ import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth.js';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { ACTIVE_STATUSES, ORDER_STATUSES, PIPELINE_STEPS } from '@constants/orders.js';
-import { ROUTES, portalOrderPath } from '@constants/routes.js';
-import { SITE } from '@constants/site.js';
+import { store } from '@/services/store/StoreService.js';
+import {
+  ACTIVE_STATUSES,
+  ORDER_STATUSES,
+  PIPELINE_STEPS,
+} from '@/constants/orders/OrderConstants.js';
+import { ROUTES, portalOrderPath } from '@/constants/routes/RouteConstants.js';
+import { SITE } from '@/constants/site/SiteConstants.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import { PanelButton } from '@components/panel/ui.jsx';

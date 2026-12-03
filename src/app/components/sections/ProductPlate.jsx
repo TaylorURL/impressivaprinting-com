@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { ROUTES } from '@constants/routes.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
 
 export default function ProductPlate({ product, index, tone = 'ink' }) {
   const paper = tone === 'paper';

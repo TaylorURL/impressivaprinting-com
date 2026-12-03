@@ -53,7 +53,7 @@ done
 # The faces are vendored rather than built, so a fresh drop from the foundry
 # arrives carrying everything. These are the cuts that take one back down to
 # what the site can render, recorded beside the images so a replacement does
-# not quietly reinstate the rest. Run them from src/fonts after dropping a new
+# not quietly reinstate the rest. Run them from src/styles/fonts after dropping a new
 # file in; they need fonttools with brotli.
 #
 # They live under src rather than in public because a file in public keeps its

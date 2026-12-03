@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth.js';
-import { store } from '@data/store.js';
-import { formatDate } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { formatDate } from '@/utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import { FIELD, LABEL, PanelCard, SpecList, PanelButton } from '@components/panel/ui.jsx';

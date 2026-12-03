@@ -1,6 +1,6 @@
 import Reveal from '@components/motion/Reveal.jsx';
 import { ColorBar } from '@components/ui/PrintMarks.jsx';
-import { WRAP } from '@constants/layout.js';
+import { WRAP } from '@/constants/layout/LayoutConstants.js';
 
 // The shell every legal page renders into: dark hero, then a narrow prose
 // column on paper. `title` and `accent` split the heading so the accent half

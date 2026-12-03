@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatDate } from '@utils/format.js';
+import { formatDate } from '@/utils/format/FormatUtility.js';
 import { CARD_CLASS, StatusChip, EmptyState } from '@components/panel/ui.jsx';
 
 // One order table for both panels. Passing `customerFor` resolves an order's

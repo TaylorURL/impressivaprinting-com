@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '@hooks/useAuth.js';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { CUSTOMER_ACTIONS, ORDER_STATUSES } from '@constants/orders.js';
-import { ROUTES } from '@constants/routes.js';
-import { buildFileRecords } from '@utils/files.js';
-import { formatDate } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { CUSTOMER_ACTIONS, ORDER_STATUSES } from '@/constants/orders/OrderConstants.js';
+import { ROUTES } from '@/constants/routes/RouteConstants.js';
+import { buildFileRecords } from '@/utils/files/FileUtility.js';
+import { formatDate } from '@/utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderStepper from '@components/panel/OrderStepper.jsx';

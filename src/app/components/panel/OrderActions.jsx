@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ORDER_ACTIONS } from '@constants/orders.js';
+import { ORDER_ACTIONS } from '@/constants/orders/OrderConstants.js';
 
 import { AREA, LABEL, PanelButton } from '@components/panel/ui.jsx';
 

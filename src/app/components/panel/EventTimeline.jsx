@@ -1,5 +1,5 @@
 import { CircleDot, MessageSquare, PackagePlus, Paperclip } from 'lucide-react';
-import { formatDateTime } from '@utils/format.js';
+import { formatDateTime } from '@/utils/format/FormatUtility.js';
 
 const KIND_ICON = {
   created: PackagePlus,

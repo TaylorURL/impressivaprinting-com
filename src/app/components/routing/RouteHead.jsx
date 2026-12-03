@@ -1,6 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { OG_IMAGE, ORIGIN, TWITTER_CARD, breadcrumbFor, metaFor } from '@constants/seo.js';
+import {
+  OG_IMAGE,
+  ORIGIN,
+  TWITTER_CARD,
+  breadcrumbFor,
+  metaFor,
+} from '@/constants/seo/SEOConstants.js';
 
 // index.html carries the home page's head so a crawler that runs no script
 // still gets a title, a description and a share card. This rewrites that head

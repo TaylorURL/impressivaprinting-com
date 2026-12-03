@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useStoreQuery } from '@hooks/useStoreQuery.js';
-import { store } from '@data/store.js';
-import { ACTIVE_STATUSES } from '@constants/orders.js';
-import { adminCustomerPath } from '@constants/routes.js';
-import { formatDate, initials } from '@utils/format.js';
+import { store } from '@/services/store/StoreService.js';
+import { ACTIVE_STATUSES } from '@/constants/orders/OrderConstants.js';
+import { adminCustomerPath } from '@/constants/routes/RouteConstants.js';
+import { formatDate, initials } from '@/utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import { EmptyState, FIELD, PanelError, PanelLoading } from '@components/panel/ui.jsx';
 

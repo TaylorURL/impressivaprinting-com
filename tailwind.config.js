@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-// Colours resolve from the token block in src/index.css so a class works in
+// Colours resolve from the token block in src/styles/index.css so a class works in
 // all three themes. The channel form is what lets `bg-ink-950/70` still apply
 // an alpha on top of a variable.
 const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
