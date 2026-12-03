@@ -5,21 +5,9 @@ import { ColorBar } from '@components/ui/PrintMarks.jsx';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 
 /**
- * What the reader gets when a page cannot be loaded.
- *
- * Every route below the home page is a chunk fetched on navigation, and a
- * request that does not land rejects the import. React turns that rejection
- * into a render error, and with nothing above it to catch one it unmounts the
- * entire tree - so the reader was left on an empty document with no nav, no
- * footer and no way back. This is the page that stands there instead: it says
- * the page did not load, offers to try again, and keeps a link to somewhere
- * that works.
- *
- * It is deliberately built from nothing that is loaded on demand. Anything the
- * fallback itself had to fetch could fail for the same reason the page did.
- *
- * The error is not swallowed on the way past: React logs it as it hands it over,
- * so the page reporter still files it.
+ * Shown when a page's chunk cannot load, so React does not blank the whole page.
+ * Built only from code that is already loaded, since anything it fetched could fail too.
+ * React still logs the error, so the reporter sees it.
  */
 class RouteErrorBoundary extends Component {
   constructor(props) {
@@ -32,9 +20,7 @@ class RouteErrorBoundary extends Component {
     return { failed: true };
   }
 
-  // Navigating somewhere else is a new attempt at a different page, so the
-  // boundary stands aside for it rather than holding the fallback over a route
-  // that was never tried.
+  // Going to another page is a new try, so the boundary resets when the location changes.
   componentDidUpdate(previous) {
     if (this.state.failed && previous.resetKey !== this.props.resetKey) {
       this.setState({ failed: false });
@@ -71,10 +57,7 @@ class RouteErrorBoundary extends Component {
   }
 }
 
-/**
- * The boundary, told which route it is standing over so it can stand aside when
- * the reader goes somewhere else.
- */
+/** Gets the current location so it can reset on navigation. */
 export default function RouteBoundary({ children }) {
   const location = useLocation();
   return <RouteErrorBoundary resetKey={location.pathname}>{children}</RouteErrorBoundary>;

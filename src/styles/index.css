@@ -1,10 +1,5 @@
-/* The four faces the site sets, self-hosted and cut to the Latin subset so
-   nothing on the critical path waits on an origin the site does not own.
-   Archivo and Inter ship as variable files, which is why one file answers for
-   every weight the design uses. Both are cut to the range the design actually
-   sets rather than the range the face can reach: the axis a variable font
-   carries is paid for in every byte of it, and nothing here asks for a weight
-   under 400 or over 800. */
+/* Self-hosted fonts cut to Latin, so the first screen waits on no other server. The
+   variable files are trimmed to weights 400-800, the only ones the design uses. */
 @font-face {
   font-family: 'Anton';
   font-style: normal;
@@ -781,9 +776,8 @@
   }
 }
 
-/* Moved here from the Tailwind config: the sheen is played by .shine:hover
-   rather than by an animate-* utility, so Tailwind never emitted it and the
-   rule below had no keyframes to run. */
+/* The sheen runs from .shine:hover, not an animate-* utility, so its keyframes live
+   here: Tailwind would never emit them. */
 @keyframes shine {
   0% {
     transform: translateX(-120%) skewX(-18deg);

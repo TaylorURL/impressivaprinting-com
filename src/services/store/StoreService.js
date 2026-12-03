@@ -1,8 +1,5 @@
-// The data layer over Supabase. Accounts, orders, files and the activity
-// timeline live in Postgres behind row level security; auth itself is
-// handled by Supabase Auth through AuthContext. Every function here is
-// async and returns app-shaped objects (camelCase, files/events attached),
-// so views never see database rows.
+// The data layer over Supabase. Every function is async and returns app-shaped objects
+// (camelCase, files and events attached), so views never see database rows.
 
 import {
   CUSTOMER_ACTIONS,
@@ -12,8 +9,8 @@ import {
 } from '@constants/orders/OrderConstants.js';
 import { supabase } from '@/services/supabase/SupabaseClientService.js';
 
-// List views only need file names and counts; the ~megabyte data URLs are
-// pulled only when an order detail view asks for them.
+// List views need only file names and counts; the large data URLs load only on an
+// order detail view.
 const FILE_META_COLUMNS = 'id, file_name, file_type, size, uploaded_by, uploaded_at';
 const EVENT_COLUMNS = 'id, actor, kind, label, note, at';
 const ORDER_COLUMNS =
@@ -301,9 +298,8 @@ export const store = {
     }
   },
 
-  // Status changes are compare-and-set on the status the caller saw, so a
-  // button rendered from a stale view refuses instead of rewriting history.
-  // The database enforces the same rule for customers regardless.
+  // Status changes are compare-and-set on the status the caller saw, so a button from a
+  // stale view refuses instead of overwriting. The database enforces this for customers too.
   async moveOrder(orderId, fromStatus, toStatus, actor, { label, note = '' } = {}) {
     const { data, error } = await supabase
       .from('orders')

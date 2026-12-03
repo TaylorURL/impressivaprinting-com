@@ -25,12 +25,8 @@ export default function Layout() {
       <ScrollProgressBar />
       <SocialRail />
       <Nav />
-      {/* The boundary sits inside the chrome, so the bar and the footer stay
-          put while a route chunk arrives, and is keyed on the path so each
-          route mounts its own. A navigation is a transition, and React holds a
-          boundary already on screen at its old content rather than swapping in
-          a fallback, so one boundary shared across routes shows the page being
-          left for as long as the next chunk takes. */}
+      {/* Inside the header and footer, so they stay put while a page loads. Keyed on the
+          path: one shared boundary would keep showing the old page until the next loads. */}
       <main className="pt-[var(--header-height)]">
         <Suspense key={pathname} fallback={<RouteFallback />}>
           <Outlet />

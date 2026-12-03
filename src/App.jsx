@@ -10,10 +10,8 @@ import { ROUTES } from '@constants/routes/RouteConstants.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
 import HomeView from '@views/home/HomeView.jsx';
 
-// Home ships with the entry chunk because it is the page most arrivals land
-// on; every other route is its own chunk, fetched when someone navigates to
-// it. The portal and the admin panel carry the whole tool surface, so keeping
-// them out of the storefront download is most of the saving.
+// Home ships in the entry chunk because most visitors land there. Every other route
+// is its own chunk, which keeps the portal and admin out of the storefront download.
 const ProductsView = lazy(withBuildRefresh(() => import('@views/products/ProductsView.jsx')));
 const WorkView = lazy(withBuildRefresh(() => import('@views/work/WorkView.jsx')));
 const AboutView = lazy(withBuildRefresh(() => import('@views/company/AboutView.jsx')));
@@ -61,9 +59,8 @@ export default function App() {
     <>
       <RouteHead />
       <ClickSpark />
-      {/* A route is a chunk fetched on navigation, so a lost request is a
-          render error. The boundary is what the reader meets instead of the
-          empty document React leaves when nothing catches one. */}
+      {/* A lost chunk request becomes a render error; this boundary shows a page for it
+          instead of a blank one. */}
       <RouteErrorBoundary>
         <Suspense fallback={<RouteFallback />}>
           <Routes>

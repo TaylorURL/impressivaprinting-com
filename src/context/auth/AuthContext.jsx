@@ -2,10 +2,8 @@ import { createContext, startTransition, useCallback, useEffect, useMemo, useSta
 import { mayHoldSession } from '@constants/supabase/SupabaseConfig.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
 
-// Holds the module a loader fetched, so a second caller reuses the first
-// caller's work instead of asking for the same chunk again. A rejection is
-// dropped rather than held: one bad moment on the network should cost the
-// next sign-in a retry, not the rest of the page's life.
+// Shares one fetch between callers. A failed fetch is forgotten, so the next sign-in
+// tries again.
 function once(load) {
   let pending;
   return () => {
@@ -17,20 +15,9 @@ function once(load) {
   };
 }
 
-// The auth client and the data layer over it are fifty-odd kilobytes of code
-// that a reader who never signs in never runs. Named as static imports they
-// join the entry's own dependencies, so the browser has to fetch, parse and
-// evaluate all of it before React is allowed to mount — the shop's first
-// screen waits on a session check for a session almost nobody has. Reached
-// through these accessors instead, the same modules arrive after the mount
-// rather than in front of it. Everything below that touches them is already
-// async, so awaiting one module more costs the signed-in path a round trip
-// and costs the first screen nothing.
-//
-// They carry the same build refresh the routes in App.jsx do, and for a
-// sharper reason: a tab left open across a deploy asks for a filename the
-// host has replaced, and a sign-in that loses the store there would tell
-// somebody their login failed while the session it opened is real.
+// The auth client and store are loaded after the first screen, not in front of it:
+// most visitors never sign in. They retry like the routes do, so a tab open across a
+// deploy does not report a failed login for a session that is real.
 const loadClient = once(
   withBuildRefresh(() => import('@/services/supabase/SupabaseClientService.js')),
 );
@@ -39,12 +26,8 @@ const getSupabase = () => loadClient().then((m) => m.supabase);
 const loadStore = once(withBuildRefresh(() => import('@/services/store/StoreService.js')));
 const getStore = () => loadStore().then((m) => m.store);
 
-// Runs the work once the page has finished and the browser has nothing better
-// to do. The client is still wanted on a page nobody is signed in on — a
-// sign-in in another tab arrives through its subscription, and the login form
-// should not have to start its download cold — but it is wanted behind the
-// first screen rather than in front of it. The timeout is the promise that
-// idle eventually arrives on a page that never goes quiet.
+// Runs the work when the browser is idle, so the client still loads (for a sign-in from
+// another tab, or the login form) without slowing the first screen. The timeout caps the wait.
 function whenIdle(run) {
   const queue = () => {
     if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 4000 });
@@ -81,10 +64,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    // The subscription cannot be handed back from the effect body, because
-    // the client it comes from has not arrived yet. Cleanup takes it through
-    // this binding instead, and an unmount that beats the module leaves
-    // `active` false, so no subscription is ever opened to leak.
+    // The client arrives later, so cleanup reads the subscription from this binding. An
+    // unmount before the client arrives leaves `active` false, so nothing leaks.
     let unsubscribe;
     const connect = () => {
       if (!active) return;
@@ -100,24 +81,20 @@ export function AuthProvider({ children }) {
             if (!data?.claims) setReady(true);
           });
           const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
-            // No supabase calls in this callback — the client holds its auth lock
-            // while it runs. The profile loads in the effect below instead.
+            // No supabase calls in this callback: the client holds its auth lock while it runs.
+            // The profile loads in the effect below.
             setSessionUserId(session?.user?.id ?? null);
           });
           unsubscribe = () => subscription.subscription.unsubscribe();
         })
-        // A client that never arrives is nobody signed in. Saying so hands the
-        // protected routes their login redirect, where holding `ready` false
-        // would leave them on an empty page instead.
+        // A client that never arrives means nobody is signed in, so protected routes redirect
+        // to login instead of waiting on an empty page.
         .catch(() => {
           if (active) setReady(true);
         });
     };
-    // Whether anybody is signed in is readable without the client, and for a
-    // reader who is not there is nothing for it to resolve — so `ready` is
-    // already true and the download can wait for the page to be idle. It is
-    // the difference between the first screen having the connection to itself
-    // and sharing it with 210KB of session code for a session nobody has.
+    // With no stored session, `ready` is already true, so the client download waits for idle
+    // and the first screen keeps the connection to itself.
     if (mayHoldSession()) {
       connect();
     } else {
@@ -144,7 +121,7 @@ export function AuthProvider({ children }) {
         if (profile) {
           setUser(profile);
         } else {
-          // A session for an account that no longer exists (removed customer).
+          // A session for an account that no longer exists (a removed customer).
           getSupabase().then((supabase) => supabase.auth.signOut());
           setUser(null);
         }
@@ -200,11 +177,8 @@ export function AuthProvider({ children }) {
     return profile;
   }, []);
 
-  // The state clear rides the same transition as the router's post-logout
-  // navigation. A sync clear re-renders the protected layout while the URL
-  // still points at it, and ProtectedRoute's login redirect then beats the
-  // intended "back to home" navigation. The server-side sign-out finishes
-  // in the background.
+  // The state clears in the same transition as the logout navigation; a sync clear lets
+  // ProtectedRoute's login redirect beat the move to home. Sign-out finishes in the background.
   const logout = useCallback(() => {
     getSupabase().then((supabase) => supabase.auth.signOut());
     startTransition(() => setUser(null));

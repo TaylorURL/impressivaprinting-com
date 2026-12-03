@@ -6,22 +6,8 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 /**
- * What the page's own error reporter does with a throw raised inside the
- * visitor's browser rather than by the site.
- *
- * An extension's messaging call fails with an Error the page can see and a
- * stack the page cannot: the extension APIs on iOS are a native bridge, so
- * Safari hands the rejection over with an empty stack and the message as the
- * whole of the evidence. The reporter decides those by where the frames point,
- * which is the right question with frames to read and no question at all
- * without them, so one of these filed as this site's fault.
- *
- * Both directions are asked, and the second matters more. The guard decides
- * what never reaches the collector, so one that widened onto the site's own
- * throws would be the reporter going quiet on real faults, and nothing
- * announces a filter that has started swallowing too much. The question is put
- * to the reporter as the page serves it rather than to the source, so a rule
- * that stops being reached fails here whatever the file looks like.
+ * Checks the reporter's extension filter both ways: extension failures are held,
+ * and the site's own errors still get reported.
  */
 
 const reporter = readFileSync(
@@ -30,9 +16,8 @@ const reporter = readFileSync(
 );
 
 /**
- * Stands the reporter up on its own and hands back what it posted and what it
- * held. Nothing here offers a `Worker`, so reports fall through to
- * `sendBeacon`, which is the one transport a test can read.
+ * Runs the reporter in a sandbox. No `Worker` exists here, so reports fall back
+ * to `sendBeacon`, which the test can read.
  */
 function collector() {
   const posted = [];
@@ -75,16 +60,12 @@ function collector() {
   new vm.Script(reporter, { filename: 'https://impressivaprinting.com/' }).runInContext(context);
   return {
     posted,
-    /**
-     * Hands the page's own `unhandledrejection` listener an event, which is the
-     * only way to ask what it does with one. Reading the source instead is how
-     * a filter gets to be documented, correct and never reached.
-     */
+    /** Sends an event to the reporter's `unhandledrejection` listener. */
     rejects(reason) {
       for (const handler of listeners.unhandledrejection || [])
         handler({ reason, preventDefault() {} });
     },
-    /** The same question on the error handler, for a throw of the site's own. */
+    /** Sends an event to the reporter's error listener. */
     throws(event) {
       for (const handler of listeners.error || [])
         handler({ preventDefault() {}, target: sandbox, ...event });

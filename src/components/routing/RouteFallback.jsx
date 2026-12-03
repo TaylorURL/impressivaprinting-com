@@ -1,19 +1,8 @@
 /**
- * Stands in while a route chunk arrives.
- *
- * The storefront shape is the header every page below the home page opens
- * with: the dark cropmarked band, the same wrapper padding, the meta rule, the
- * display heading, the lead, and the colour bar closing it. Each bar carries
- * the box its own line occupies, so the heading lands where the bar was rather
- * than near it, and the band is the height the real one resolves to. A change
- * to that header belongs here in the same edit.
- *
- * `panel` drops the band for the portal and admin shells, which open on a
- * panel rather than a header and would be wrong behind a dark hero.
- *
- * The bars are held at zero opacity for the first 300ms by animate-deferred-in,
- * so a chunk that lands from cache never flashes a placeholder. The band itself
- * paints immediately and holds the box throughout.
+ * Placeholder while a route chunk loads. It matches the page header's shape and size,
+ * so nothing jumps; change it together with that header. `panel` drops the dark band
+ * for the portal and admin. The bars stay hidden for 300ms, so a cached chunk never
+ * flashes them.
  */
 export default function RouteFallback({ className = '', panel = false }) {
   if (panel) {
@@ -42,9 +31,7 @@ export default function RouteFallback({ className = '', panel = false }) {
       >
         <div className="mx-auto max-w-[1400px] px-5 pb-12 pt-14 sm:px-8 sm:pt-20">
           <div className="animate-deferred-in" aria-hidden="true">
-            {/* The meta rule carries its own bottom padding and border, so the
-                box it holds is the kicker's line plus that padding rather than
-                a height chosen to look close. */}
+            {/* The rule's own padding and border set its height, matching the real header. */}
             <div className="border-b border-paper-100/12 pb-4">
               <div data-skeleton="meta" className="h-[11.2px] w-32 bg-paper-100/8" />
             </div>

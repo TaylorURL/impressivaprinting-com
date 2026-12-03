@@ -136,7 +136,6 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
 
   return (
     <div className="relative min-h-dvh overflow-x-clip bg-ink-950 text-[14px]">
-      {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-sticky hidden w-56 flex-col border-r border-paper-100/8 bg-ink-900 lg:flex">
         <div className="flex items-center gap-3 px-4 pb-2 pt-4">
           <Link to={ROUTES.home} aria-label="Impressiva Printing Home" className="shrink-0">
@@ -159,7 +158,6 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
         {sidebarFooter}
       </aside>
 
-      {/* Mobile top bar + drawer */}
       <header className="sticky top-0 z-sticky lg:hidden">
         <div className="border-b border-paper-100/8 bg-ink-900">
           <div className="flex items-center justify-between px-4 py-3">
@@ -208,9 +206,8 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
 
       <main className="lg:pl-56">{children}</main>
 
-      {/* The panels carry no marketing footer, so this one holds the rail
-          alone, in the shell's own ground and ink, lined up with the content
-          column. */}
+      {/* The panels have no marketing footer, so this one holds only the rail, lined up
+          with the content column. */}
       <footer className="bg-ink-950 text-paper-100 lg:pl-56">
         <SplitRail />
       </footer>
