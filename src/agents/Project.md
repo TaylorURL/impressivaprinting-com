@@ -6,7 +6,7 @@ Website and customer portal for a print shop. The public side is the catalog and
 
 - There is no app server. The React app talks to Supabase directly, and row level security in Postgres decides who sees what: staff see everything, customers see their own accounts, orders, files and timeline.
 - Order status moves are enforced by triggers on `orders`. A customer may only make their own moves (submit art, pull it back, cancel while waiting on art, approve or reject a proof); anything else raises "That status change is the shop's to make."
-- Status updates are compare-and-set against the status the caller last saw. Never write a status update without that check, or a stale page overwrites what staff just did.
+- A write to an order's status is compare-and-set against the status the caller last saw. Never change a status without that check, or a stale page overwrites what staff just did.
 - Artwork and proofs are data URLs in `order_files`, capped at 4 MB in the app. List queries must skip `data_url`; only the order detail view loads it.
 - Staff are whoever is listed in `admin_emails`; the signup trigger gives them the admin role.
 - `admin_remove_customer` deletes a customer's auth account, profile, orders and files in one call, and never touches staff.
