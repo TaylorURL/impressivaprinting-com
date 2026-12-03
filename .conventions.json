@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/main.jsx", "src/App.jsx"],
+  "acronyms": ["SEO", "CSS"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo."
+  }
+}
