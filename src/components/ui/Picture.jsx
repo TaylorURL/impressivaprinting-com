@@ -1,20 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// One photo in AVIF and WebP at each width its layout needs. `src` has no extension;
-// scripts/images.sh builds the files beside it under the same name.
-//
-// `eager` skips lazy loading. `priority` also raises fetch priority and decodes in sync,
-// so only the largest image on the first screen should set it.
-//
-// A failed photo is asked for again after 0.5, 2.5 and 7 seconds, which covers a
-// short network drop. Each try swaps in a fresh picture element with the same URLs:
-// a query string would miss the edge cache and show up as a different file.
-//
-// The second try drops AVIF for the whole visit (ErrorReporterService.js sets the flag on the first
-// failure), since a file that will not decode fails the same way every time.
-// Coming back online or to the tab buys one more try. Each failed try spends one step,
-// even when the browser reports it twice. If the photo never comes, the frame keeps
-// its size and shows a panel with the alt text.
+// Retries swap in a fresh picture element with the same URLs, because a query string
+// would miss the edge cache; AVIF is dropped after one failure, since it fails every time.
 const RETRY_DELAYS_MS = [500, 2500, 7000];
 const LAST = RETRY_DELAYS_MS.length;
 const LADDER_SECONDS = Math.round(RETRY_DELAYS_MS.reduce((total, ms) => total + ms, 0) / 1000);

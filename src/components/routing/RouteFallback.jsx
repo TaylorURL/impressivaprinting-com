@@ -1,9 +1,5 @@
-/**
- * Placeholder while a route chunk loads. It matches the page header's shape and size,
- * so nothing jumps; change it together with that header. `panel` drops the dark band
- * for the portal and admin. The bars stay hidden for 300ms, so a cached chunk never
- * flashes them.
- */
+// Matches the page header's shape and size so nothing jumps; change it with that header.
+// The bars stay hidden for 300ms, so a page that loads from cache never flashes them.
 export default function RouteFallback({ className = '', panel = false }) {
   if (panel) {
     return (

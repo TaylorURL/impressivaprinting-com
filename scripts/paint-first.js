@@ -1,14 +1,5 @@
-/*
- * Starts the bundle after the first frame, so the markup already in index.html paints
- * first. A hidden tab never paints, so it starts the bundle right away. Module preloads
- * get low priority, so the first screen's own files load first.
- *
- * The import retries like the routes do, with one reload per build of its own (none if
- * storage is blocked). A SyntaxError never reloads, because the file would fail again.
- * The refresh event tells the error reporter the failed preload is being fixed.
- *
- * Run by `npm run build`, after the bundle exists.
- */
+// Starts the bundle after the first frame so the page's own markup paints first; a hidden
+// tab never paints, so it starts at once. A SyntaxError never reloads: it would fail again.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const file = 'dist/index.html';
