@@ -1,8 +1,7 @@
 import { TIMELINE } from '@constants/content/ContentConstants.js';
 
-// The rail fills as the section travels the viewport and each milestone lifts
-// to full strength as it arrives. Both come off view timelines, so the scroll
-// position is read by the compositor rather than by React.
+// The rail and milestones run off view timelines, so the compositor reads the scroll position,
+// not React.
 export default function Timeline() {
   return (
     <div className="timeline relative mt-12 pl-8 sm:pl-12">

@@ -4,9 +4,8 @@ import { ORDER_ACTIONS } from '@constants/orders/OrderConstants.js';
 import { AREA, LABEL } from '@constants/panel/PanelConstants.js';
 import { PanelButton } from '@components/panel/PanelButton.jsx';
 
-// Renders whichever pipeline moves the current status allows. Actions that
-// carry a message (change requests, proof notes) expand into an inline
-// composer instead of firing straight away.
+// Actions that carry a message (change requests, proof notes) open an inline composer
+// instead of firing straight away.
 export default function OrderActions({ actionIds, onApply }) {
   const [pendingId, setPendingId] = useState(null);
   const [note, setNote] = useState('');

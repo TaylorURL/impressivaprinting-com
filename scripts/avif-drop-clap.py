@@ -154,9 +154,8 @@ def drop_clap(data):
         parts.append(new_iprp if btype == 'iprp' else data[boff:boff + bsize])
     body = data[moff + mheader:body_start] + b''.join(parts)
 
-    # The metadata keeps the length it had. Everything after it - the media
-    # data, and the absolute offsets in iloc that address it - then needs no
-    # adjustment at all, which is the whole reason for the padding.
+    # Padding keeps the metadata its old length, so the media data and the absolute offsets
+    # in iloc that address it need no adjustment.
     slack = (msize - mheader) - len(body)
     if slack < 8:
         raise ValueError('freed %d bytes, too few for the padding box' % slack)

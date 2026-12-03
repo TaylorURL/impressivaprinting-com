@@ -2,10 +2,8 @@ import Reveal from '@components/motion/Reveal.jsx';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
-// The shell every legal page renders into: dark hero, then a narrow prose
-// column on paper. `title` and `accent` split the heading so the accent half
-// takes the brand red, and `effective` is the date the text took force, which
-// is fixed to the wording rather than to the current year.
+// `title` and `accent` split the heading so the accent half takes the brand red. `effective` is
+// the date the wording took force, fixed to the text rather than to the current year.
 export default function LegalPage({ kicker, effective, title, accent, intro, children }) {
   return (
     <>

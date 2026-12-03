@@ -2,9 +2,8 @@ import { Download, FileText, Trash2 } from 'lucide-react';
 import { formatBytes, isImageType } from '@utils/files/FileUtility.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
-// PDFs get a document plate instead of an inline preview, because a PDF data
-// URL has nothing an image element can decode. Files the shop attached are
-// proofs and get badged as such.
+// PDFs get a document plate: an image element cannot decode a PDF data URL.
+// Files the shop attached are proofs and get badged as such.
 export default function ArtworkTile({ file, onRemove, downloadable = false }) {
   const isProof = file.uploadedBy === 'shop';
   return (

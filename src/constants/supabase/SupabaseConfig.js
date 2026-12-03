@@ -1,6 +1,5 @@
-// Which Supabase project the shop uses, and whether this browser might hold a session.
-// Nothing from @supabase may be imported here: this file must stay tiny, so a visitor who
-// never signed in skips the 210KB client.
+// Import nothing from @supabase here: this file stays tiny so a visitor who never signed in
+// skips the 210KB client.
 
 export const SUPABASE_URL =
   import.meta.env?.VITE_SUPABASE_URL || 'https://auzwqbakalnsxqwwklrh.supabase.co';

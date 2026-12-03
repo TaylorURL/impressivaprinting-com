@@ -1,6 +1,5 @@
-// The storefront's form treatment: a ruled underline rather than a box, in
-// either tone. Defined once, so the contact sheet and the account pages keep
-// the same control height and the same label-to-control rhythm.
+// The storefront's underlined form fields, defined once so the contact sheet and account pages
+// keep the same control height and label spacing.
 
 const TONES = {
   ink: {

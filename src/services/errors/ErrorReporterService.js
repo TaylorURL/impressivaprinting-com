@@ -22,9 +22,8 @@
     }
     return true;
   }
-  // An extension messaging failure can arrive with no stack at all (Safari on iOS).
-  // These APIs exist only in extensions, so a message naming one is held. Namespace
-  // and method are both required, so `channel.sendMessage is not a function` still reports.
+  // Extension messaging errors can arrive with no stack (iOS Safari). Both namespace and method
+  // must match, so `channel.sendMessage is not a function` still reports.
   var EXTENSION_API =
     /\b(?:chrome|browser|runtime|tabs|extension)\.(?:sendMessage|connect|onMessage|onConnect)\b|\bExtension context invalidated\b|\bReceiving end does not exist\b|\bThe message port closed before a response was received\b/;
   function extensionApi(message) {
@@ -116,9 +115,8 @@
   function isBenignBrowserWarning(message) {
     return String(message || '').indexOf('ResizeObserver loop') === 0;
   }
-  // After a deploy, the preload for a replaced chunk fails before the import does, so
-  // asset failures wait. ChunkRecoveryService.js fires the refresh event that drops them;
-  // anything still held when the wait ends is reported.
+  // After a deploy a replaced chunk's preload fails before its import, so asset failures wait;
+  // ChunkRecoveryService.js's refresh drops them, and anything still held is reported.
   var HOLD_MS = 1500;
   // An image retries for about ten seconds, so a failed request is held longer than
   // that and reported only if the file never arrives.
@@ -199,10 +197,8 @@
   function failedUrl(target) {
     return target.currentSrc || target.src || target.href || '';
   }
-  // One AVIF failure means the browser or a proxy refuses the format, so AVIF is turned
-  // off for the whole visit and the WebP under the same name is used; Picture reads the
-  // flag and the event. The file name is passed in because currentSrc changes once the
-  // source is removed.
+  // One AVIF failure turns AVIF off for the visit and falls back to the WebP; Picture reads the flag.
+  // The file name is passed in because currentSrc changes once the source is removed.
   window.impressivaAvif = true;
   function noAvif(target, url) {
     if (!window.impressivaAvif) return;
@@ -216,8 +212,7 @@
   function isAvif(url) {
     return /\.avif(\?|$)/.test(String(url || ''));
   }
-  // A failed AVIF is held, since the WebP is tried in the same frame; only the WebP
-  // failing too is reported. An element already retrying is held because its first
+  // Only the WebP failing too is reported. An element already retrying is held: its first
   // failure was reported, and Picture logs once if the photo never comes.
   function heldRatherThanFiled(target, url) {
     if (isAvif(url)) return ' (the format is off the table for this visit)';

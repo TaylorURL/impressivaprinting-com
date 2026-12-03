@@ -1,8 +1,6 @@
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 
-// The public origin every canonical, share card and structured-data URL is
-// built from. It has to be absolute: a relative og:image is dropped by every
-// crawler that reads one.
+// Must be absolute: crawlers drop a relative og:image.
 export const ORIGIN = 'https://www.impressivaprinting.com';
 export const OG_IMAGE = `${ORIGIN}/og-card.png`;
 export const TWITTER_CARD = 'summary_large_image';

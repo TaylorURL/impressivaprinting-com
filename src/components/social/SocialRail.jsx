@@ -1,9 +1,8 @@
 import { SITE } from '@constants/site/SiteConstants.js';
 import { SOCIAL_ICONS } from '@constants/social/SocialIconConstants.jsx';
 
-// Hidden below wide screens — narrower viewports have no gutter and the rail
-// would sit on top of content. mix-blend-difference is what keeps the marks
-// legible as it floats over both dark and paper sections.
+// Hidden below wide screens, where there is no gutter and it would cover content.
+// mix-blend-difference keeps the marks legible over both dark and paper sections.
 export default function SocialRail() {
   return (
     <aside

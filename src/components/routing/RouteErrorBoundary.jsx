@@ -4,11 +4,8 @@ import Button from '@components/ui/Button.jsx';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 
-/**
- * Shown when a page's chunk cannot load, so React does not blank the whole page.
- * Built only from code that is already loaded, since anything it fetched could fail too.
- * React still logs the error, so the reporter sees it.
- */
+// Shown when a page's chunk fails to load. Built only from loaded code, since anything it
+// fetched could fail too. React still logs the error, so the reporter sees it.
 class RouteErrorCatcher extends Component {
   constructor(props) {
     super(props);

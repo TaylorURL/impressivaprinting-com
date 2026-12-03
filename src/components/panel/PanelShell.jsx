@@ -9,9 +9,8 @@ import SplitRail from '@taylorurl/split-rail';
 import Picture from '@components/ui/Picture.jsx';
 import CommandPalette from '@components/panel/CommandPalette.jsx';
 
-// The panels are their own site view: no marketing nav, footer, or social
-// rail. A narrow tool sidebar and a Cmd/Ctrl+K palette; the storefront
-// stays one click away.
+// The panels skip the marketing nav, footer and social rail: a tool sidebar and a Cmd/Ctrl+K
+// palette instead.
 
 function PanelNav({ items, onNavigate, className = '' }) {
   return (

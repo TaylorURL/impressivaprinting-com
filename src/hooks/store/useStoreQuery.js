@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Read side of the async store for views: runs the fetcher, tracks the
-// loading/error pair, and hands back reload() for after a write. `deps`
-// name the inputs the fetcher closes over, exactly like an effect's.
+// `deps` names the inputs the fetcher closes over, like an effect's deps.
+// Returns reload() to call after a write.
 export function useStoreQuery(fetcher, deps) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);

@@ -50,9 +50,7 @@
   src: url('./fonts/space-mono-400-italic.woff2') format('woff2');
 }
 
-/* Fallback faces, overridden onto each real face's metrics so the swap moves
-   no line of text. Each is the local system face the stack would reach for
-   anyway, wearing the ascent, descent and width of the file it stands in for. */
+/* Local system faces given each real face's metrics, so the font swap moves no line of text. */
 @font-face {
   font-family: 'Anton Fallback';
   src: local('Impact'), local('Haettenschweiler'), local('Arial Narrow Bold');
@@ -94,10 +92,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Every colour in the project resolves from this block. Values are
-   space-separated RGB channels so Tailwind's alpha modifiers (bg-ink-950/70)
-   still compose. :root is the dark theme; [data-theme] restates the same set
-   for light and gray, so a token that resolves here resolves in all three. */
+/* Space-separated RGB channels so Tailwind alpha modifiers (bg-ink-950/70) still work.
+   :root is dark; [data-theme] restates the full set for light and gray. */
 :root {
   --ink-950: 7 8 10;
   --ink-900: 12 14 17;
@@ -133,9 +129,8 @@
      reads as somewhere to type rather than as a bordered label. */
   --field: 19 22 25;
 
-  /* Ink chips on product plates and portfolio tiles, and the platform marks
-     on the social cards. These are set straight onto a style property rather
-     than composed with an alpha, so they carry the whole colour. */
+  /* Set straight onto a style property, not composed with an alpha, so they carry the
+     whole colour. */
   --swatch-red: rgb(229 53 43);
   --swatch-deep: rgb(184 31 22);
   --swatch-blue: rgb(47 107 255);
@@ -188,9 +183,8 @@
      padding all read the same number. */
   --header-height: 4.5rem;
 
-  /* One height for every control, so an input and the button beside it line up
-     on the same baseline. --control-h-sm is the dense variant the panel
-     toolbars use. */
+  /* One height for every control, so an input and its button share a baseline.
+     --control-h-sm is the dense panel-toolbar variant. */
   --control-h: 3rem;
   --control-h-sm: 2.125rem;
 
@@ -307,9 +301,8 @@
     font-feature-settings: 'ss01', 'cv01';
   }
 
-  /* The affordances every control shares, declared once. Tailwind's utilities
-     sit in a later layer, so a control that states its own hover or press
-     still wins; anything that states nothing inherits these. */
+  /* Tailwind utilities sit in a later layer, so a control that states its own hover or press
+     still wins over these. */
   button,
   a,
   summary,
@@ -378,9 +371,8 @@
     accent-color: rgb(var(--flare));
   }
 
-  /* Autofill paints its own yellow straight over the field's surface and
-     survives a plain background rule, so the ground is covered with an inset
-     shadow and the text colour is set outright. */
+  /* Autofill's yellow survives a plain background rule, so an inset shadow covers it and the
+     text colour is set outright. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -513,9 +505,8 @@
     contain-intrinsic-size: auto 640px;
   }
 
-  /* The panel behind the bar's Products word, on the wide bar only. It is
-     absent rather than hidden while closed: a panel that merely hides still
-     holds a row in the header it hangs off, and stays in the tab order. */
+  /* Absent rather than hidden while closed: a hidden panel still holds a header row and
+     stays in the tab order. */
   .nav-mega-panel {
     display: none;
   }
@@ -550,9 +541,8 @@
     overscroll-behavior: contain;
   }
 
-  /* The reading rail across the top of the page. The scroll timeline drives it
-     off the document itself, so nothing listens and nothing re-renders. Where
-     scroll-driven animation is unavailable the rail does not render at all. */
+  /* Driven by the document's scroll timeline, so nothing listens or re-renders.
+     Without scroll-driven animation the rail does not render. */
   .scroll-progress {
     display: none;
   }
