@@ -34,4 +34,13 @@ export default [
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  {
+    // A plain script inlined into index.html; its empty catches swallow storage and console failures.
+    files: ['src/services/errors/ErrorReporterService.js'],
+    languageOptions: { sourceType: 'script' },
+    rules: {
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-unused-vars': ['error', { caughtErrors: 'none' }],
+    },
+  },
 ];

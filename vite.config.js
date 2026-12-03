@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
 // Dependencies are split away from application code so a route change ships
@@ -16,8 +17,33 @@ function manualChunks(id) {
   return 'vendor';
 }
 
+// The error reporter is written into index.html as a plain inline script, so it
+// runs before the module bundle and still reports a bundle that fails to load.
+const REPORTER_TAG = '<script data-inline="/src/services/errors/ErrorReporterService.js"></script>';
+const REPORTER_FILE = fileURLToPath(
+  new URL('./src/services/errors/ErrorReporterService.js', import.meta.url),
+);
+
+function inlineErrorReporter() {
+  return {
+    name: 'inline-error-reporter',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!html.includes(REPORTER_TAG)) throw new Error('index.html lost the error reporter tag');
+        const body = readFileSync(REPORTER_FILE, 'utf8')
+          .trimEnd()
+          .split('\n')
+          .map((line) => (line ? '      ' + line : line))
+          .join('\n');
+        return html.replace(REPORTER_TAG, () => `<script>\n${body}\n    </script>`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [inlineErrorReporter(), react()],
   build: {
     // The browsers named here before were read off what runs a module script,
     // which is the wrong reading: module scripts landed years before the syntax

@@ -24,11 +24,10 @@ import vm from 'node:vm';
  * that stops being reached fails here whatever the file looks like.
  */
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PAGE = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-
-const inline = [...PAGE.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
-const reporter = inline.find((source) => source.includes('/report'));
+const reporter = readFileSync(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'ErrorReporterService.js'),
+  'utf8',
+);
 
 /**
  * Stands the reporter up on its own and hands back what it posted and what it
