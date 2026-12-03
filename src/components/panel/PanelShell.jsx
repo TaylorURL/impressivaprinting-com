@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpLeft, LogOut, Menu, Plus, Search, X } from 'lucide-react';
-import { useAuth } from '@hooks/useAuth.js';
-import { MODIFIER, useHotkeys } from '@hooks/useHotkeys.js';
+import { useAuth } from '@/hooks/auth/useAuth.js';
+import { MODIFIER, useHotkeys } from '@/hooks/keyboard/useHotkeys.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import { initials } from '@/utils/format/FormatUtility.js';
 import SplitRail from '@taylorurl/split-rail';
 import Picture from '@components/ui/Picture.jsx';
-import CommandPalette from '@components/panel/CommandPalette.jsx';
+import CommandPalette from '@/components/panel/CommandPalette.jsx';
 
 // The panels are their own site view: no marketing nav, footer, or social
 // rail. A narrow tool sidebar and a Cmd/Ctrl+K palette; the storefront

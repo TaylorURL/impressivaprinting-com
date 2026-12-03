@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
-import { useStoreQuery } from '@hooks/useStoreQuery.js';
+import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ORDER_STATUSES, SHOP_ACTIONS } from '@/constants/orders/OrderConstants.js';
 import { ROUTES, adminCustomerPath } from '@/constants/routes/RouteConstants.js';
 import { buildFileRecords } from '@/utils/files/FileUtility.js';
 import { formatDate } from '@/utils/format/FormatUtility.js';
 
-import PanelPage from '@components/panel/PanelPage.jsx';
-import OrderStepper from '@components/panel/OrderStepper.jsx';
-import EventTimeline from '@components/panel/EventTimeline.jsx';
-import ArtworkTile from '@components/panel/ArtworkTile.jsx';
-import NoteComposer from '@components/panel/NoteComposer.jsx';
-import OrderActions from '@components/panel/OrderActions.jsx';
-import UploadDrop from '@components/panel/UploadDrop.jsx';
+import PanelPage from '@/components/panel/PanelPage.jsx';
+import OrderStepper from '@/components/panel/OrderStepper.jsx';
+import EventTimeline from '@/components/panel/EventTimeline.jsx';
+import ArtworkTile from '@/components/panel/ArtworkTile.jsx';
+import NoteComposer from '@/components/panel/NoteComposer.jsx';
+import OrderActions from '@/components/panel/OrderActions.jsx';
+import UploadDrop from '@/components/panel/UploadDrop.jsx';
 import {
   EmptyState,
   LABEL,
@@ -24,7 +24,7 @@ import {
   SpecList,
   StatusChip,
   PanelButton,
-} from '@components/panel/ui.jsx';
+} from '@/components/panel/PanelUI.jsx';
 
 // While a job sits in review or proofing, the shop can attach proof files
 // for the customer to check before approving.

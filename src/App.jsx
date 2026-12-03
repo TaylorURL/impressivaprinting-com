@@ -1,8 +1,8 @@
 import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import ClickSpark from '@components/motion/ClickSpark.jsx';
-import Layout from '@components/layout/Layout.jsx';
-import ProtectedRoute from '@components/routing/ProtectedRoute.jsx';
+import ClickSpark from '@/components/motion/ClickSpark.jsx';
+import Layout from '@/components/layout/Layout.jsx';
+import ProtectedRoute from '@/components/routing/ProtectedRoute.jsx';
 import RouteErrorBoundary from '@components/routing/RouteErrorBoundary.jsx';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
 import RouteHead from '@components/routing/RouteHead.jsx';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
-import { AREA } from '@components/panel/ui.jsx';
+import { AREA } from '@/components/panel/PanelUI.jsx';
 
 export default function NoteComposer({ onSend, placeholder }) {
   const [note, setNote] = useState('');

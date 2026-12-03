@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { useAuth } from '@hooks/useAuth.js';
-import { useStoreQuery } from '@hooks/useStoreQuery.js';
+import { useAuth } from '@/hooks/auth/useAuth.js';
+import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import {
   ACTIVE_STATUSES,
@@ -11,9 +11,9 @@ import {
 import { ROUTES, portalOrderPath } from '@/constants/routes/RouteConstants.js';
 import { SITE } from '@/constants/site/SiteConstants.js';
 
-import PanelPage from '@components/panel/PanelPage.jsx';
-import { PanelButton } from '@components/panel/ui.jsx';
-import OrderList from '@components/panel/OrderList.jsx';
+import PanelPage from '@/components/panel/PanelPage.jsx';
+import { PanelButton } from '@/components/panel/PanelUI.jsx';
+import OrderList from '@/components/panel/OrderList.jsx';
 import {
   EmptyState,
   PanelCard,
@@ -23,7 +23,7 @@ import {
   SpecList,
   StatGrid,
   StatusChip,
-} from '@components/panel/ui.jsx';
+} from '@/components/panel/PanelUI.jsx';
 
 const ATTENTION_CTA = {
   'awaiting-artwork': 'Upload Artwork',

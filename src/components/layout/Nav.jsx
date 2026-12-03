@@ -3,7 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, ROUTES } from '@/constants/routes/RouteConstants.js';
 import { PRODUCTS } from '@/constants/products/ProductConstants.js';
-import { useAuth } from '@hooks/useAuth.js';
+import { useAuth } from '@/hooks/auth/useAuth.js';
 import Picture from '@components/ui/Picture.jsx';
 import SocialIcons from '@components/social/SocialIcons.jsx';
 

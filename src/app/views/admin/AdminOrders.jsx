@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
-import { useStoreQuery } from '@hooks/useStoreQuery.js';
+import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ORDER_STATUSES } from '@/constants/orders/OrderConstants.js';
 import { adminOrderPath } from '@/constants/routes/RouteConstants.js';
-import PanelPage from '@components/panel/PanelPage.jsx';
-import OrderList from '@components/panel/OrderList.jsx';
-import { FIELD, FilterTabs, PanelError, PanelLoading } from '@components/panel/ui.jsx';
+import PanelPage from '@/components/panel/PanelPage.jsx';
+import OrderList from '@/components/panel/OrderList.jsx';
+import { FIELD, FilterTabs, PanelError, PanelLoading } from '@/components/panel/PanelUI.jsx';
 
 export default function AdminOrders() {
   const [filter, setFilter] = useState('all');

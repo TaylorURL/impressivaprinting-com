@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useAuth } from '@hooks/useAuth.js';
-import { useStoreQuery } from '@hooks/useStoreQuery.js';
+import { useAuth } from '@/hooks/auth/useAuth.js';
+import { useStoreQuery } from '@/hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { CUSTOMER_ACTIONS, ORDER_STATUSES } from '@/constants/orders/OrderConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import { buildFileRecords } from '@/utils/files/FileUtility.js';
 import { formatDate } from '@/utils/format/FormatUtility.js';
 
-import PanelPage from '@components/panel/PanelPage.jsx';
-import OrderStepper from '@components/panel/OrderStepper.jsx';
-import EventTimeline from '@components/panel/EventTimeline.jsx';
-import ArtworkTile from '@components/panel/ArtworkTile.jsx';
-import UploadDrop from '@components/panel/UploadDrop.jsx';
-import NoteComposer from '@components/panel/NoteComposer.jsx';
-import OrderActions from '@components/panel/OrderActions.jsx';
+import PanelPage from '@/components/panel/PanelPage.jsx';
+import OrderStepper from '@/components/panel/OrderStepper.jsx';
+import EventTimeline from '@/components/panel/EventTimeline.jsx';
+import ArtworkTile from '@/components/panel/ArtworkTile.jsx';
+import UploadDrop from '@/components/panel/UploadDrop.jsx';
+import NoteComposer from '@/components/panel/NoteComposer.jsx';
+import OrderActions from '@/components/panel/OrderActions.jsx';
 import {
   EmptyState,
   PanelCard,
@@ -23,7 +23,7 @@ import {
   SpecList,
   StatusChip,
   PanelButton,
-} from '@components/panel/ui.jsx';
+} from '@/components/panel/PanelUI.jsx';
 
 // Customers can change files while the job is theirs to change — before a
 // proof goes out. After that the artwork is locked to what was proofed.

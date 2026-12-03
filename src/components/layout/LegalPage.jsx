@@ -1,4 +1,4 @@
-import Reveal from '@components/motion/Reveal.jsx';
+import Reveal from '@/components/motion/Reveal.jsx';
 import { ColorBar } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 

@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { PRODUCTS } from '@/constants/products/ProductConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
-import Reveal from '@components/motion/Reveal.jsx';
+import Reveal from '@/components/motion/Reveal.jsx';
 import { ColorBar } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@/constants/layout/LayoutConstants.js';
 

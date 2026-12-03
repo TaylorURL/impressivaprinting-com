@@ -5,7 +5,7 @@ import { PORTFOLIO } from '@/constants/content/ContentConstants.js';
 import { SITE } from '@/constants/site/SiteConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
-import Reveal from '@components/motion/Reveal.jsx';
+import Reveal from '@/components/motion/Reveal.jsx';
 import Picture from '@components/ui/Picture.jsx';
 import ProductPlate from '@components/sections/ProductPlate.jsx';
 import SectionHeading from '@components/ui/SectionHeading.jsx';

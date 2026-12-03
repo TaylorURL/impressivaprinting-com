@@ -1,8 +1,8 @@
 import { STATS, SITE } from '@/constants/site/SiteConstants.js';
 import { ROUTES } from '@/constants/routes/RouteConstants.js';
 import Button from '@components/ui/Button.jsx';
-import Reveal from '@components/motion/Reveal.jsx';
-import CountUp from '@components/motion/CountUp.jsx';
+import Reveal from '@/components/motion/Reveal.jsx';
+import CountUp from '@/components/motion/CountUp.jsx';
 import Timeline from '@components/sections/Timeline.jsx';
 import SectionHeading from '@components/ui/SectionHeading.jsx';
 import { ColorBar } from '@components/ui/PrintMarks.jsx';
