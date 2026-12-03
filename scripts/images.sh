@@ -41,4 +41,4 @@ for width in 560 800 1200; do
 done
 
 # Font files are checked in, not built; the commands to trim a new one are in
-# src/agents/Project.md under "Images and fonts".
+# agents/Project.md under "Images and fonts".
