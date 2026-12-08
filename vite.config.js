@@ -44,9 +44,13 @@ function inlineErrorReporter() {
 export default defineConfig({
   plugins: [inlineErrorReporter(), react()],
   build: {
-    // ES2020 is the newest syntax the code needs. Naming it makes the build rewrite anything
-    // newer, so older browsers can still run the entry; if they can't, the whole site breaks.
-    target: 'es2020',
+    // The floor is the oldest browser that can reach the bundle at all, not the newest syntax
+    // the code happens to use: the document loads a module script that calls import() and uses
+    // an optional catch binding, so Chrome 66, Edge 79, Firefox 67 and Safari 11.1 all get that
+    // far. ES2020's own `?.` and `??` postdate every one of them, so naming es2020 here shipped
+    // an entry chunk those browsers fetch and cannot parse. Naming the browsers instead makes
+    // the build lower that syntax while keeping the dynamic imports the code splitting needs.
+    target: ['chrome66', 'edge79', 'firefox67', 'safari11.1'],
     rollupOptions: {
       output: { manualChunks },
     },
