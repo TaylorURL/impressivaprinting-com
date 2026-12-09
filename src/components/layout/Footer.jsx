@@ -90,9 +90,7 @@ export default function Footer({ children }) {
         </div>
       </div>
 
-      {/* The closing slot sits inside the footer, so what is mounted here
-          takes this band's ground and the paper ink the rest of the block is
-          written in. */}
+      {/* Children inherit this band's background and paper ink. */}
       <div className="text-paper-100">{children}</div>
     </footer>
   );
