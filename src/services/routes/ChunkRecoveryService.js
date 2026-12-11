@@ -32,12 +32,23 @@ function wait(ms) {
   });
 }
 
-// Unreadable sessionStorage counts as spent, so a reload can never loop.
+// A page that is already a refresh does not refresh again, so a reload can never loop.
+function refreshed() {
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    return !navigation || navigation.type === 'reload';
+  } catch {
+    return true;
+  }
+}
+
+// Where the mark cannot be kept, the page's own navigation type stands in for it: storage the
+// browser refuses used to count as spent, which left a blocked visitor with no refresh at all.
 function reloadSpent() {
   try {
     return sessionStorage.getItem(RELOAD_MARK) === BUILD;
   } catch {
-    return true;
+    return refreshed();
   }
 }
 
