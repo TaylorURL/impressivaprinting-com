@@ -157,13 +157,13 @@ export default function AdminCustomerDetailView() {
           </PanelCard>
 
           <PanelCard title="Account">
-            <p className="text-xs leading-relaxed text-paper-100/45">
+            <p className="text-xs leading-relaxed text-paper-100/80">
               Removing this customer deletes their login, orders, and files from the shop&apos;s
               database.
             </p>
             <button
               onClick={handleRemove}
-              className="pressable mt-3 inline-flex items-center gap-2 rounded-md border border-paper-100/15 px-3 py-2 text-xs font-500 text-paper-100/60 transition-colors hover:border-flare/50 hover:text-flare"
+              className="pressable mt-3 inline-flex items-center gap-2 rounded-md border border-paper-100/15 px-3 py-2 text-xs font-500 text-paper-100/80 transition-colors hover:border-flare/50 hover:text-flare"
             >
               <UserX className="h-3.5 w-3.5" /> Remove Customer
             </button>

@@ -1,4 +1,5 @@
-import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
 
 // Must be absolute: crawlers drop a relative og:image.
 export const ORIGIN = 'https://www.impressivaprinting.com';
@@ -9,33 +10,45 @@ export const TWITTER_CARD = 'summary_large_image';
 // row renders before it truncates. No two routes share either.
 export const PAGE_META = {
   [ROUTES.home]: {
-    title: 'Impressiva Printing | Custom Print Shop in Pasadena',
+    title: 'Screen Printing & Embroidery in Pasadena, TX | Impressiva',
     description:
-      'Custom printing in Pasadena: business cards, vinyl banners, apparel, stickers and signage, proofed before press and finished by hand.',
+      'Family-owned print shop in Pasadena, TX. Custom screen printing, embroidery, hats, uniforms, signs, stickers and wraps for Houston. Free quotes.',
     breadcrumb: null,
   },
   [ROUTES.products]: {
-    title: 'Print Products and Services | Impressiva Printing',
+    title: 'Printing & Embroidery Services | Impressiva Printing',
     description:
-      'Business cards, banners, apparel, stickers, signage and labels, with the stocks, finishes and turnaround times for each. Quoted on request.',
-    breadcrumb: 'Products',
+      'Screen printing, embroidery, hats, uniforms, vehicle graphics, stickers, banners, window graphics, cups and business cards made in Pasadena, TX.',
+    breadcrumb: 'Services',
+  },
+  [ROUTES.quote]: {
+    title: 'Get a Free Printing Quote | Impressiva Printing',
+    description:
+      'Request a free quote for shirts, embroidery, hats, signs, stickers or wraps. Upload your artwork, pick quantity and sizes. No account needed.',
+    breadcrumb: 'Get a Quote',
+  },
+  [ROUTES.ordering]: {
+    title: 'How to Order & Common Questions | Impressiva Printing',
+    description:
+      'How ordering works at our Pasadena, TX print shop: quotes, artwork files, proof approval, production and pickup, with answers to common questions.',
+    breadcrumb: 'How to Order',
   },
   [ROUTES.work]: {
-    title: 'Recent Print Work | Impressiva Printing',
+    title: 'Finished Shirts, Hats & Signs | Impressiva Printing',
     description:
-      'Apparel runs, banners and custom print projects produced for shops, teams and studios across the city, with the client and year behind each.',
-    breadcrumb: 'Work',
+      'Photos of finished shirts, embroidered hats, window graphics, signs, stickers and engraved cups made in our Pasadena, TX print shop.',
+    breadcrumb: 'Our Work',
   },
   [ROUTES.about]: {
-    title: 'About the Studio | Impressiva Printing',
+    title: 'Family-Owned Pasadena Print Shop | Impressiva Printing',
     description:
-      'From one press in a warehouse room to a full production floor: how Impressiva Printing works, what it runs, and the colour standard it holds.',
+      'Meet Impressiva Printing, a family-owned, woman-owned print and embroidery shop on South Houston Road in Pasadena, TX. See the shop and equipment.',
     breadcrumb: 'About',
   },
   [ROUTES.contact]: {
-    title: 'Contact the Studio | Impressiva Printing',
+    title: 'Contact & Directions | Impressiva Printing Pasadena',
     description:
-      'Request a print quote, or reach the Pasadena studio by phone or email. Opening hours, studio address and what to send with a job enquiry.',
+      'Call (832) 731-9865 or visit Impressiva Printing at 1705 S Houston Rd, Pasadena, TX 77502. Map, shop hours, email and free quote requests.',
     breadcrumb: 'Contact',
   },
   [ROUTES.privacy]: {
@@ -47,7 +60,7 @@ export const PAGE_META = {
   [ROUTES.terms]: {
     title: 'Terms of Service | Impressiva Printing',
     description:
-      'The terms behind a print order at Impressiva Printing: quoting, artwork rights, proofs, colour, turnaround, payment, cancellation and reprints.',
+      'The terms behind a print order at Impressiva Printing: quotes, artwork rights, proofs, color, timing, payment, cancellation and reprints.',
     breadcrumb: 'Terms',
   },
   [ROUTES.login]: {
@@ -60,7 +73,7 @@ export const PAGE_META = {
   [ROUTES.signup]: {
     title: 'Create an Account | Impressiva Printing',
     description:
-      'Open an Impressiva Printing account to place print orders, send artwork to the studio, approve proofs, and keep every past job in one place.',
+      'Open an Impressiva Printing account to place print orders, send artwork to the shop, approve proofs, and keep every past job in one place.',
     breadcrumb: 'Create Account',
     noindex: true,
   },
@@ -78,12 +91,23 @@ export const PAGE_META = {
     breadcrumb: 'New Password',
     noindex: true,
   },
+  ...Object.fromEntries(
+    SERVICES.map((service) => [
+      servicePath(service.id),
+      {
+        title: service.seoTitle,
+        description: service.seoDescription,
+        breadcrumb: service.name,
+        service: service.name,
+      },
+    ]),
+  ),
 };
 
 export const NOT_FOUND_META = {
   title: 'Page Not Found | Impressiva Printing',
   description:
-    'That address does not match a page on the Impressiva Printing site. Head back to the catalogue, the portfolio, or the studio contact details.',
+    'That address does not match a page on the Impressiva Printing site. Head back to the services, the portfolio, or the shop contact details.',
   noindex: true,
 };
 
@@ -107,20 +131,33 @@ export function metaFor(pathname) {
   return known ? { ...known, path } : { ...NOT_FOUND_META, path };
 }
 
-// Home is always the first crumb, so a route only declares the leaf it adds.
+// Home is always the first crumb, and a service sits under the services page.
 export function breadcrumbFor(meta) {
   if (!meta.breadcrumb || meta.noindex) return null;
+  const crumbs = [{ name: 'Home', item: `${ORIGIN}/` }];
+  if (meta.service) crumbs.push({ name: 'Services', item: `${ORIGIN}${ROUTES.products}` });
+  crumbs.push({ name: meta.breadcrumb, item: `${ORIGIN}${meta.path}` });
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: meta.breadcrumb,
-        item: `${ORIGIN}${meta.path}`,
-      },
-    ],
+    itemListElement: crumbs.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      ...crumb,
+    })),
+  };
+}
+
+export function serviceSchemaFor(meta) {
+  if (!meta.service) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: meta.service,
+    serviceType: meta.service,
+    description: meta.description,
+    url: `${ORIGIN}${meta.path}`,
+    provider: { '@id': `${ORIGIN}/#business` },
+    areaServed: ['Pasadena, TX', 'Houston, TX'],
   };
 }

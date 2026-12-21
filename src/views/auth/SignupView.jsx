@@ -67,14 +67,14 @@ export default function SignupView() {
       >
         <span className="kicker text-flare">One More Step</span>
         <PageTitle>Confirm Your Email</PageTitle>
-        <p className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper-100/60">
+        <p className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper-100/80">
           <MailCheck className="mt-1 h-4 w-4 shrink-0 text-flare" />
           <span>
             We sent a confirmation link to <span className="text-paper-100">{form.email}</span>.
             Open it, then log in to reach your portal.
           </span>
         </p>
-        <p className="mt-6 text-sm text-paper-100/50">
+        <p className="mt-6 text-sm text-paper-100/80">
           Already confirmed?{' '}
           <Link to={ROUTES.login} className="text-flare link-wipe">
             Log In
@@ -97,7 +97,7 @@ export default function SignupView() {
     >
       <span className="kicker text-flare">Create Account</span>
       <PageTitle>Get Started</PageTitle>
-      <p className="mt-3 text-sm text-paper-100/55">Upload artwork and track your orders.</p>
+      <p className="mt-3 text-sm text-paper-100/80">Upload artwork and track your orders.</p>
 
       <form onSubmit={handleSubmit} className="mt-9 space-y-7">
         <div className="grid gap-7 sm:grid-cols-2">
@@ -210,7 +210,7 @@ export default function SignupView() {
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-paper-100/50">
+      <p className="mt-6 text-sm text-paper-100/80">
         Already rolling with us?{' '}
         <Link to={ROUTES.login} className="text-flare link-wipe">
           Log In

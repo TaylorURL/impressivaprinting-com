@@ -39,7 +39,7 @@ export default function AdminCustomersView() {
   return (
     <PanelPage title="Customers" meta={loading ? '…' : `${customers.length} total`}>
       <div className="relative mb-4 max-w-xs">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-paper-100/35" />
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-paper-100/80" />
         <label className="sr-only" htmlFor="customer-search">
           Search Customers
         </label>
@@ -66,7 +66,7 @@ export default function AdminCustomersView() {
         />
       ) : (
         <div className="overflow-hidden rounded-lg border border-paper-100/10 bg-ink-900 shadow-card">
-          <div className="spec hidden gap-3 border-b border-paper-100/8 bg-ink-950/40 px-4 py-2 text-[9px] uppercase tracking-[0.14em] text-paper-100/35 sm:grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_110px_100px]">
+          <div className="spec hidden gap-3 border-b border-paper-100/8 bg-ink-950/40 px-4 py-2 text-xs uppercase tracking-[0.14em] text-paper-100/80 sm:grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_110px_100px]">
             <span>Customer</span>
             <span>Email</span>
             <span>Orders</span>
@@ -79,26 +79,26 @@ export default function AdminCustomersView() {
               className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-paper-100/8 px-4 py-3 transition-colors last:border-b-0 hover:bg-ink-850 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_110px_100px]"
             >
               <span className="flex min-w-0 items-center gap-3">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-flare/40 bg-flare/10 text-[10px] font-700 text-flare">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-flare/40 bg-flare/10 text-xs font-700 text-flare">
                   {initials(customer.name) || '?'}
                 </span>
                 <span className="min-w-0 truncate text-[13px] font-600 text-paper-100">
                   {customer.name}
                   {customer.company ? (
-                    <span className="font-400 text-paper-100/50"> · {customer.company}</span>
+                    <span className="font-400 text-paper-100/80"> · {customer.company}</span>
                   ) : null}
                 </span>
               </span>
-              <span className="spec order-3 col-span-2 min-w-0 truncate text-[11px] text-paper-100/45 sm:order-none sm:col-span-1">
+              <span className="spec order-3 col-span-2 min-w-0 truncate text-xs text-paper-100/80 sm:order-none sm:col-span-1">
                 {customer.email}
               </span>
-              <span className="spec text-[11px] text-paper-100/60">
+              <span className="spec text-xs text-paper-100/80">
                 {customer.orderCount}
                 {customer.activeCount > 0 ? (
                   <span className="text-flare"> · {customer.activeCount} active</span>
                 ) : null}
               </span>
-              <span className="spec hidden text-right text-[11px] text-paper-100/40 sm:block">
+              <span className="spec hidden text-right text-xs text-paper-100/80 sm:block">
                 {formatDate(customer.createdAt)}
               </span>
             </Link>

@@ -6,6 +6,7 @@ import {
   TWITTER_CARD,
   breadcrumbFor,
   metaFor,
+  serviceSchemaFor,
 } from '@constants/seo/SEOConstants.js';
 
 // index.html carries the home page's head for crawlers that run no script; this rewrites it on
@@ -60,19 +61,16 @@ export default function RouteHead() {
     setMetaName('twitter:description', meta.description);
     setMetaName('twitter:image', OG_IMAGE);
 
-    const crumbs = breadcrumbFor(meta);
-    let script = null;
-    if (crumbs) {
-      script = document.createElement('script');
+    const scripts = [breadcrumbFor(meta), serviceSchemaFor(meta)].filter(Boolean).map((schema) => {
+      const script = document.createElement('script');
       script.type = 'application/ld+json';
-      script.setAttribute(MANAGED, 'breadcrumb');
-      script.textContent = JSON.stringify(crumbs);
+      script.setAttribute(MANAGED, 'schema');
+      script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
-    }
+      return script;
+    });
 
-    return () => {
-      if (script) script.remove();
-    };
+    return () => scripts.forEach((script) => script.remove());
   }, [pathname]);
 
   return null;

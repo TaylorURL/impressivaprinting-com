@@ -150,7 +150,7 @@ export default function Picture({
         {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}
       >
         {alt ? (
-          <span className="px-2 text-center font-body text-[0.7rem] leading-tight text-paper-100/70">
+          <span className="px-2 text-center font-body text-[0.7rem] leading-tight text-paper-100/80">
             {alt}
           </span>
         ) : null}

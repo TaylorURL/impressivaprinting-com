@@ -1,267 +1,142 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { FEATURED_PRODUCTS, PRODUCTS } from '@constants/products/ProductConstants.js';
-import { PORTFOLIO } from '@constants/content/ContentConstants.js';
-import { SITE } from '@constants/site/SiteConstants.js';
+import { ArrowUpRight } from 'lucide-react';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
-import Reveal from '@components/motion/Reveal.jsx';
+import { SITE } from '@constants/site/SiteConstants.js';
+import { WRAP } from '@constants/layout/LayoutConstants.js';
+import { useProjects } from '@hooks/projects/useProjects.js';
+import BusinessSection from '@components/ordering/BusinessSection.jsx';
+import CallToAction from '@components/ui/CallToAction.jsx';
+import ContactButtons from '@components/ui/ContactButtons.jsx';
+import OrderSteps from '@components/ordering/OrderSteps.jsx';
 import Picture from '@components/ui/Picture.jsx';
-import ProductPlate from '@components/sections/ProductPlate.jsx';
+import ProjectGallery from '@components/projects/ProjectGallery.jsx';
+import ReviewSection from '@components/reviews/ReviewSection.jsx';
 import SectionHeading from '@components/ui/SectionHeading.jsx';
-import WorkTile from '@components/sections/WorkTile.jsx';
-import SocialIcons from '@components/social/SocialIcons.jsx';
+import ServiceGrid from '@components/services/ServiceGrid.jsx';
 import SocialSection from '@components/social/SocialSection.jsx';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';
-import { WRAP } from '@constants/layout/LayoutConstants.js';
 
-const CATEGORIES = [
-  {
-    id: 'apparel',
-    name: 'Apparel',
-    blurb: 'DTF, screen, embroidery.',
-    image: '/work/impressiva-merch',
-    alt: 'Custom printed apparel produced at the Impressiva Printing studio',
-  },
-  {
-    id: 'business',
-    name: 'Business Cards',
-    blurb: 'Soft-touch, foil, spot UV.',
-    image: '/categories/cat-business-cards',
-    alt: 'Soft-touch and foil business cards printed by Impressiva Printing',
-  },
-  {
-    id: 'wide-format',
-    name: 'Wide Format',
-    blurb: 'Banners, signs, decals.',
-    image: '/categories/cat-wide-format',
-    alt: 'Wide-format vinyl banner printed by Impressiva Printing',
-  },
-  {
-    id: 'stickers',
-    name: 'Stickers',
-    blurb: 'Die-cut, holographic, sheets.',
-    image: '/categories/cat-stickers',
-    alt: 'Die-cut vinyl stickers printed by Impressiva Printing',
-  },
-];
+const RECENT_COUNT = 6;
 
+// index.html carries this same markup for the first paint; change the two together.
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-paper-100/10 bg-ink-950">
-      <div className="blueprint pointer-events-none absolute inset-0 opacity-30" />
+    <section className="relative border-b border-paper-100/10 bg-ink-950">
       <div
-        className={`relative ${WRAP} flex flex-col items-center pb-20 pt-16 text-center sm:pb-28 sm:pt-24`}
+        className={`${WRAP} grid items-center gap-8 pb-10 pt-6 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-14`}
       >
-        <Reveal immediate>
-          <h1 className="sr-only">Impressiva Printing, custom print shop in Pasadena</h1>
-          <Picture
-            src="/logo"
-            alt="Impressiva Printing"
-            width="1200"
-            height="410"
-            widths={[560, 800, 1200]}
-            sizes="(min-width: 640px) 560px, calc(100vw - 2.5rem)"
-            eager
-            priority
-            className="mx-auto w-full max-w-[560px]"
-          />
-          <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-paper-100/70">
-            {SITE.blurb}
+        <div>
+          <h1 className="display text-[2.6rem] leading-[1.02] text-paper-100 sm:text-6xl xl:text-7xl">
+            Custom Screen Printing, Embroidery &amp; Signs in{' '}
+            <span className="text-flare">Pasadena, TX.</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper-100/85">{SITE.blurb}</p>
+          <ContactButtons className="mt-6" />
+          <p className="mt-4 text-base text-paper-100/85">
+            {SITE.phone} · {SITE.hoursLine}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button to={ROUTES.products} variant="flare" size="lg">
-              Shop Products <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button to={ROUTES.contact} variant="outline" size="lg">
-              Get a Quote
-            </Button>
-          </div>
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <span className="spec text-xs uppercase tracking-[0.2em] text-paper-100/40">
-              Follow
-            </span>
-            <SocialIcons
-              className="gap-4"
-              itemClassName="text-paper-100/60 hover:text-flare"
-              iconClassName="h-5 w-5"
+        </div>
+        <div className="grid grid-cols-[1.55fr_1fr] gap-2 sm:gap-3">
+          <div className="row-span-2 aspect-[4/5]">
+            <Picture
+              src="/shop/hero-shirt"
+              alt="Moro LS Swaps shirt printed by Impressiva Printing"
+              width="800"
+              height="1000"
+              sizes="(min-width: 1024px) 400px, 60vw"
+              eager
+              priority
+              className="h-full w-full object-cover"
             />
           </div>
-        </Reveal>
+          <div className="relative overflow-hidden">
+            <Picture
+              src="/shop/hero-embroidery"
+              alt="Audio Addictions logo being stitched on an embroidery machine"
+              width="800"
+              height="600"
+              sizes="(min-width: 1024px) 260px, 38vw"
+              eager
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+          <div className="relative overflow-hidden">
+            <Picture
+              src="/shop/hero-hat"
+              alt="Custom hat being embroidered in the Pasadena shop"
+              width="800"
+              height="600"
+              sizes="(min-width: 1024px) 260px, 38vw"
+              eager
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </div>
       <PrintMarks className="h-2" />
     </section>
   );
 }
 
-function Featured() {
+function RecentWork({ projects }) {
   return (
-    <section className="skip-offscreen relative bg-paper-50 text-ink-950">
-      <div className="halftone-ink pointer-events-none absolute inset-0 opacity-[0.05]" />
-      <div className={`relative ${WRAP} py-20 sm:py-24`}>
-        <Reveal>
-          <SectionHeading kicker="Featured" title="Best Sellers" tone="paper">
-            <Link to={ROUTES.products} className="inline-flex items-center gap-1 hover:text-flare">
-              View All <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </SectionHeading>
-        </Reveal>
-
-        <div className="mt-12 grid gap-px border border-ink-950/15 bg-ink-950/15 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_PRODUCTS.map((product, i) => (
-            <Reveal key={product.id} delay={i * 60}>
-              <ProductPlate product={product} index={i + 1} tone="paper" />
-            </Reveal>
-          ))}
+    <section className="bg-ink-950">
+      <div className={`${WRAP} py-12 sm:py-16`}>
+        <SectionHeading kicker="Portfolio" title="Recent Work" tone="ink">
+          <Link to={ROUTES.work} className="inline-flex items-center gap-1 hover:text-flare">
+            See All Work <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </SectionHeading>
+        <div className="mt-8">
+          <ProjectGallery projects={projects.slice(0, RECENT_COUNT)} tone="ink" crop />
         </div>
       </div>
     </section>
   );
 }
 
-function Categories() {
+function Services({ covers }) {
   return (
-    <section className="skip-offscreen border-y border-paper-100/10 bg-ink-950">
-      <div className={`${WRAP} py-20 sm:py-24`}>
-        <Reveal>
-          <SectionHeading kicker="Shop by" title="Categories" tone="ink">
-            04 Departments
-          </SectionHeading>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((cat, i) => (
-            <Reveal key={cat.id} delay={i * 70}>
-              <Link
-                to={ROUTES.products}
-                className="pressable group relative flex h-full flex-col overflow-hidden border border-paper-100/12 bg-ink-900 transition-colors duration-300 hover:border-flare"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink-950">
-                  <Picture
-                    src={cat.image}
-                    alt={cat.alt}
-                    width="1000"
-                    height="750"
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink-950/70 to-transparent" />
-                  <span className="absolute left-4 top-4 z-scrim spec text-[11px] uppercase tracking-[0.2em] text-paper-100/80">
-                    0{i + 1}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border-t border-paper-100/12 p-5">
-                  <div>
-                    <h3 className="font-head text-lg font-800 uppercase tracking-tight text-paper-100">
-                      {cat.name}
-                    </h3>
-                    <p className="spec mt-1 text-[11px] text-paper-100/50">{cat.blurb}</p>
-                  </div>
-                  <ArrowUpRight
-                    className="h-5 w-5 text-paper-100/40 transition-[transform,color] duration-300 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-flare"
-                    strokeWidth={1.8}
-                  />
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+    <section className="skip-offscreen bg-paper-50 text-ink-950">
+      <div className={`${WRAP} py-12 sm:py-16`}>
+        <SectionHeading kicker="Services" title="What We Make" tone="paper" />
+        <div className="mt-8">
+          <ServiceGrid covers={covers} />
         </div>
       </div>
     </section>
   );
 }
 
-function Catalog() {
-  const rest = PRODUCTS.filter((p) => !p.featured);
-  return (
-    <section className="skip-offscreen relative bg-paper-50 text-ink-950">
-      <div className={`relative ${WRAP} py-20 sm:py-24`}>
-        <Reveal>
-          <SectionHeading kicker="Also Available" title="More Products" tone="paper">
-            <Link to={ROUTES.products} className="inline-flex items-center gap-1 hover:text-flare">
-              Full Catalog <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </SectionHeading>
-        </Reveal>
-
-        <div className="mt-12 grid gap-px border border-ink-950/15 bg-ink-950/15 sm:grid-cols-2 lg:grid-cols-4">
-          {rest.map((product, i) => (
-            <Reveal key={product.id} delay={i * 60}>
-              <ProductPlate
-                product={product}
-                index={FEATURED_PRODUCTS.length + i + 1}
-                tone="paper"
-              />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RecentWork() {
-  const items = PORTFOLIO.slice(0, 3);
+function Ordering() {
   return (
     <section className="skip-offscreen bg-ink-950">
-      <div className={`${WRAP} py-20 sm:py-24`}>
-        <Reveal>
-          <SectionHeading kicker="Portfolio" title="Recent Work" tone="ink">
-            <Link to={ROUTES.work} className="inline-flex items-center gap-1 hover:text-flare">
-              See More <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </SectionHeading>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
-            <Reveal key={item.id} delay={i * 80}>
-              <WorkTile item={item} />
-            </Reveal>
-          ))}
+      <div className={`${WRAP} py-12 sm:py-16`}>
+        <SectionHeading kicker="How to Order" title="From Idea to Pickup" tone="ink">
+          <Link to={ROUTES.ordering} className="inline-flex items-center gap-1 hover:text-flare">
+            Common Questions <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </SectionHeading>
+        <div className="mt-8">
+          <OrderSteps />
         </div>
-      </div>
-    </section>
-  );
-}
-
-function CTA() {
-  return (
-    <section className="skip-offscreen relative overflow-hidden border-t border-paper-100/10 bg-ink-950 text-paper-100">
-      <div className="blueprint pointer-events-none absolute inset-0 opacity-30" />
-      <div className={`relative ${WRAP} py-20 text-center sm:py-24`}>
-        <Reveal>
-          <span className="kicker text-flare">Ready to Start?</span>
-          <h2 className="display mx-auto mt-8 max-w-4xl text-[14vw] leading-[0.85] text-paper-100 sm:text-7xl">
-            Let&apos;s Print It.
-          </h2>
-          <p className="mx-auto mt-8 max-w-md text-paper-100/60">
-            Send the files or a rough idea. A proof comes back the same day.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button to={ROUTES.contact} variant="flare" size="lg">
-              Get a Quote <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button to={ROUTES.signup} variant="outline" size="lg">
-              Create Account
-            </Button>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
 }
 
 export default function HomeView() {
+  const { projects, covers } = useProjects();
   return (
     <>
       <Hero />
-      <Featured />
-      <Categories />
-      <Catalog />
-      <RecentWork />
+      <RecentWork projects={projects} />
+      <Services covers={covers} />
+      <Ordering />
+      <BusinessSection />
+      <ReviewSection />
       <SocialSection />
-      <CTA />
+      <CallToAction />
     </>
   );
 }

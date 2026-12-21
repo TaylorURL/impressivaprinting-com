@@ -52,10 +52,10 @@ export default function ResetPasswordView() {
 
       {!ready ? null : !isAuthed ? (
         <>
-          <p className="mt-3 text-sm leading-relaxed text-paper-100/55">
+          <p className="mt-3 text-sm leading-relaxed text-paper-100/80">
             This reset link has expired or was already used. Request a fresh one and try again.
           </p>
-          <p className="mt-6 text-sm text-paper-100/50">
+          <p className="mt-6 text-sm text-paper-100/80">
             <Link to={ROUTES.forgotPassword} className="text-flare link-wipe">
               Send a New Reset Link
             </Link>

@@ -60,7 +60,7 @@ export default function OrderActions({ actionIds, onApply }) {
           </PanelButton>
           <button
             onClick={() => setPendingId(null)}
-            className="pressable text-xs text-paper-100/45 transition-colors hover:text-paper-100"
+            className="pressable text-xs text-paper-100/80 transition-colors hover:text-paper-100"
           >
             Cancel
           </button>
@@ -78,7 +78,7 @@ export default function OrderActions({ actionIds, onApply }) {
             <button
               key={id}
               onClick={() => trigger(id)}
-              className="pressable ml-auto text-xs text-paper-100/40 transition-colors hover:text-flare"
+              className="pressable ml-auto text-xs text-paper-100/80 transition-colors hover:text-flare"
             >
               {action.cta}
             </button>

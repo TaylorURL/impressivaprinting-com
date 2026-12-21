@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { NAV_ITEMS, ROUTES } from '@constants/routes/RouteConstants.js';
-import { PRODUCTS } from '@constants/products/ProductConstants.js';
+import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { NAV_ITEMS, ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
+import { SERVICES, serviceImage } from '@constants/services/ServiceConstants.js';
+import { SITE } from '@constants/site/SiteConstants.js';
 import { useAuth } from '@hooks/auth/useAuth.js';
 import Picture from '@components/ui/Picture.jsx';
 import SocialIcons from '@components/social/SocialIcons.jsx';
 
-const PANEL_COLUMNS = [
-  { head: 'Print', ids: ['business-cards', 'flyers', 'packaging'] },
-  { head: 'Wide Format', ids: ['banners', 'signs'] },
-  { head: 'Apply', ids: ['apparel', 'stickers'] },
-];
+const ACCOUNT_LINK =
+  'flex h-11 items-center whitespace-nowrap text-base font-600 text-paper-100/90 transition-colors hover:text-flare';
 
 function Brand() {
   return (
@@ -39,6 +37,8 @@ export default function Nav() {
   const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  // Its photos load the first time the panel opens, not with every page.
+  const [megaUsed, setMegaUsed] = useState(false);
   const closeTimer = useRef(0);
   const navigate = useNavigate();
 
@@ -54,6 +54,7 @@ export default function Nav() {
 
   useEffect(() => {
     if (!megaOpen) return;
+    setMegaUsed(true);
     const onKey = (e) => {
       if (e.key === 'Escape') setMegaOpen(false);
     };
@@ -95,7 +96,7 @@ export default function Nav() {
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3 sm:px-8">
           <Brand />
 
-          <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
             {NAV_ITEMS.map((item) =>
               item.to === ROUTES.products ? (
                 <div
@@ -112,7 +113,7 @@ export default function Nav() {
                     aria-haspopup="true"
                     aria-controls="nav-mega-panel"
                     onClick={() => setMegaOpen((v) => !v)}
-                    className="spec flex h-11 items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-paper-100/60 transition-colors hover:text-paper-100"
+                    className="flex h-11 items-center gap-1.5 whitespace-nowrap text-base font-600 text-paper-100/90 transition-colors hover:text-paper-100"
                   >
                     {item.label}
                     <ChevronDown
@@ -132,9 +133,9 @@ export default function Nav() {
                   to={item.to}
                   end={item.to === ROUTES.home}
                   className={({ isActive }) =>
-                    `spec flex h-11 items-center text-xs uppercase tracking-[0.2em] transition-colors ${
-                      isActive ? 'text-flare' : 'text-paper-100/60 hover:text-paper-100'
-                    }`
+                    `h-11 items-center whitespace-nowrap text-base font-600 transition-colors ${
+                      item.to === ROUTES.home ? 'hidden xl:flex' : 'flex'
+                    } ${isActive ? 'text-flare' : 'text-paper-100/90 hover:text-paper-100'}`
                   }
                 >
                   {item.label}
@@ -143,61 +144,55 @@ export default function Nav() {
             )}
           </nav>
 
-          <div className="hidden items-center gap-5 md:flex">
-            <SocialIcons
-              className="mr-2 h-11 items-center gap-4 border-r border-paper-100/12 pr-5"
-              itemClassName="flex h-11 items-center text-paper-100/60 transition-transform hover:scale-110 hover:text-flare"
-              iconClassName="h-[18px] w-[18px]"
-            />
+          <div className="hidden items-center gap-4 lg:flex xl:gap-5">
             {isAuthed ? (
               <>
-                {isAdmin ? (
-                  <Link
-                    to={ROUTES.admin}
-                    className="spec flex h-11 items-center text-xs uppercase tracking-[0.2em] text-paper-100/60 transition-colors hover:text-paper-100"
-                  >
-                    Admin
-                  </Link>
-                ) : null}
-                <Link
-                  to={ROUTES.portal}
-                  className="spec link-wipe flex h-11 items-center text-xs uppercase tracking-[0.2em] text-paper-100"
-                >
-                  {user?.name?.split(' ')[0] || 'Portal'}
+                <Link to={isAdmin ? ROUTES.admin : ROUTES.portal} className={ACCOUNT_LINK}>
+                  {isAdmin ? 'Admin' : user?.name?.split(' ')[0] || 'Portal'}
                 </Link>
-                <button
-                  onClick={handleLogout}
-                  className="spec pressable flex h-11 items-center text-xs uppercase tracking-[0.2em] text-paper-100/50 hover:text-flare"
-                >
-                  Out
+                <button type="button" onClick={handleLogout} className={ACCOUNT_LINK}>
+                  Log Out
                 </button>
               </>
             ) : (
-              <>
-                <Link
-                  to={ROUTES.login}
-                  className="spec flex h-11 items-center text-xs uppercase tracking-[0.2em] text-paper-100/60 transition-colors hover:text-paper-100"
-                >
-                  Log In
-                </Link>
-                <Link
-                  to={ROUTES.signup}
-                  className="spec pressable flex h-11 items-center bg-flare px-5 text-xs font-700 uppercase tracking-[0.2em] text-white hover:bg-flare-deep"
-                >
-                  Start a Job
-                </Link>
-              </>
+              <Link to={ROUTES.login} className={ACCOUNT_LINK}>
+                Log In
+              </Link>
             )}
+            <a
+              href={SITE.phoneHref}
+              aria-label={`Call now, ${SITE.phone}`}
+              className="flex h-11 items-center gap-2 whitespace-nowrap border border-paper-100/40 px-4 text-base font-700 text-paper-100 transition-colors hover:border-flare hover:text-flare"
+            >
+              <Phone className="h-4 w-4" aria-hidden />
+              <span className="xl:hidden">Call</span>
+              <span className="hidden xl:inline">{SITE.phone}</span>
+            </a>
+            <Link
+              to={ROUTES.quote}
+              className="pressable flex h-11 items-center whitespace-nowrap bg-flare-deep px-5 text-base font-700 text-white hover:bg-flare"
+            >
+              Free Quote
+            </Link>
           </div>
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="pressable flex h-11 items-center text-paper-100 md:hidden"
-            aria-label="Toggle Menu"
-            aria-expanded={open}
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={SITE.phoneHref}
+              aria-label={`Call now, ${SITE.phone}`}
+              className="flex h-11 items-center gap-2 border border-paper-100/40 px-3 text-base font-700 text-paper-100"
+            >
+              <Phone className="h-4 w-4" aria-hidden /> Call Now
+            </a>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="pressable grid h-11 w-11 place-items-center text-paper-100"
+              aria-label="Toggle Menu"
+              aria-expanded={open}
+            >
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
         <div className="colorbar h-[3px]" aria-hidden>
           <span className="bg-flare" />
@@ -214,78 +209,65 @@ export default function Nav() {
           onMouseEnter={holdOpen}
           onMouseLeave={releaseOpen}
         >
-          <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[repeat(3,1fr)_1.1fr]">
-            {PANEL_COLUMNS.map((column) => (
-              <div key={column.head}>
-                <p className="kicker text-paper-100/40">{column.head}</p>
-                <ul className="mt-4 space-y-3">
-                  {column.ids.map((id) => {
-                    const product = PRODUCTS.find((item) => item.id === id);
-                    if (!product) return null;
-                    return (
-                      <li key={id}>
-                        <Link
-                          to={ROUTES.products}
-                          onClick={() => setMegaOpen(false)}
-                          className="block border-l-2 border-transparent pl-3 transition-colors hover:border-flare"
-                        >
-                          <span className="font-head text-sm font-700 uppercase tracking-tight text-paper-100">
-                            {product.name}
-                          </span>
-                          <span className="mt-1 block text-xs leading-relaxed text-paper-100/50">
-                            {product.details.slice(0, 3).join(' · ')}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-
-            <Link
-              to={ROUTES.contact}
-              onClick={() => setMegaOpen(false)}
-              className="flex flex-col justify-between border border-paper-100/12 bg-ink-900 p-6 transition-colors hover:border-flare"
-            >
-              <div>
-                <p className="kicker text-flare">Not On The List</p>
-                <p className="display mt-3 text-3xl text-paper-100">Custom Quote</p>
-              </div>
-              <p className="mt-4 text-xs leading-relaxed text-paper-100/55">
-                Send the spec and the studio will price it, whatever the format.
-              </p>
-            </Link>
-          </div>
+          {megaUsed ? (
+            <ul className="mx-auto grid max-w-[1400px] grid-cols-3 gap-x-6 gap-y-2 px-5 py-6 sm:px-8 xl:grid-cols-4">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={servicePath(service.id)}
+                    onClick={() => setMegaOpen(false)}
+                    className="flex items-center gap-4 p-2 text-base font-700 text-paper-100 transition-colors hover:bg-paper-100/8 hover:text-flare"
+                  >
+                    <Picture
+                      src={serviceImage(service.id)}
+                      alt=""
+                      width="400"
+                      height="400"
+                      widths={[400]}
+                      sizes="56px"
+                      className="h-14 w-14 shrink-0 object-cover"
+                    />
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  to={ROUTES.products}
+                  onClick={() => setMegaOpen(false)}
+                  className="flex h-full min-h-[4.5rem] items-center border border-paper-100/25 px-4 text-base font-700 text-paper-100 transition-colors hover:border-flare hover:text-flare"
+                >
+                  See All Services
+                </Link>
+              </li>
+            </ul>
+          ) : null}
         </div>
       </div>
 
       {open ? (
-        <div className="glass border-t border-paper-100/10 md:hidden">
+        <div className="bg-ink-950 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-paper-100/10 lg:hidden">
           <nav className="mx-auto flex max-w-[1400px] flex-col px-5 py-2 sm:px-8">
-            {NAV_ITEMS.map((item, i) => (
+            {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === ROUTES.home}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 border-b border-paper-100/8 py-4 spec text-sm uppercase tracking-[0.2em] ${
-                    isActive ? 'text-flare' : 'text-paper-100/70'
+                  `border-b border-paper-100/12 py-3.5 text-lg font-600 ${
+                    isActive ? 'text-flare' : 'text-paper-100'
                   }`
                 }
               >
-                <span className="text-paper-100/25">{String(i + 1).padStart(2, '0')}</span>
                 {item.label}
               </NavLink>
             ))}
-            <div className="flex items-center justify-between border-b border-paper-100/8 py-4">
-              <span className="spec text-xs uppercase tracking-[0.2em] text-paper-100/40">
-                Follow
-              </span>
+            <div className="flex items-center justify-between border-b border-paper-100/12 py-2">
+              <span className="text-base text-paper-100/85">Follow</span>
               <SocialIcons
-                className="gap-5"
-                itemClassName="text-paper-100/70 hover:text-flare"
+                className="gap-1"
+                itemClassName="h-11 w-11 text-paper-100 hover:text-flare"
                 iconClassName="h-5 w-5"
               />
             </div>
@@ -295,7 +277,7 @@ export default function Nav() {
                   <Link
                     to={ROUTES.portal}
                     onClick={() => setOpen(false)}
-                    className="spec flex-1 border border-paper-100/20 py-3 text-center text-xs uppercase tracking-[0.2em] text-paper-100"
+                    className="flex-1 border border-paper-100/40 py-3 text-center text-base font-600 text-paper-100"
                   >
                     Portal
                   </Link>
@@ -303,14 +285,14 @@ export default function Nav() {
                     <Link
                       to={ROUTES.admin}
                       onClick={() => setOpen(false)}
-                      className="spec flex-1 border border-paper-100/20 py-3 text-center text-xs uppercase tracking-[0.2em] text-paper-100"
+                      className="flex-1 border border-paper-100/40 py-3 text-center text-base font-600 text-paper-100"
                     >
                       Admin
                     </Link>
                   ) : null}
                   <button
                     onClick={handleLogout}
-                    className="spec flex-1 bg-flare py-3 text-xs uppercase tracking-[0.2em] text-white"
+                    className="flex-1 bg-flare-deep py-3 text-base font-700 text-white"
                   >
                     Log Out
                   </button>
@@ -320,16 +302,16 @@ export default function Nav() {
                   <Link
                     to={ROUTES.login}
                     onClick={() => setOpen(false)}
-                    className="spec flex-1 border border-paper-100/20 py-3 text-center text-xs uppercase tracking-[0.2em] text-paper-100"
+                    className="flex-1 border border-paper-100/40 py-3 text-center text-base font-600 text-paper-100"
                   >
                     Log In
                   </Link>
                   <Link
-                    to={ROUTES.signup}
+                    to={ROUTES.quote}
                     onClick={() => setOpen(false)}
-                    className="spec flex-1 bg-flare py-3 text-center text-xs uppercase tracking-[0.2em] text-white"
+                    className="flex-1 bg-flare-deep py-3 text-center text-base font-700 text-white"
                   >
-                    Start a Job
+                    Free Quote
                   </Link>
                 </>
               )}

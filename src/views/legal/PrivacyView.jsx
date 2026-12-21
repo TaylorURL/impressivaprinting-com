@@ -5,13 +5,17 @@ export default function PrivacyView() {
   return (
     <LegalPage
       kicker="Privacy"
-      effective="21 August 2026"
+      effective="December 21, 2026"
       title="Privacy"
       accent="Notice"
-      intro={`This notice covers ${SITE.name} and the account portal at ${SITE.domain}. It describes what the shop stores, why, and how long it keeps it.`}
+      intro={`This notice covers ${SITE.name}, the quote form and the account portal at ${SITE.domain}. It describes what the shop stores, why, and how long it keeps it.`}
     >
       <LegalSection title="What the Shop Stores">
-        <ul className="space-y-3 text-base leading-relaxed text-ink-950/70">
+        <ul className="space-y-3 text-base leading-relaxed text-ink-950/75">
+          <li>
+            <span className="font-medium text-ink-950">Quote requests.</span> The name, company,
+            phone number, email, job details and artwork files sent with the quote form.
+          </li>
           <li>
             <span className="font-medium text-ink-950">Account details.</span> An email address and
             password when an account is created, plus the name, company and phone number entered on
@@ -29,18 +33,19 @@ export default function PrivacyView() {
           </li>
           <li>
             <span className="font-medium text-ink-950">Traffic and fault data.</span> Page visits in
-            aggregate, and, when something breaks, the page address, the browser identifier and the
-            error message, so the fault can be found and fixed.
+            aggregate, how many times the phone and directions links are used and on which page,
+            and, when something breaks, the page address, the browser identifier and the error
+            message, so the fault can be found and fixed.
           </li>
         </ul>
       </LegalSection>
 
       <LegalSection title="How It Is Used">
         <LegalText>
-          Account and order records exist to quote, produce and deliver print jobs, and to let a
-          customer see their own history. Traffic and fault data exist to keep the site working.
-          Nothing here is sold, rented, or handed to advertisers, and none of it feeds automated
-          decision-making or profiling.
+          Quote, account and order records exist to quote, produce and deliver print jobs, and to
+          let a customer see their own history. Traffic and fault data exist to keep the site
+          working. Nothing here is sold, rented, or handed to advertisers, and none of it feeds
+          automated decision-making or profiling.
         </LegalText>
       </LegalSection>
 
@@ -48,15 +53,18 @@ export default function PrivacyView() {
         <LegalText>
           Order and account data sit in a hosted database, and the site itself is served from a
           hosting platform. Both act only on the shop&apos;s instructions. Shop staff see the orders
-          they produce. Beyond that, information is disclosed only where the law requires it.
+          they produce. The map on the contact page is served by Google, which receives the usual
+          details of a page request when it loads. Beyond that, information is disclosed only where
+          the law requires it.
         </LegalText>
       </LegalSection>
 
       <LegalSection title="Cookies and Storage">
         <LegalText>
           Signing in stores a session token in the browser so the account stays open between visits.
-          Clearing site data signs the account out. No advertising or cross-site tracking cookies
-          are set.
+          Clearing site data signs the account out. The last product viewed is kept until the
+          browser tab closes, so the quote form can fill it in. No advertising or cross-site
+          tracking cookies are set.
         </LegalText>
       </LegalSection>
 
@@ -64,7 +72,8 @@ export default function PrivacyView() {
         <LegalText>
           Order records and artwork are held while the account is open, so past jobs can be
           reordered. Closing an account removes the account, its profile, its orders and its
-          uploaded files.
+          uploaded files. Quote requests and their files are kept until the shop deletes them, and
+          can be removed on request.
         </LegalText>
       </LegalSection>
 

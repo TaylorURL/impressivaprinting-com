@@ -113,7 +113,7 @@ export default function PortalOrderDetailView() {
       title={
         <>
           {order.product.name}
-          {order.qty ? <span className="text-paper-100/50"> ×{order.qty}</span> : null}
+          {order.qty ? <span className="text-paper-100/80"> ×{order.qty}</span> : null}
         </>
       }
       meta={<StatusChip status={order.status} />}
@@ -122,7 +122,7 @@ export default function PortalOrderDetailView() {
         <div className="space-y-5">
           <PanelCard title="Status" aside={`Placed ${formatDate(order.createdAt)}`}>
             <OrderStepper status={order.status} />
-            <p className="mt-3 text-xs text-paper-100/55">{meta.customerHint}</p>
+            <p className="mt-3 text-xs text-paper-100/80">{meta.customerHint}</p>
             {CUSTOMER_ACTIONS[order.status]?.length ? (
               <div className="mt-4 border-t border-paper-100/10 pt-4">
                 <OrderActions actionIds={CUSTOMER_ACTIONS[order.status]} onApply={handleAction} />
@@ -143,7 +143,7 @@ export default function PortalOrderDetailView() {
                 ))}
               </div>
             ) : (
-              <p className="mb-4 text-xs text-paper-100/50">
+              <p className="mb-4 text-xs text-paper-100/80">
                 No files yet. Upload print-ready artwork to move this job into review.
               </p>
             )}
@@ -152,7 +152,7 @@ export default function PortalOrderDetailView() {
                 <UploadDrop onFiles={handleFiles} compact />
               </div>
             ) : (
-              <p className="spec mt-4 border-t border-paper-100/10 pt-3 text-[10px] uppercase tracking-[0.12em] text-paper-100/35">
+              <p className="spec mt-4 border-t border-paper-100/10 pt-3 text-xs uppercase tracking-[0.12em] text-paper-100/80">
                 Files are locked while the job is {meta.label.toLowerCase()}
               </p>
             )}
@@ -165,7 +165,7 @@ export default function PortalOrderDetailView() {
         </div>
 
         <div className="space-y-5 self-start">
-          <PanelCard title="Details" aside={order.product.code}>
+          <PanelCard title="Details">
             <SpecList
               items={[
                 { k: 'Order', value: order.number },
@@ -178,7 +178,7 @@ export default function PortalOrderDetailView() {
               ]}
             />
             {order.notes ? (
-              <p className="mt-3 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/60">
+              <p className="mt-3 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/80">
                 {order.notes}
               </p>
             ) : null}

@@ -1,34 +1,40 @@
 # Impressiva Printing
 
-> Custom print studio at 2200 Warehouse District, Pasadena. Business cards,
-> vinyl banners, apparel, stickers and signage, produced on offset, digital,
-> DTF, screen and wide-format equipment.
+> Family-owned print shop at 1705 S Houston Rd, Pasadena, TX 77502. Screen
+> printing, embroidery, hats, uniforms, vehicle graphics, stickers, signs,
+> window graphics, engraving, business cards and flyers for Pasadena, Houston
+> and nearby cities.
 
-Every job is quoted on request, proofed digitally before it reaches the press,
-and hand-checked against a G7-calibrated colour standard. Standard turnaround
-is three to five working days; rush work goes out the same day. Collection is
-at the studio, by local courier, or shipped nationwide.
+Every job is quoted on request, with no account needed. The customer approves a
+proof before production starts, and finished orders are picked up at the shop.
 
-- Phone: (555) 018-7746
-- Email: hello@impressivaprinting.com
-- Hours: Monday to Friday 8am to 6pm, Saturday 10am to 3pm
+- Phone: (832) 731-9865
+- Email: impressivaprinting@gmail.com
+- Hours: Monday to Friday 9 AM to 6 PM, Saturday 10 AM to 2 PM, Sunday closed
+
+## Services
+
+- [Screen Printing](https://www.impressivaprinting.com/products/screen-printing): Bold ink prints for shirts, merch and events.
+- [Embroidery](https://www.impressivaprinting.com/products/embroidery): Stitched logos for polos, jackets and work shirts.
+- [Custom Hats](https://www.impressivaprinting.com/products/custom-hats): Snapbacks, truckers and caps with your logo.
+- [Custom Shirts & Hoodies](https://www.impressivaprinting.com/products/shirts-hoodies): Your design on tees, long sleeves and hoodies.
+- [Company Uniforms](https://www.impressivaprinting.com/products/company-uniforms): Matching shirts, hats and jackets for your crew.
+- [Vehicle Wraps & Graphics](https://www.impressivaprinting.com/products/vehicle-wraps): Logos, lettering and wraps for trucks, vans and cars.
+- [Stickers & Decals](https://www.impressivaprinting.com/products/stickers-decals): Cut-to-shape stickers in any design.
+- [Banners & Signs](https://www.impressivaprinting.com/products/banners-signs): Banners, backdrops and signs that get noticed.
+- [Window Graphics](https://www.impressivaprinting.com/products/window-graphics): Turn storefront glass into advertising.
+- [Custom Cups & Engraving](https://www.impressivaprinting.com/products/cups-engraving): Tumblers engraved with a logo or a name.
+- [Business Cards & Flyers](https://www.impressivaprinting.com/products/cards-flyers): Printed pieces that match your brand.
 
 ## Pages
 
-- [Home](https://www.impressivaprinting.com/): studio overview, product
-  categories, recent work and how an order moves.
-- [Products](https://www.impressivaprinting.com/products): the full catalogue
-  with stocks, finishes and shop codes for each service.
-- [Work](https://www.impressivaprinting.com/work): recent apparel and custom
-  print projects, filterable by category.
-- [About](https://www.impressivaprinting.com/about): how the studio was built,
-  its production standards and the equipment on the floor.
-- [Contact](https://www.impressivaprinting.com/contact): quote requests, studio
-  address, phone number and opening hours.
-- [Privacy](https://www.impressivaprinting.com/privacy): what the shop stores,
-  why, and for how long.
-- [Terms](https://www.impressivaprinting.com/terms): quoting, proofing, colour,
-  turnaround, payment and reprint terms.
+- [Get a Quote](https://www.impressivaprinting.com/quote): quote form with artwork upload.
+- [Our Work](https://www.impressivaprinting.com/work): finished products and artwork, by category.
+- [How to Order](https://www.impressivaprinting.com/ordering): ordering steps and common questions.
+- [About](https://www.impressivaprinting.com/about): the shop and its equipment.
+- [Contact](https://www.impressivaprinting.com/contact): phone, email, address, hours and map.
+- [Privacy](https://www.impressivaprinting.com/privacy): what the shop stores and why.
+- [Terms](https://www.impressivaprinting.com/terms): quotes, proofs, timing and payment.
 
 ## Not for crawling
 

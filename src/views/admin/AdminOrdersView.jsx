@@ -46,7 +46,7 @@ export default function AdminOrdersView() {
     <PanelPage title="Orders" meta={loading ? '…' : `${orders.length} total`}>
       <div className="mb-4 space-y-3">
         <div className="relative max-w-xs">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-paper-100/35" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-paper-100/80" />
           <label className="sr-only" htmlFor="order-search">
             Search Orders
           </label>

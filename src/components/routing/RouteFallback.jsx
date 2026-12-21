@@ -21,18 +21,12 @@ export default function RouteFallback({ className = '', panel = false }) {
 
   return (
     <div className={`w-full ${className}`} aria-busy="true" data-placeholder="route">
-      <section
-        data-skeleton="hero"
-        className="cropmarks border-b border-paper-100/10 bg-ink-950 text-paper-100/40"
-      >
-        <div className="mx-auto max-w-[1400px] px-5 pb-12 pt-14 sm:px-8 sm:pt-20">
+      <section data-skeleton="hero" className="border-b border-paper-100/10 bg-ink-950">
+        <div className="mx-auto max-w-[1400px] px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-12">
           <div className="animate-deferred-in" aria-hidden="true">
-            {/* The rule's own padding and border set its height, matching the real header. */}
-            <div className="border-b border-paper-100/12 pb-4">
-              <div data-skeleton="meta" className="h-[11.2px] w-32 bg-paper-100/8" />
-            </div>
-            <div data-skeleton="headline" className="mt-8 h-24 w-full bg-paper-100/8" />
-            <div data-skeleton="lead" className="mt-6 h-6 w-full max-w-xl bg-paper-100/8" />
+            <div data-skeleton="meta" className="h-4 w-32 bg-paper-100/8" />
+            <div data-skeleton="headline" className="mt-3 h-12 w-full bg-paper-100/8 sm:h-[68px]" />
+            <div data-skeleton="lead" className="mt-4 h-7 w-full max-w-xl bg-paper-100/8" />
           </div>
         </div>
         <div className="colorbar h-2" aria-hidden="true" />
