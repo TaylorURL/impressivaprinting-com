@@ -2,7 +2,7 @@ import { ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
 import { SERVICES } from '@constants/services/ServiceConstants.js';
 
 // Must be absolute: crawlers drop a relative og:image.
-export const ORIGIN = 'https://www.impressivaprinting.com';
+export const ORIGIN = 'https://impressivaprinting.com';
 export const OG_IMAGE = `${ORIGIN}/og-card.png`;
 export const TWITTER_CARD = 'summary_large_image';
 
