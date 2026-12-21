@@ -56,4 +56,4 @@ Disallow: /portal
 Disallow: /admin
 Disallow: /account
 
-Sitemap: https://www.impressivaprinting.com/sitemap.xml
+Sitemap: https://impressivaprinting.com/sitemap.xml

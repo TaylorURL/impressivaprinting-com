@@ -14,27 +14,27 @@ proof before production starts, and finished orders are picked up at the shop.
 
 ## Services
 
-- [Screen Printing](https://www.impressivaprinting.com/products/screen-printing): Bold ink prints for shirts, merch and events.
-- [Embroidery](https://www.impressivaprinting.com/products/embroidery): Stitched logos for polos, jackets and work shirts.
-- [Custom Hats](https://www.impressivaprinting.com/products/custom-hats): Snapbacks, truckers and caps with your logo.
-- [Custom Shirts & Hoodies](https://www.impressivaprinting.com/products/shirts-hoodies): Your design on tees, long sleeves and hoodies.
-- [Company Uniforms](https://www.impressivaprinting.com/products/company-uniforms): Matching shirts, hats and jackets for your crew.
-- [Vehicle Wraps & Graphics](https://www.impressivaprinting.com/products/vehicle-wraps): Logos, lettering and wraps for trucks, vans and cars.
-- [Stickers & Decals](https://www.impressivaprinting.com/products/stickers-decals): Cut-to-shape stickers in any design.
-- [Banners & Signs](https://www.impressivaprinting.com/products/banners-signs): Banners, backdrops and signs that get noticed.
-- [Window Graphics](https://www.impressivaprinting.com/products/window-graphics): Turn storefront glass into advertising.
-- [Custom Cups & Engraving](https://www.impressivaprinting.com/products/cups-engraving): Tumblers engraved with a logo or a name.
-- [Business Cards & Flyers](https://www.impressivaprinting.com/products/cards-flyers): Printed pieces that match your brand.
+- [Screen Printing](https://impressivaprinting.com/products/screen-printing): Bold ink prints for shirts, merch and events.
+- [Embroidery](https://impressivaprinting.com/products/embroidery): Stitched logos for polos, jackets and work shirts.
+- [Custom Hats](https://impressivaprinting.com/products/custom-hats): Snapbacks, truckers and caps with your logo.
+- [Custom Shirts & Hoodies](https://impressivaprinting.com/products/shirts-hoodies): Your design on tees, long sleeves and hoodies.
+- [Company Uniforms](https://impressivaprinting.com/products/company-uniforms): Matching shirts, hats and jackets for your crew.
+- [Vehicle Wraps & Graphics](https://impressivaprinting.com/products/vehicle-wraps): Logos, lettering and wraps for trucks, vans and cars.
+- [Stickers & Decals](https://impressivaprinting.com/products/stickers-decals): Cut-to-shape stickers in any design.
+- [Banners & Signs](https://impressivaprinting.com/products/banners-signs): Banners, backdrops and signs that get noticed.
+- [Window Graphics](https://impressivaprinting.com/products/window-graphics): Turn storefront glass into advertising.
+- [Custom Cups & Engraving](https://impressivaprinting.com/products/cups-engraving): Tumblers engraved with a logo or a name.
+- [Business Cards & Flyers](https://impressivaprinting.com/products/cards-flyers): Printed pieces that match your brand.
 
 ## Pages
 
-- [Get a Quote](https://www.impressivaprinting.com/quote): quote form with artwork upload.
-- [Our Work](https://www.impressivaprinting.com/work): finished products and artwork, by category.
-- [How to Order](https://www.impressivaprinting.com/ordering): ordering steps and common questions.
-- [About](https://www.impressivaprinting.com/about): the shop and its equipment.
-- [Contact](https://www.impressivaprinting.com/contact): phone, email, address, hours and map.
-- [Privacy](https://www.impressivaprinting.com/privacy): what the shop stores and why.
-- [Terms](https://www.impressivaprinting.com/terms): quotes, proofs, timing and payment.
+- [Get a Quote](https://impressivaprinting.com/quote): quote form with artwork upload.
+- [Our Work](https://impressivaprinting.com/work): finished products and artwork, by category.
+- [How to Order](https://impressivaprinting.com/ordering): ordering steps and common questions.
+- [About](https://impressivaprinting.com/about): the shop and its equipment.
+- [Contact](https://impressivaprinting.com/contact): phone, email, address, hours and map.
+- [Privacy](https://impressivaprinting.com/privacy): what the shop stores and why.
+- [Terms](https://impressivaprinting.com/terms): quotes, proofs, timing and payment.
 
 ## Not for crawling
 
