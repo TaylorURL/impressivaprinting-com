@@ -1,6 +1,6 @@
 # Impressiva Printing
 
-Website and customer portal for a print shop. The public side is the catalog and a filterable portfolio. Behind sign-in, customers start jobs, upload artwork, approve proofs and track orders; staff run the same orders from an admin dashboard.
+Website and customer portal for a print shop. The public side is eleven service pages, a quote form anyone can send, and a filterable portfolio. Behind sign-in, customers start jobs, upload artwork, approve proofs and track orders; staff run the same orders, the quote requests and the portfolio from an admin dashboard.
 
 ## How it works
 
@@ -10,6 +10,12 @@ Website and customer portal for a print shop. The public side is the catalog and
 - Artwork and proofs are data URLs in `order_files`, capped at 4 MB in the app. List queries must skip `data_url`; only the order detail view loads it.
 - Staff are whoever is listed in `admin_emails`; the signup trigger gives them the admin role.
 - `admin_remove_customer` deletes a customer's auth account, profile, orders and files in one call, and never touches staff.
+- A quote request is a row in `quotes` with its files in the private `quote-artwork` bucket. Visitors can only insert; staff read them at `/admin/quotes`. The public side writes with plain `fetch`, so the Supabase client library stays out of the storefront bundle.
+- `supabase/functions/quote-notify` emails the shop about a new quote. It sends only when the function secrets `RESEND_API_KEY` and `QUOTE_FROM` are set. Deploy it with JWT checks off, because visitors call it.
+- Taps on phone and directions links go to `site_events` with the service page they came from; `/admin/quotes` counts them beside quotes. The same actions reach Google Analytics once `GA4_MEASUREMENT_ID` is set in `src/constants/tracking/TrackingConfig.js`.
+- The portfolio is `PROJECTS` in `ProjectConstants.js` plus whatever staff upload at `/admin/portfolio` (`projects` table, public `portfolio` bucket). Uploads show first, and one per service can replace that service's main picture.
+- The hero markup is in `HomeView.jsx` and again in `index.html` for the first paint. Change both.
+- Service ids are URLs, quote records and photo names. Never change one.
 - `scripts/critical-css.js` inlines the first screen's CSS, and `scripts/paint-first.js` waits for the first frame before loading the bundle.
 - The error reporter lives in `src/services/errors/ErrorReporterService.js`. The `inline-error-reporter` plugin in `vite.config.js` writes it into `index.html` as a plain inline script at build, so it runs before the bundle.
 
@@ -26,7 +32,7 @@ Node 22 or newer. The Supabase URL and publishable key are built in (`src/consta
 
 ## Images and fonts
 
-- Run `scripts/images.sh` after adding or replacing a photo in `public/work` or `public/categories`. It needs `cwebp` (`brew install webp`); AVIF comes from macOS `sips`.
+- Run `scripts/images.sh` after adding or replacing a photo. Put the original JPG in `public/work`, `public/services` or `public/shop`, and keep it out of the commit. It needs `cwebp` (`brew install webp`); AVIF comes from macOS `sips`.
 - Font files in `src/styles/fonts` are checked in, not built. They sit under `src` so the build hashes their names: the host caches them for a year, so a changed file needs a new name.
 - After adding a font, trim it again with fonttools (with brotli). Inter and Archivo keep weights 400-800 only. Anton is only shown in capitals, so cut only lowercase letters whose capitals are in the file:
 

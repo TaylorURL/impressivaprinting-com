@@ -5,14 +5,14 @@ export default function TermsView() {
   return (
     <LegalPage
       kicker="Terms"
-      effective="21 August 2026"
+      effective="December 21, 2026"
       title="Terms of"
       accent="Service"
       intro={`These terms govern print orders placed with ${SITE.name} through ${SITE.domain}. Placing an order accepts them.`}
     >
       <LegalSection title="Quotes and Orders">
         <LegalText>
-          A quote covers the stock, finish and quantity it names. Changing any of those after
+          A quote covers the product, finish and quantity it names. Changing any of those after
           approval re-quotes the job. An order is confirmed once the shop accepts it and a proof has
           been approved.
         </LegalText>
@@ -29,31 +29,31 @@ export default function TermsView() {
       <LegalSection title="Proofs">
         <LegalText>
           A digital proof goes out before anything reaches the press. Approving it approves the
-          spelling, layout, dimensions and colour breakdown shown. Errors carried through from an
+          spelling, layout, dimensions and color breakdown shown. Errors carried through from an
           approved proof are reprinted at cost.
         </LegalText>
       </LegalSection>
 
-      <LegalSection title="Colour">
+      <LegalSection title="Color">
         <LegalText>
-          Presses are G7 calibrated and proofs are checked by hand. Screens and stocks still render
-          colour differently, so a close commercial match is what is guaranteed, not an exact one. A
-          contract proof is available for jobs where exact colour matters.
+          Screens, inks, threads and materials show color differently, so a close commercial match
+          is what is guaranteed, not an exact one. Tell the shop before approving the proof when
+          exact color matters.
         </LegalText>
       </LegalSection>
 
-      <LegalSection title="Turnaround and Delivery">
+      <LegalSection title="Timing and Pickup">
         <LegalText>
-          Production time is counted from proof approval, not from order submission. Standard
-          turnaround is three to five working days and rush work goes out the same day where the
-          schedule allows. Delivery dates given by a courier are outside the shop&apos;s control.
+          Production time is counted from proof approval, not from order submission. The shop
+          confirms the expected date with each quote. Finished orders are picked up at the shop
+          unless another arrangement is made.
         </LegalText>
       </LegalSection>
 
       <LegalSection title="Payment">
         <LegalText>
-          Payment falls due on collection or before dispatch unless account terms have been agreed
-          in writing. Goods remain the shop&apos;s property until paid for in full.
+          Payment falls due at pickup unless account terms have been agreed in writing. Goods remain
+          the shop&apos;s property until paid for in full.
         </LegalText>
       </LegalSection>
 

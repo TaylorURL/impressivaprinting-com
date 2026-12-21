@@ -10,7 +10,7 @@ export default function OrderStepper({ status }) {
     return (
       <div className="flex items-center gap-3 border border-paper-100/12 bg-ink-950 px-4 py-3">
         <Ban className="h-4 w-4 shrink-0 text-proc-m" strokeWidth={1.8} />
-        <p className="text-xs text-paper-100/55">
+        <p className="text-xs text-paper-100/80">
           This order was canceled and is no longer in the pipeline.
         </p>
       </div>
@@ -27,19 +27,19 @@ export default function OrderStepper({ status }) {
           <div key={label} className="flex flex-1 items-center last:flex-none">
             <div className="flex flex-col items-center">
               <span
-                className={`grid h-6 w-6 place-items-center rounded-full border text-[9px] font-700 transition-colors duration-300 ${
+                className={`grid h-6 w-6 place-items-center rounded-full border text-xs font-700 transition-colors duration-300 ${
                   done
                     ? 'border-flare bg-flare text-white'
                     : active
                       ? 'border-flare text-flare'
-                      : 'border-paper-100/25 text-paper-100/40'
+                      : 'border-paper-100/25 text-paper-100/80'
                 }`}
               >
                 {done ? <Check className="h-3 w-3" strokeWidth={1.8} /> : i + 1}
               </span>
               <span
-                className={`spec mt-2 hidden text-[9px] uppercase tracking-[0.1em] sm:block ${
-                  done || active ? 'text-paper-100/70' : 'text-paper-100/35'
+                className={`spec mt-2 hidden text-xs uppercase tracking-[0.1em] sm:block ${
+                  done || active ? 'text-paper-100/80' : 'text-paper-100/80'
                 }`}
               >
                 {label}

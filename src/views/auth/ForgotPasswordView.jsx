@@ -49,14 +49,14 @@ export default function ForgotPasswordView() {
 
       {sent ? (
         <>
-          <p className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper-100/60">
+          <p className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-paper-100/80">
             <MailCheck className="mt-1 h-4 w-4 shrink-0 text-flare" />
             <span>
               If an account exists for <span className="text-paper-100">{email}</span>, a reset link
               is on its way. Open it to choose a new password.
             </span>
           </p>
-          <p className="mt-6 text-sm text-paper-100/50">
+          <p className="mt-6 text-sm text-paper-100/80">
             Remembered it after all?{' '}
             <Link to={ROUTES.login} className="text-flare link-wipe">
               Log In
@@ -65,7 +65,7 @@ export default function ForgotPasswordView() {
         </>
       ) : (
         <>
-          <p className="mt-3 text-sm text-paper-100/55">
+          <p className="mt-3 text-sm text-paper-100/80">
             Enter your account email and we&apos;ll send you a link to choose a new password.
           </p>
 
@@ -105,7 +105,7 @@ export default function ForgotPasswordView() {
             </Button>
           </form>
 
-          <p className="mt-6 text-sm text-paper-100/50">
+          <p className="mt-6 text-sm text-paper-100/80">
             Back to{' '}
             <Link to={ROUTES.login} className="text-flare link-wipe">
               Log In

@@ -38,7 +38,7 @@ class RouteErrorCatcher extends Component {
           This Page Didn&apos;t Load
         </h1>
         <PrintMarks className="mt-4 h-2 w-40" />
-        <p className="mt-6 max-w-md text-paper-100/55">
+        <p className="mt-6 max-w-md text-paper-100/80">
           Something went wrong fetching this page. Reloading usually sorts it out.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

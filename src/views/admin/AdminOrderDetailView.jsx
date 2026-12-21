@@ -127,7 +127,7 @@ export default function AdminOrderDetailView() {
       title={
         <>
           {order.product.name}
-          {order.qty ? <span className="text-paper-100/50"> ×{order.qty}</span> : null}
+          {order.qty ? <span className="text-paper-100/80"> ×{order.qty}</span> : null}
         </>
       }
       meta={<StatusChip status={order.status} />}
@@ -136,7 +136,7 @@ export default function AdminOrderDetailView() {
         <div className="space-y-5">
           <PanelCard title="Status" aside={`Placed ${formatDate(order.createdAt)}`}>
             <OrderStepper status={order.status} />
-            <p className="mt-3 text-xs text-paper-100/55">{meta.shopHint}</p>
+            <p className="mt-3 text-xs text-paper-100/80">{meta.shopHint}</p>
             {SHOP_ACTIONS[order.status]?.length ? (
               <div className="mt-4 border-t border-paper-100/10 pt-4">
                 <OrderActions actionIds={SHOP_ACTIONS[order.status]} onApply={handleAction} />
@@ -162,7 +162,7 @@ export default function AdminOrderDetailView() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-paper-100/50">No files from the customer yet.</p>
+              <p className="text-xs text-paper-100/80">No files from the customer yet.</p>
             )}
             {PROOF_STATUSES.includes(order.status) ? (
               <div className="mt-4 border-t border-paper-100/10 pt-4">
@@ -193,11 +193,11 @@ export default function AdminOrderDetailView() {
                 </Link>
               </>
             ) : (
-              <p className="text-xs text-paper-100/50">This customer&apos;s account was removed.</p>
+              <p className="text-xs text-paper-100/80">This customer&apos;s account was removed.</p>
             )}
           </PanelCard>
 
-          <PanelCard title="Details" aside={order.product.code}>
+          <PanelCard title="Details">
             <SpecList
               items={[
                 { k: 'Order', value: order.number },
@@ -211,13 +211,13 @@ export default function AdminOrderDetailView() {
               ]}
             />
             {order.notes ? (
-              <p className="mt-3 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/60">
+              <p className="mt-3 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/80">
                 {order.notes}
               </p>
             ) : null}
             <button
               onClick={handleDelete}
-              className="pressable mt-4 inline-flex w-full items-center gap-2 border-t border-paper-100/8 pt-3 text-xs text-paper-100/40 transition-colors hover:text-flare"
+              className="pressable mt-4 inline-flex w-full items-center gap-2 border-t border-paper-100/8 pt-3 text-xs text-paper-100/80 transition-colors hover:text-flare"
             >
               <Trash2 className="h-3.5 w-3.5" /> Delete Order
             </button>

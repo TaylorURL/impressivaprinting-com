@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import SplitRail from '@taylorurl/split-rail';
+import BuiltByRail from '@components/layout/BuiltByRail.jsx';
+import MobileQuoteButton from '@components/layout/MobileQuoteButton.jsx';
 import Nav from '@components/layout/Nav.jsx';
 import Footer from '@components/layout/Footer.jsx';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
@@ -33,8 +34,9 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer>
-        <SplitRail />
+        <BuiltByRail />
       </Footer>
+      <MobileQuoteButton />
     </div>
   );
 }

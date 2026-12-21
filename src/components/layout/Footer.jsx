@@ -1,97 +1,117 @@
 import { Link } from 'react-router-dom';
-import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';
-import Parallax from '@components/motion/Parallax.jsx';
 import Picture from '@components/ui/Picture.jsx';
-import { SOCIAL_ICONS } from '@constants/social/SocialIconConstants.jsx';
+import SocialIcons from '@components/social/SocialIcons.jsx';
 import { currentYear } from '@utils/format/FormatUtility.js';
+
+const PAGES = [
+  { label: 'Our Work', to: ROUTES.work },
+  { label: 'How to Order', to: ROUTES.ordering },
+  { label: 'About', to: ROUTES.about },
+  { label: 'Contact', to: ROUTES.contact },
+  { label: 'Get a Quote', to: ROUTES.quote },
+  { label: 'Customer Log In', to: ROUTES.login },
+];
+
+const HEAD = 'font-head text-base font-700 text-paper-100';
+const LINK = 'inline-block py-1 text-base text-paper-100/85 hover:text-flare';
 
 export default function Footer({ children }) {
   return (
-    <footer className="relative mt-32 bg-ink-950">
+    <footer className="relative bg-ink-950 pb-20 lg:pb-0">
       <PrintMarks className="h-2" />
 
-      <div className="overflow-hidden border-b border-paper-100/10 py-10">
-        <Parallax
-          axis="x"
-          distance={140}
-          className="display whitespace-nowrap px-5 text-[18vw] leading-[0.8] text-paper-100/[0.07] sm:px-8"
-        >
-          IMPRESSIVA PRINTING · IMPRESSIVA PRINTING
-        </Parallax>
-      </div>
-
-      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8">
-        <div className="flex flex-col gap-8 border-b border-paper-100/10 pb-10 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <Picture
-              src="/logo"
-              alt="Impressiva Printing"
-              width="1200"
-              height="410"
-              widths={[560, 1200]}
-              sizes="200px"
-              className="h-14 w-auto"
-            />
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-paper-100/55">{SITE.blurb}</p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            {SITE.socials.map((s) => {
-              const Icon = SOCIAL_ICONS[s.icon];
-              return (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center border border-paper-100/15 text-paper-100/70 transition-colors duration-300 hover:border-flare hover:text-flare"
-                >
-                  <Icon className="h-4 w-4" strokeWidth={1.8} />
-                </a>
-              );
-            })}
-          </div>
+      <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.3fr_1.6fr_0.8fr]">
+        <div>
+          <Picture
+            src="/logo"
+            alt="Impressiva Printing"
+            width="1200"
+            height="410"
+            widths={[560, 1200]}
+            sizes="164px"
+            className="h-14 w-auto"
+          />
+          {/* Name, address and phone spelled exactly as the LocalBusiness markup in
+              index.html spells them. */}
+          <address className="mt-4 text-base not-italic leading-relaxed text-paper-100/85">
+            {SITE.name}
+            <br />
+            <a href={SITE.directionsUrl} target="_blank" rel="noreferrer" className={LINK}>
+              {SITE.address}
+            </a>
+            <br />
+            <a href={SITE.phoneHref} className={`${LINK} font-700 text-paper-100`}>
+              {SITE.phone}
+            </a>
+            <br />
+            <a href={`mailto:${SITE.email}`} className={`${LINK} break-words`}>
+              {SITE.email}
+            </a>
+          </address>
+          <dl className="mt-3 text-base text-paper-100/85">
+            {SITE.hours.map((row) => (
+              <div key={row.days} className="flex max-w-xs justify-between gap-4">
+                <dt>{row.days}</dt>
+                <dd>{row.time}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Name, address and phone in that order, spelled exactly as the
-            LocalBusiness markup in index.html spells them. */}
-        <address className="spec mt-8 flex flex-col gap-x-6 gap-y-2 text-xs not-italic text-paper-100/60 sm:flex-row sm:flex-wrap sm:items-center">
-          <span className="text-paper-100/85">{SITE.name}</span>
-          <span>{SITE.address}</span>
-          <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hover:text-flare">
-            {SITE.phone}
-          </a>
-          <a href={`mailto:${SITE.email}`} className="break-all hover:text-flare">
-            {SITE.email}
-          </a>
-          <span className="text-paper-100/40">{SITE.hours}</span>
-        </address>
+        <nav aria-label="Services" className="order-last sm:col-span-2 lg:order-none lg:col-span-1">
+          <h2 className={HEAD}>Services</h2>
+          <ul className="mt-2 grid grid-cols-2 gap-x-6">
+            {SERVICES.map((service) => (
+              <li key={service.id}>
+                <Link to={servicePath(service.id)} className={LINK}>
+                  {service.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <nav aria-label="Pages">
+            <h2 className={HEAD}>Shop</h2>
+            <ul className="mt-2">
+              {PAGES.map((page) => (
+                <li key={page.to}>
+                  <Link to={page.to} className={LINK}>
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <SocialIcons
+            className="mt-4"
+            itemClassName="h-11 w-11 border border-paper-100/25 text-paper-100 hover:border-flare hover:text-flare"
+          />
+        </div>
       </div>
 
       <div className="border-t border-paper-100/10">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-2 px-5 py-6 sm:flex-row sm:items-center sm:px-8">
-          <span className="spec text-[11px] uppercase tracking-[0.2em] text-paper-100/40">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 text-sm text-paper-100/80 sm:px-8">
+          <span>
             © {currentYear()} {SITE.name}. All Rights Reserved
           </span>
-          <div className="spec flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-paper-100/40">
-            <Link to={ROUTES.privacy} className="hover:text-flare">
+          <span className="flex gap-5">
+            <Link to={ROUTES.privacy} className="py-1 hover:text-flare">
               Privacy
             </Link>
-            <Link to={ROUTES.terms} className="hover:text-flare">
+            <Link to={ROUTES.terms} className="py-1 hover:text-flare">
               Terms
             </Link>
-            <Link to={ROUTES.contact} className="hover:text-flare">
-              Contact
-            </Link>
-          </div>
+          </span>
         </div>
       </div>
 
-      {/* Children inherit this band's background and paper ink. */}
-      <div className="text-paper-100">{children}</div>
+      {children}
     </footer>
   );
 }

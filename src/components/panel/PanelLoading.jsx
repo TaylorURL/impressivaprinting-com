@@ -7,7 +7,7 @@ export function PanelLoading({ label = 'Loading…' }) {
       role="status"
       aria-live="polite"
     >
-      <span className="spec text-[10px] uppercase tracking-[0.2em] text-paper-100/40">
+      <span className="spec text-xs uppercase tracking-[0.2em] text-paper-100/80">
         <span className="mr-2 inline-block h-1.5 w-1.5 animate-bar-pulse rounded-full bg-flare align-middle" />
         {label}
       </span>

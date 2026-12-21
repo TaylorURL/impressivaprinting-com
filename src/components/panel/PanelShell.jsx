@@ -5,7 +5,7 @@ import { useAuth } from '@hooks/auth/useAuth.js';
 import { MODIFIER, useHotkeys } from '@hooks/keyboard/useHotkeys.js';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 import { initials } from '@utils/format/FormatUtility.js';
-import SplitRail from '@taylorurl/split-rail';
+import BuiltByRail from '@components/layout/BuiltByRail.jsx';
 import Picture from '@components/ui/Picture.jsx';
 import CommandPalette from '@components/panel/CommandPalette.jsx';
 
@@ -25,14 +25,14 @@ function PanelNav({ items, onNavigate, className = '' }) {
             `group mx-3 flex items-center gap-3 rounded-md px-3 py-2 transition-colors ${
               isActive
                 ? 'bg-flare/10 text-paper-100 shadow-nav-active'
-                : 'text-paper-100/55 hover:bg-paper-100/5 hover:text-paper-100'
+                : 'text-paper-100/80 hover:bg-paper-100/5 hover:text-paper-100'
             }`
           }
         >
           {({ isActive }) => (
             <>
               <item.icon
-                className={`h-4 w-4 shrink-0 transition-colors ${isActive ? 'text-flare' : 'text-paper-100/40 group-hover:text-paper-100/70'}`}
+                className={`h-4 w-4 shrink-0 transition-colors ${isActive ? 'text-flare' : 'text-paper-100/80 group-hover:text-paper-100/80'}`}
                 strokeWidth={1.8}
               />
               <span className="text-[13px] font-500">{item.label}</span>
@@ -47,16 +47,16 @@ function PanelNav({ items, onNavigate, className = '' }) {
 function UserChip({ user, onLogout }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-flare/40 bg-flare/10 text-[11px] font-700 text-flare">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-flare/40 bg-flare/10 text-xs font-700 text-flare">
         {initials(user.name) || '?'}
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-600 text-paper-100">{user.name}</p>
-        <p className="truncate text-[11px] text-paper-100/40">{user.email}</p>
+        <p className="truncate text-xs text-paper-100/80">{user.email}</p>
       </div>
       <button
         onClick={onLogout}
-        className="pressable shrink-0 rounded-md p-2 text-paper-100/40 transition-colors hover:bg-paper-100/5 hover:text-flare"
+        className="pressable shrink-0 rounded-md p-2 text-paper-100/80 transition-colors hover:bg-paper-100/5 hover:text-flare"
         aria-label="Log Out"
         title="Log Out"
       >
@@ -110,11 +110,11 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
       aria-expanded={paletteOpen}
       aria-haspopup="dialog"
       aria-controls="command-palette"
-      className="pressable mx-3 mb-1 mt-3 flex items-center gap-2 rounded-md border border-paper-100/12 bg-ink-950 px-3 py-2 text-[13px] text-paper-100/45 transition-colors hover:border-paper-100/25 hover:text-paper-100/70"
+      className="pressable mx-3 mb-1 mt-3 flex items-center gap-2 rounded-md border border-paper-100/12 bg-ink-950 px-3 py-2 text-[13px] text-paper-100/80 transition-colors hover:border-paper-100/25 hover:text-paper-100/80"
     >
       <Search className="h-3.5 w-3.5" />
       Search
-      <kbd className="spec ml-auto rounded border border-paper-100/15 px-2 py-px text-[9px] text-paper-100/40">
+      <kbd className="spec ml-auto rounded border border-paper-100/15 px-2 py-px text-xs text-paper-100/80">
         {MODIFIER}K
       </kbd>
     </button>
@@ -124,7 +124,7 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
     <div className="border-t border-paper-100/8 p-3">
       <Link
         to={ROUTES.home}
-        className="pressable mb-3 flex items-center gap-2 px-1 text-xs text-paper-100/45 transition-colors hover:text-paper-100"
+        className="pressable mb-3 flex items-center gap-2 px-1 text-xs text-paper-100/80 transition-colors hover:text-paper-100"
       >
         <ArrowUpLeft className="h-3.5 w-3.5" />
         Back to Site
@@ -148,7 +148,7 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
               className="h-7 w-auto"
             />
           </Link>
-          <span className="ml-auto rounded border border-paper-100/12 px-2 py-1 text-[10px] font-600 uppercase tracking-wider text-paper-100/50">
+          <span className="ml-auto rounded border border-paper-100/12 px-2 py-1 text-xs font-600 uppercase tracking-wider text-paper-100/80">
             {label}
           </span>
         </div>
@@ -172,14 +172,14 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
                   className="h-7 w-auto"
                 />
               </Link>
-              <span className="rounded border border-paper-100/12 px-2 py-1 text-[10px] font-600 uppercase tracking-wider text-paper-100/50">
+              <span className="rounded border border-paper-100/12 px-2 py-1 text-xs font-600 uppercase tracking-wider text-paper-100/80">
                 {label}
               </span>
             </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={openPalette}
-                className="pressable rounded-md p-2 text-paper-100/60 transition-colors hover:bg-paper-100/5 hover:text-paper-100"
+                className="pressable rounded-md p-2 text-paper-100/80 transition-colors hover:bg-paper-100/5 hover:text-paper-100"
                 aria-label="Search"
               >
                 <Search className="h-[18px] w-[18px]" />
@@ -208,7 +208,7 @@ export default function PanelShell({ label, scope, navItems, newOrderTo, childre
       {/* The panels have no marketing footer, so this one holds only the rail, lined up
           with the content column. */}
       <footer className="bg-ink-950 text-paper-100 lg:pl-56">
-        <SplitRail />
+        <BuiltByRail />
       </footer>
 
       <CommandPalette

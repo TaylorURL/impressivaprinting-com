@@ -34,7 +34,7 @@ const PIPELINE_NOTES = [
   'Prepress checks them',
   'Approve before press',
   'Printing',
-  'Pickup at the studio',
+  'Pickup at the shop',
   'Closed',
 ];
 
@@ -44,15 +44,15 @@ function AttentionRow({ order }) {
       to={portalOrderPath(order.id)}
       className="flex items-center gap-3 border-b border-paper-100/8 px-4 py-3 transition-colors last:border-b-0 hover:bg-ink-850"
     >
-      <span className="spec hidden w-[85px] shrink-0 text-[11px] text-flare sm:block">
+      <span className="spec hidden w-[85px] shrink-0 text-xs text-flare sm:block">
         {order.number}
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-600 text-paper-100">
           {order.product.name}
-          {order.qty ? <span className="font-400 text-paper-100/50"> ×{order.qty}</span> : null}
+          {order.qty ? <span className="font-400 text-paper-100/80"> ×{order.qty}</span> : null}
         </p>
-        <p className="truncate text-xs text-paper-100/45">
+        <p className="truncate text-xs text-paper-100/80">
           {ORDER_STATUSES[order.status].customerHint}
         </p>
       </div>
@@ -131,7 +131,7 @@ export default function PortalDashboardView() {
                   aside={
                     <Link
                       to={ROUTES.portalOrders}
-                      className="text-paper-100/50 hover:text-paper-100"
+                      className="text-paper-100/80 hover:text-paper-100"
                     >
                       View All
                     </Link>
@@ -153,9 +153,9 @@ export default function PortalDashboardView() {
                   key={step}
                   className="flex items-baseline gap-3 border-b border-paper-100/8 py-2 last:border-b-0"
                 >
-                  <span className="spec w-4 shrink-0 text-[10px] text-flare">{i + 1}</span>
+                  <span className="spec w-4 shrink-0 text-xs text-flare">{i + 1}</span>
                   <span className="w-16 shrink-0 text-xs font-500 text-paper-100/75">{step}</span>
-                  <span className="min-w-0 text-xs text-paper-100/50">{PIPELINE_NOTES[i]}</span>
+                  <span className="min-w-0 text-xs text-paper-100/80">{PIPELINE_NOTES[i]}</span>
                 </li>
               ))}
             </ol>
@@ -167,7 +167,7 @@ export default function PortalDashboardView() {
                 { k: 'Phone', value: SITE.phone },
                 { k: 'Email', value: SITE.email },
                 { k: 'Address', value: SITE.address },
-                { k: 'Hours', value: SITE.hours },
+                { k: 'Hours', value: SITE.hoursLine },
               ]}
             />
             <Link

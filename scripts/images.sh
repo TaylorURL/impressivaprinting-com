@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Builds the WebP and AVIF copies of every site photo at the widths the layouts ask for.
+# The JPG originals sit beside them only while this runs and are not committed.
 # Needs cwebp (brew install webp); AVIF comes from macOS sips.
 set -euo pipefail
 
@@ -19,14 +20,15 @@ derive() {
   local src="$1" stem="${1%.*}" width
   for width in 400 800; do
     local scaled="/tmp/impressiva-derive-$width.png"
-    sips -Z "$width" "$src" --out "$scaled" >/dev/null
+    sips --resampleWidth "$width" "$src" --out "$scaled" >/dev/null
     cwebp -quiet -q 76 "$scaled" -o "${stem}-${width}.webp"
     avif "$scaled" 55 "${stem}-${width}.avif"
     rm -f "$scaled"
   done
 }
 
-for file in work/*.jpg categories/*.jpg; do
+shopt -s nullglob
+for file in work/*.jpg services/*.jpg shop/*.jpg; do
   derive "$file"
 done
 

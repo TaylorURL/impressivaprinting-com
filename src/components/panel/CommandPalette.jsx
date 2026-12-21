@@ -151,7 +151,7 @@ export default function CommandPalette({ open, onClose, scope, user, actions }) 
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-paper-100/10 px-4">
-          <Search className="h-4 w-4 shrink-0 text-paper-100/40" />
+          <Search className="h-4 w-4 shrink-0 text-paper-100/80" />
           <label className="sr-only" htmlFor="command-palette-search">
             Search
           </label>
@@ -167,23 +167,21 @@ export default function CommandPalette({ open, onClose, scope, user, actions }) 
             placeholder={
               scope === 'admin' ? 'Search orders, customers, actions' : 'Search orders, actions'
             }
-            className="w-full bg-transparent py-3 text-[13px] text-paper-100 placeholder:text-paper-100/30 outline-none"
+            className="w-full bg-transparent py-3 text-[13px] text-paper-100 placeholder:text-paper-100/65 outline-none"
           />
-          <kbd className="spec shrink-0 rounded border border-paper-100/15 px-2 py-1 text-[9px] text-paper-100/40">
+          <kbd className="spec shrink-0 rounded border border-paper-100/15 px-2 py-1 text-xs text-paper-100/80">
             ESC
           </kbd>
         </div>
 
         <div className="scroll-contain max-h-[46dvh] overflow-y-auto py-2">
           {results.length === 0 ? (
-            <p className="px-4 py-6 text-center text-xs text-paper-100/40">No matches.</p>
+            <p className="px-4 py-6 text-center text-xs text-paper-100/80">No matches.</p>
           ) : (
             results.map((item, i) => {
               const header =
                 item.group !== lastGroup ? (
-                  <p className="px-4 pb-1 pt-3 text-[11px] font-600 text-paper-100/40">
-                    {item.group}
-                  </p>
+                  <p className="px-4 pb-1 pt-3 text-xs font-600 text-paper-100/80">{item.group}</p>
                 ) : null;
               lastGroup = item.group;
               const Icon = item.icon;
@@ -195,17 +193,17 @@ export default function CommandPalette({ open, onClose, scope, user, actions }) 
                     onClick={() => run(item)}
                     onMouseMove={() => setActive(i)}
                     className={`flex w-full items-center gap-3 px-4 py-2 text-left transition-colors ${
-                      i === active ? 'bg-flare/10 text-paper-100' : 'text-paper-100/70'
+                      i === active ? 'bg-flare/10 text-paper-100' : 'text-paper-100/80'
                     }`}
                   >
                     <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${i === active ? 'text-flare' : 'text-paper-100/40'}`}
+                      className={`h-3.5 w-3.5 shrink-0 ${i === active ? 'text-flare' : 'text-paper-100/80'}`}
                       strokeWidth={1.8}
                     />
                     <span className="min-w-0 flex-1 truncate text-[13px]">
                       {item.label}
                       {item.sub ? (
-                        <span className="ml-2 text-xs text-paper-100/40">{item.sub}</span>
+                        <span className="ml-2 text-xs text-paper-100/80">{item.sub}</span>
                       ) : null}
                     </span>
                     {item.status ? <StatusChip status={item.status} className="shrink-0" /> : null}
@@ -216,7 +214,7 @@ export default function CommandPalette({ open, onClose, scope, user, actions }) 
           )}
         </div>
 
-        <div className="flex items-center gap-3 border-t border-paper-100/10 px-4 py-2 text-[11px] text-paper-100/35">
+        <div className="flex items-center gap-3 border-t border-paper-100/10 px-4 py-2 text-xs text-paper-100/80">
           <span className="flex items-center gap-1">
             <ArrowUp className="h-3 w-3" aria-hidden />
             <ArrowDown className="h-3 w-3" aria-hidden />

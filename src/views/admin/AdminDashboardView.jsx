@@ -57,7 +57,7 @@ export default function AdminDashboardView() {
         <section>
           <SectionTitle
             aside={
-              <Link to={ROUTES.adminOrders} className="text-paper-100/50 hover:text-paper-100">
+              <Link to={ROUTES.adminOrders} className="text-paper-100/80 hover:text-paper-100">
                 All Orders
               </Link>
             }
@@ -98,7 +98,7 @@ export default function AdminDashboardView() {
 
         <PanelCard title="Latest Activity">
           {activity.length === 0 ? (
-            <p className="text-xs text-paper-100/45">Nothing yet.</p>
+            <p className="text-xs text-paper-100/80">Nothing yet.</p>
           ) : (
             <ol>
               {activity.map(({ order, event }) => {
@@ -110,17 +110,17 @@ export default function AdminDashboardView() {
                   >
                     <Link
                       to={adminOrderPath(order.id)}
-                      className="spec shrink-0 text-[11px] link-wipe text-flare"
+                      className="spec shrink-0 text-xs link-wipe text-flare"
                     >
                       {order.number}
                     </Link>
                     <span className="min-w-0 flex-1 text-[13px] text-paper-100/75">
                       {event.label}
                     </span>
-                    <span className="shrink-0 text-[11px] text-paper-100/45">
+                    <span className="shrink-0 text-xs text-paper-100/80">
                       {event.actor === 'shop' ? 'Shop' : customer?.name || 'Customer'}
                     </span>
-                    <span className="spec shrink-0 text-[10px] text-paper-100/35">
+                    <span className="spec shrink-0 text-xs text-paper-100/80">
                       {formatDateTime(event.at)}
                     </span>
                   </li>

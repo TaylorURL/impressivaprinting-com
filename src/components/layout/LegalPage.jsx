@@ -1,28 +1,16 @@
 import Reveal from '@components/motion/Reveal.jsx';
-import { PrintMarks } from '@components/ui/PrintMarks.jsx';
+import PageHeader from '@components/layout/PageHeader.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 
-// `title` and `accent` split the heading so the accent half takes the brand red. `effective` is
-// the date the wording took force, fixed to the text rather than to the current year.
+// `effective` is the date the wording took force, fixed to the text rather than to the current year.
 export default function LegalPage({ kicker, effective, title, accent, intro, children }) {
   return (
     <>
-      <section className="skip-offscreen cropmarks border-b border-paper-100/10 bg-ink-950 text-paper-100/40">
-        <div className={`${WRAP} pb-12 pt-14 sm:pt-20`}>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-paper-100/12 pb-4">
-            <span className="kicker text-paper-100/50">{kicker}</span>
-            <span className="kicker text-paper-100/50">Effective {effective}</span>
-          </div>
-          <h1 className="display mt-8 text-[16vw] leading-[0.8] text-paper-100 sm:text-8xl">
-            {title} <span className="text-flare">{accent}</span>
-          </h1>
-        </div>
-        <PrintMarks className="h-2" />
-      </section>
+      <PageHeader kicker={`${kicker}, effective ${effective}`} title={title} accent={accent} />
 
       <section className="skip-offscreen relative bg-paper-50 text-ink-950">
-        <div className={`relative ${WRAP} max-w-[68ch] space-y-10 py-20 sm:py-28`}>
-          <Reveal className="space-y-4 text-lg leading-relaxed text-ink-950/70">
+        <div className={`relative ${WRAP} max-w-[68ch] space-y-8 py-10 sm:py-14`}>
+          <Reveal className="space-y-4 text-lg leading-relaxed text-ink-950/75">
             <p>{intro}</p>
           </Reveal>
           {children}
@@ -42,5 +30,5 @@ export function LegalSection({ title, children }) {
 }
 
 export function LegalText({ children }) {
-  return <p className="text-base leading-relaxed text-ink-950/70">{children}</p>;
+  return <p className="text-base leading-relaxed text-ink-950/75">{children}</p>;
 }

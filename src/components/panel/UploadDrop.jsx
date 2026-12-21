@@ -47,7 +47,7 @@ export default function UploadDrop({ onFiles, compact = false }) {
         strokeWidth={1.5}
       />
       <p className="mt-3 text-xs font-500 text-paper-100/80">Drop files or click to browse</p>
-      <p className="mt-1 text-[11px] text-paper-100/40">PDF, PNG, JPG, WEBP, SVG, GIF · 4MB max</p>
+      <p className="mt-1 text-xs text-paper-100/80">PDF, PNG, JPG, WEBP, SVG, GIF · 4MB max</p>
       <input
         ref={inputRef}
         type="file"

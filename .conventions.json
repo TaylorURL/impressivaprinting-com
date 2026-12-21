@@ -1,10 +1,11 @@
 {
-  "src": ["src", "api"],
+  "src": ["src", "supabase/functions", "api"],
   "entry": ["src/main.jsx", "src/App.jsx"],
-  "acronyms": ["SEO", "CSS"],
+  "acronyms": ["SEO", "CSS", "FAQ"],
   "names": ["Trenton", "Trent", "Taylor"],
-  "keep": ["api"],
+  "keep": ["api", "supabase/functions/quote-notify"],
   "keepWhy": {
-    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo."
+    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo.",
+    "supabase/functions/quote-notify": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint src/services/quotes/QuoteRequestService.js posts to, and index.ts is the entry file name Supabase expects."
   }
 }

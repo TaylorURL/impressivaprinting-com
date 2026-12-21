@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FileText, Image as ImageIcon, X } from 'lucide-react';
 import { useAuth } from '@hooks/auth/useAuth.js';
 import { store } from '@/services/store/StoreService.js';
-import { PRODUCTS } from '@constants/products/ProductConstants.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
 import { portalOrderPath } from '@constants/routes/RouteConstants.js';
 import { buildFileRecords, formatBytes, isImageType } from '@utils/files/FileUtility.js';
 
@@ -17,7 +17,7 @@ export default function NewOrderView() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    productId: PRODUCTS[0].id,
+    productId: SERVICES[0].id,
     qty: '',
     size: '',
     finish: '',
@@ -29,7 +29,7 @@ export default function NewOrderView() {
   const [placing, setPlacing] = useState(false);
 
   const product = useMemo(
-    () => PRODUCTS.find((p) => p.id === form.productId) || PRODUCTS[0],
+    () => SERVICES.find((p) => p.id === form.productId) || SERVICES[0],
     [form.productId],
   );
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -54,7 +54,7 @@ export default function NewOrderView() {
     try {
       const order = await store.createOrder({
         userId: user.id,
-        product: { id: product.id, name: product.name, code: product.code },
+        product: { id: product.id, name: product.name },
         qty,
         size: form.size.trim(),
         finish: form.finish.trim(),
@@ -84,15 +84,13 @@ export default function NewOrderView() {
                 onChange={update('productId')}
                 className={`${FIELD} appearance-none`}
               >
-                {PRODUCTS.map((p) => (
+                {SERVICES.map((p) => (
                   <option key={p.id} value={p.id} className="bg-ink-900 text-paper-100">
                     {p.name}
                   </option>
                 ))}
               </select>
-              <p className="spec mt-2 text-[10px] text-paper-100/40">
-                {product.code} · {product.stock} · {product.details.join(' · ')}
-              </p>
+              <p className="mt-2 text-xs text-paper-100/80">{product.options.join(' · ')}</p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -125,7 +123,7 @@ export default function NewOrderView() {
                   name="size"
                   type="text"
                   autoComplete="off"
-                  placeholder='3.5×2", 6×3ft…'
+                  placeholder="5 M, 10 L, 6×3 ft…"
                   value={form.size}
                   onChange={update('size')}
                   className={FIELD}
@@ -142,7 +140,7 @@ export default function NewOrderView() {
                   name="finish"
                   type="text"
                   autoComplete="off"
-                  placeholder="Soft-touch, foil, die-cut…"
+                  placeholder="Full back print, left chest logo…"
                   value={form.finish}
                   onChange={update('finish')}
                   className={FIELD}
@@ -194,7 +192,7 @@ export default function NewOrderView() {
                   >
                     {isImageType(file.fileType) ? (
                       <ImageIcon
-                        className="h-3.5 w-3.5 shrink-0 text-paper-100/40"
+                        className="h-3.5 w-3.5 shrink-0 text-paper-100/80"
                         strokeWidth={1.8}
                       />
                     ) : (
@@ -203,13 +201,13 @@ export default function NewOrderView() {
                     <span className="min-w-0 flex-1 truncate text-xs text-paper-100/80">
                       {file.fileName}
                     </span>
-                    <span className="spec shrink-0 text-[10px] text-paper-100/40">
+                    <span className="spec shrink-0 text-xs text-paper-100/80">
                       {formatBytes(file.size)}
                     </span>
                     <button
                       type="button"
                       onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                      className="pressable shrink-0 text-paper-100/40 hover:text-flare"
+                      className="pressable shrink-0 text-paper-100/80 hover:text-flare"
                       aria-label={`Remove ${file.fileName}`}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -218,7 +216,7 @@ export default function NewOrderView() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-xs text-paper-100/45">
+              <p className="mt-3 text-xs text-paper-100/80">
                 No files yet is fine. The order opens as Awaiting Artwork and files can be added
                 later.
               </p>

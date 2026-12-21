@@ -9,16 +9,15 @@ export default function NotFoundView() {
       <h1 className="display mt-6 text-[26vw] leading-[0.8] text-paper-100 sm:text-[12rem]">404</h1>
       <PrintMarks className="mt-2 h-2 w-40" />
       <h2 className="display mt-8 text-3xl text-paper-100 sm:text-4xl">Page Not Found</h2>
-      <p className="mt-3 max-w-md text-paper-100/55">
-        The page you&apos;re looking for doesn&apos;t exist or has moved. Let&apos;s get you back on
-        track.
+      <p className="mt-3 max-w-md text-paper-100/80">
+        The page you&apos;re looking for doesn&apos;t exist or has moved.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button to={ROUTES.home} variant="flare" size="lg">
           Back Home
         </Button>
         <Button to={ROUTES.products} variant="outline" size="lg">
-          Browse Catalog
+          See Services
         </Button>
       </div>
     </section>

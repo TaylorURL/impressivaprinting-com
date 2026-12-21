@@ -9,7 +9,7 @@ export function SpecList({ items }) {
           key={item.k}
           className="flex items-baseline justify-between gap-4 border-b border-paper-100/8 py-2 last:border-b-0"
         >
-          <dt className="shrink-0 text-xs text-paper-100/45">{item.k}</dt>
+          <dt className="shrink-0 text-xs text-paper-100/80">{item.k}</dt>
           <dd className="min-w-0 text-right text-[13px] text-paper-100/85">
             {item.value === '' ? '-' : item.value}
           </dd>

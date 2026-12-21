@@ -12,7 +12,12 @@ import HomeView from '@views/home/HomeView.jsx';
 
 // Home ships in the entry chunk because most visitors land there. Every other route
 // is its own chunk, which keeps the portal and admin out of the storefront download.
-const ProductsView = lazy(withBuildRefresh(() => import('@views/products/ProductsView.jsx')));
+const ServicesView = lazy(withBuildRefresh(() => import('@views/services/ServicesView.jsx')));
+const ServiceDetailView = lazy(
+  withBuildRefresh(() => import('@views/services/ServiceDetailView.jsx')),
+);
+const QuoteView = lazy(withBuildRefresh(() => import('@views/quotes/QuoteView.jsx')));
+const OrderingView = lazy(withBuildRefresh(() => import('@views/ordering/OrderingView.jsx')));
 const WorkView = lazy(withBuildRefresh(() => import('@views/work/WorkView.jsx')));
 const AboutView = lazy(withBuildRefresh(() => import('@views/companies/AboutView.jsx')));
 const ContactView = lazy(withBuildRefresh(() => import('@views/companies/ContactView.jsx')));
@@ -43,6 +48,10 @@ const AdminLayout = lazy(withBuildRefresh(() => import('@components/layout/Admin
 const AdminDashboardView = lazy(
   withBuildRefresh(() => import('@views/admin/AdminDashboardView.jsx')),
 );
+const AdminQuotesView = lazy(withBuildRefresh(() => import('@views/admin/AdminQuotesView.jsx')));
+const AdminPortfolioView = lazy(
+  withBuildRefresh(() => import('@views/admin/AdminPortfolioView.jsx')),
+);
 const AdminOrdersView = lazy(withBuildRefresh(() => import('@views/admin/AdminOrdersView.jsx')));
 const AdminOrderDetailView = lazy(
   withBuildRefresh(() => import('@views/admin/AdminOrderDetailView.jsx')),
@@ -66,7 +75,10 @@ export default function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route path={ROUTES.home} element={<HomeView />} />
-              <Route path={ROUTES.products} element={<ProductsView />} />
+              <Route path={ROUTES.products} element={<ServicesView />} />
+              <Route path={`${ROUTES.products}/:serviceId`} element={<ServiceDetailView />} />
+              <Route path={ROUTES.quote} element={<QuoteView />} />
+              <Route path={ROUTES.ordering} element={<OrderingView />} />
               <Route path={ROUTES.work} element={<WorkView />} />
               <Route path={ROUTES.about} element={<AboutView />} />
               <Route path={ROUTES.contact} element={<ContactView />} />
@@ -108,6 +120,8 @@ export default function App() {
               }
             >
               <Route index element={<AdminDashboardView />} />
+              <Route path="quotes" element={<AdminQuotesView />} />
+              <Route path="portfolio" element={<AdminPortfolioView />} />
               <Route path="orders" element={<AdminOrdersView />} />
               <Route path="orders/:orderId" element={<AdminOrderDetailView />} />
               <Route path="customers" element={<AdminCustomersView />} />

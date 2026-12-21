@@ -27,7 +27,7 @@ export default function EventTimeline({ events, actorNames }) {
             ) : null}
             <span
               className={`spec z-raised grid h-7 w-7 shrink-0 place-items-center rounded-full border bg-ink-900 ${
-                isShop ? 'border-flare/50 text-flare' : 'border-paper-100/25 text-paper-100/60'
+                isShop ? 'border-flare/50 text-flare' : 'border-paper-100/25 text-paper-100/80'
               }`}
             >
               <Icon className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -35,15 +35,15 @@ export default function EventTimeline({ events, actorNames }) {
             <div className="min-w-0 flex-1 pt-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <p className="text-sm text-paper-100/85">{event.label}</p>
-                <span className="spec shrink-0 text-[10px] text-paper-100/35">
+                <span className="spec shrink-0 text-xs text-paper-100/80">
                   {formatDateTime(event.at)}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-paper-100/45">
+              <p className="mt-1 text-xs text-paper-100/80">
                 {actorNames[event.actor] || event.actor}
               </p>
               {event.note ? (
-                <p className="mt-2 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/70">
+                <p className="mt-2 rounded-md border border-paper-100/10 bg-ink-950/60 px-3 py-2 text-xs leading-relaxed text-paper-100/80">
                   {event.note}
                 </p>
               ) : null}

@@ -13,14 +13,14 @@ const VARIANTS = {
 // Heights come from the shared control token rather than from padding alone,
 // so a button lands on the same baseline as the field beside it.
 const SIZES = {
-  sm: 'control-sm px-4 py-2 text-[11px]',
-  md: 'control px-6 py-3 text-xs',
-  lg: 'control px-8 py-4 text-xs',
+  sm: 'control-sm px-4 py-2 text-xs',
+  md: 'control px-5 py-3 text-sm',
+  lg: 'control px-3 py-4 text-sm sm:px-8',
 };
 
 function classes({ variant, size, full }) {
   return [
-    'pressable group inline-flex items-center justify-center gap-3 font-mono font-700 uppercase tracking-[0.18em]',
+    'pressable group inline-flex items-center justify-center gap-2 font-mono font-700 uppercase tracking-[0.04em]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flare focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950',
     'disabled:pointer-events-none disabled:opacity-40',
     VARIANTS[variant] || VARIANTS.flare,

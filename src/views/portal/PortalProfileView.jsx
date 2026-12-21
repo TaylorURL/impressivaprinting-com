@@ -120,7 +120,7 @@ export default function PortalProfileView() {
                 </div>
                 <div>
                   <span className={LABEL}>Email</span>
-                  <p className="px-3 py-2 text-[13px] text-paper-100/50">{user.email}</p>
+                  <p className="px-3 py-2 text-[13px] text-paper-100/80">{user.email}</p>
                 </div>
               </div>
               <PanelButton as="button" type="submit" variant="flare" size="sm">
@@ -206,7 +206,7 @@ export default function PortalProfileView() {
               { k: 'Storage', value: 'Shop database' },
             ]}
           />
-          <p className="mt-3 text-xs leading-relaxed text-paper-100/45">
+          <p className="mt-3 text-xs leading-relaxed text-paper-100/80">
             Your account, orders and artwork are stored in the shop&apos;s database. Sign in from
             any device to pick up where you left off.
           </p>

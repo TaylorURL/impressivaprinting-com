@@ -1,121 +1,104 @@
-import { STATS, SITE } from '@constants/site/SiteConstants.js';
-import { ROUTES } from '@constants/routes/RouteConstants.js';
-import Button from '@components/ui/Button.jsx';
-import Reveal from '@components/motion/Reveal.jsx';
-import CountUp from '@components/motion/CountUp.jsx';
-import Timeline from '@components/sections/Timeline.jsx';
-import SectionHeading from '@components/ui/SectionHeading.jsx';
-import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
+import BusinessSection from '@components/ordering/BusinessSection.jsx';
+import CallToAction from '@components/ui/CallToAction.jsx';
+import PageHeader from '@components/layout/PageHeader.jsx';
+import Picture from '@components/ui/Picture.jsx';
+import ReviewSection from '@components/reviews/ReviewSection.jsx';
+import SectionHeading from '@components/ui/SectionHeading.jsx';
 
-const VALUES = [
+const EQUIPMENT = [
   {
-    title: 'Bold by Default',
-    body: 'Every job leaves the floor sharp, saturated, and impossible to ignore.',
+    image: '/shop/embroidery-machine',
+    title: 'Embroidery Machine',
+    body: 'Stitches logos on shirts, polos and jackets, from a small chest logo to a full back.',
+    alt: 'HappyJapan embroidery machine stitching a Texas Choice logo',
   },
   {
-    title: 'Fast When It Counts',
-    body: 'Same-day rush on most products. We treat your deadline as the deliverable.',
+    image: '/shop/hat-machine',
+    title: 'Hat Embroidery',
+    body: 'A curved frame holds each hat so the logo goes straight onto the front, side or back.',
+    alt: 'Navy hat mounted on an embroidery machine',
   },
   {
-    title: 'Color, Controlled',
-    body: 'G7-calibrated presses and hand-checked proofs. What you approve is exactly what you get.',
-  },
-  {
-    title: 'Cleaner Runs',
-    body: 'Eco-solvent inks and recyclable stocks wherever the job allows.',
+    image: '/shop/roland-printer',
+    title: 'Large-Format Printer',
+    body: 'Prints stickers, decals, window graphics and banners in full color.',
+    alt: 'Roland large-format printer running a roll of stickers',
   },
 ];
 
 export default function AboutView() {
   return (
     <>
-      <section className="cropmarks border-b border-paper-100/10 bg-ink-950 text-paper-100/40">
-        <div className={`${WRAP} pb-12 pt-14 sm:pt-20`}>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-paper-100/12 pb-4">
-            <span className="kicker text-paper-100/50">Studio</span>
-            <span className="kicker text-paper-100/50">Since Day One</span>
+      <PageHeader
+        kicker="About Us"
+        title="Family-Owned in"
+        accent="Pasadena"
+        lead="Screen printing, embroidery, signs and engraving from a local family shop."
+      />
+
+      <section className="bg-paper-50 text-ink-950">
+        <div
+          className={`${WRAP} grid gap-8 py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14`}
+        >
+          <figure>
+            <Picture
+              src="/shop/shop-team"
+              alt="Silvia Sanchez and a customer holding a sign in front of the shop's hat wall"
+              width="988"
+              height="718"
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="h-auto w-full"
+            />
+            <figcaption className="mt-2 text-base text-ink-950/75">
+              Silvia Sanchez with a member of Los Impostores de Nuevo León at the shop.
+            </figcaption>
+          </figure>
+          <div className="space-y-4 text-lg leading-relaxed text-ink-950/85">
+            <h2 className="display text-4xl text-ink-950 sm:text-5xl">Meet the Shop</h2>
+            <p>
+              Impressiva Printing is a family-owned, woman-owned and Latino-owned business run by
+              Silvia Sanchez on South Houston Road in Pasadena, Texas.
+            </p>
+            <p>
+              We print and embroider for auto shops, trucking and lawn care companies, musicians and
+              truck brands. Some bring a finished logo. Others bring an idea, and we draw it for
+              them.
+            </p>
+            <p>
+              Come by and look through the hats and shirts, feel the fabrics and talk about your
+              design in person. The shop is open Monday to Friday from 9 AM to 6 PM and Saturday
+              from 10 AM to 2 PM.
+            </p>
           </div>
-          <h1 className="display mt-8 text-[16vw] leading-[0.8] text-paper-100 sm:text-8xl">
-            Our <span className="text-flare">Story</span>
-          </h1>
         </div>
-        <PrintMarks className="h-2" />
       </section>
 
-      <section className="skip-offscreen relative bg-paper-50 text-ink-950">
-        <div className={`relative ${WRAP} grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr]`}>
-          <Reveal className="max-w-[68ch] space-y-5 text-lg leading-relaxed text-ink-950/70">
-            <p>
-              Impressiva began in one warehouse room with one press and a simple standard: never
-              print anything forgettable.
-            </p>
-            <p>
-              Today it is a full production floor. Every job gets the same attention, whether it is
-              100 cards or a building-wide banner.
-            </p>
-            <p className="font-medium text-ink-950">
-              Bold creative work backed by disciplined craft: dependable turnaround, consistent
-              color, and a team that treats your deadline as its own.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-4">
-              <Button to={ROUTES.contact} variant="flare" size="lg">
-                Get in Touch
-              </Button>
-              <Button to={ROUTES.work} variant="outline-ink" size="lg">
-                View Our Work
-              </Button>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120} className="self-start border border-ink-950/12">
-            {STATS.map((s, i) => (
-              <div
-                key={s.label}
-                className={`flex items-baseline justify-between p-6 ${
-                  i !== 0 ? 'border-t border-ink-950/12' : ''
-                }`}
-              >
-                <CountUp value={s.value} className="display text-5xl text-flare" />
-                <span className="kicker text-ink-950/45">{s.label}</span>
+      <section className="border-t border-paper-100/10 bg-ink-950">
+        <div className={`${WRAP} py-10 sm:py-14`}>
+          <SectionHeading kicker="Inside the Shop" title="Our Equipment" tone="ink" />
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {EQUIPMENT.map((item) => (
+              <div key={item.title}>
+                <Picture
+                  src={item.image}
+                  alt={item.alt}
+                  width="800"
+                  height="1000"
+                  sizes="(min-width: 640px) 420px, 100vw"
+                  className="aspect-square w-full object-cover"
+                />
+                <h3 className="mt-3 font-head text-xl font-700 text-paper-100">{item.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-paper-100/85">{item.body}</p>
               </div>
             ))}
-            <div className="border-t border-ink-950/12 p-6">
-              <span className="spec text-xs text-ink-950/50">{SITE.hours}</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="skip-offscreen border-t border-paper-100/10 bg-ink-900">
-        <div className={`${WRAP} py-20 sm:py-28`}>
-          <Reveal>
-            <SectionHeading kicker="The Timeline" title="How We Got Here" tone="ink" />
-          </Reveal>
-          <Timeline />
-        </div>
-      </section>
-
-      <section className="skip-offscreen relative bg-paper-50 text-ink-950">
-        <div className={`relative ${WRAP} py-20 sm:py-28`}>
-          <Reveal>
-            <SectionHeading kicker="Our Standards" title="What We Stand For" tone="paper" />
-          </Reveal>
-          <div className="mt-12 grid gap-px border border-ink-950/12 bg-ink-950/12 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 70} className="bg-paper-50 p-7">
-                <span className="display text-5xl text-ink-950/15">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-5 font-head text-lg font-800 uppercase tracking-tight text-ink-950">
-                  {v.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-950/60">{v.body}</p>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
+
+      <BusinessSection />
+      <ReviewSection />
+      <CallToAction />
     </>
   );
 }

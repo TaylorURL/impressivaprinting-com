@@ -43,7 +43,7 @@ export default function LoginView() {
     >
       <span className="kicker text-flare">Log In</span>
       <h1 className="display mt-4 text-5xl text-paper-100">Your Account</h1>
-      <p className="mt-3 text-sm text-paper-100/55">Manage your orders and upload new artwork.</p>
+      <p className="mt-3 text-sm text-paper-100/80">Manage your orders and upload new artwork.</p>
 
       <form onSubmit={handleSubmit} className="mt-9 space-y-7">
         <div>
@@ -72,7 +72,7 @@ export default function LoginView() {
             </label>
             <Link
               to={ROUTES.forgotPassword}
-              className="text-xs text-paper-100/45 transition-colors hover:text-flare"
+              className="text-xs text-paper-100/80 transition-colors hover:text-flare"
             >
               Forgot password?
             </Link>
@@ -107,7 +107,7 @@ export default function LoginView() {
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-paper-100/50">
+      <p className="mt-6 text-sm text-paper-100/80">
         New here?{' '}
         <Link to={ROUTES.signup} className="text-flare link-wipe">
           Make an Account
