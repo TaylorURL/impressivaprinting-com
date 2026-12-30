@@ -1,0 +1,5 @@
+project_id = "auzwqbakalnsxqwwklrh"
+
+# verify_jwt decides whether Supabase turns away a request without a valid token before the function runs.
+[functions.quote-notify]
+verify_jwt = false
