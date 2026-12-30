@@ -11,7 +11,7 @@ Website and customer portal for a print shop. The public side is eleven service 
 - Staff are whoever is listed in `admin_emails`; the signup trigger gives them the admin role.
 - `admin_remove_customer` deletes a customer's auth account, profile, orders and files in one call, and never touches staff.
 - A quote request is a row in `quotes` with its files in the private `quote-artwork` bucket. Visitors can only insert; staff read them at `/admin/quotes`. The public side writes with plain `fetch`, so the Supabase client library stays out of the storefront bundle.
-- `supabase/functions/quote-notify` emails the shop about a new quote. It sends only when the function secrets `RESEND_API_KEY` and `QUOTE_FROM` are set. Deploy it with JWT checks off, because visitors call it.
+- `supabase/functions/quote-notify` emails the shop about a new quote. It sends only when the function secrets `RESEND_API_KEY` and `QUOTE_FROM` are set. Its JWT check is off in `supabase/config.toml`, because visitors call it.
 - Taps on phone and directions links go to `site_events` with the service page they came from; `/admin/quotes` counts them beside quotes. The same actions reach Google Analytics once `GA4_MEASUREMENT_ID` is set in `src/constants/tracking/TrackingConfig.js`.
 - The portfolio is `PROJECTS` in `ProjectConstants.js` plus whatever staff upload at `/admin/portfolio` (`projects` table, public `portfolio` bucket). Uploads show first, and one per service can replace that service's main picture.
 - The hero markup is in `HomeView.jsx` and again in `index.html` for the first paint. Change both.
