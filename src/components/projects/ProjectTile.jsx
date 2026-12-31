@@ -1,5 +1,5 @@
 import { Maximize2 } from 'lucide-react';
-import { projectAlt } from '@constants/projects/ProjectConstants.js';
+import { projectAlt } from '@utils/projects/ProjectUtility.js';
 import ProjectPhoto from '@components/projects/ProjectPhoto.jsx';
 
 const TONES = {

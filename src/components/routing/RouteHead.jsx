@@ -1,13 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import {
-  OG_IMAGE,
-  ORIGIN,
-  TWITTER_CARD,
-  breadcrumbFor,
-  metaFor,
-  serviceSchemaFor,
-} from '@constants/seo/SEOConstants.js';
+import { OG_IMAGE, ORIGIN, TWITTER_CARD } from '@constants/seo/SEOConstants.js';
+import { breadcrumbFor, metaFor, serviceSchemaFor } from '@utils/seo/SEOUtility.js';
 
 // index.html carries the home page's head for crawlers that run no script; this rewrites it on
 // each route change so every URL gets its own title, description and share card.

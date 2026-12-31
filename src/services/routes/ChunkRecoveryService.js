@@ -42,8 +42,8 @@ function refreshed() {
   }
 }
 
-// Where the mark cannot be kept, the page's own navigation type stands in for it: storage the
-// browser refuses used to count as spent, which left a blocked visitor with no refresh at all.
+// Where storage is blocked, the page's own navigation type stands in for the mark, so a
+// blocked visitor still gets one refresh.
 function reloadSpent() {
   try {
     return sessionStorage.getItem(RELOAD_MARK) === BUILD;
@@ -52,12 +52,16 @@ function reloadSpent() {
   }
 }
 
+// False when no mark was kept and this page is already a refresh, so storage that can be read
+// but not written never reloads without end.
 function spendReload() {
   try {
     sessionStorage.setItem(RELOAD_MARK, BUILD);
+    if (sessionStorage.getItem(RELOAD_MARK) === BUILD) return true;
   } catch {
-    // sessionStorage can be blocked; then there is no reload mark to spend.
+    // Blocked storage keeps no mark; the navigation type below answers instead.
   }
+  return !refreshed();
 }
 
 // Asks the served document, not the chunk, whether this build is gone. Any unclear
@@ -102,8 +106,7 @@ export function withBuildRefresh(loader) {
 
     if (typeof window === 'undefined' || reloadSpent()) throw failure;
     if (!(await buildReplaced())) throw failure;
-
-    spendReload();
+    if (!spendReload()) throw failure;
     window.dispatchEvent(new Event(REFRESH_EVENT));
     window.location.reload();
     // The page is reloading; a promise that never settles shows nothing meanwhile.

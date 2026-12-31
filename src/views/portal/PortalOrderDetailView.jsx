@@ -90,7 +90,7 @@ export default function PortalOrderDetailView() {
   const handleAction = async (actionId, note) => {
     setError('');
     try {
-      await store.applyOrderAction(order.id, actionId, note);
+      await store.applyOrderAction(order, actionId, note);
     } catch (err) {
       setError(err.message);
     }

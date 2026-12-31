@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { projectAlt } from '@constants/projects/ProjectConstants.js';
-import { servicePath } from '@constants/routes/RouteConstants.js';
-import { serviceImage } from '@constants/services/ServiceConstants.js';
+import { projectAlt } from '@utils/projects/ProjectUtility.js';
+import { servicePath } from '@utils/routes/RouteUtility.js';
+import { serviceImage } from '@utils/services/ServiceUtility.js';
 import ProjectPhoto from '@components/projects/ProjectPhoto.jsx';
 
 const PHOTO_SIZE = { width: 800, height: 1000 };

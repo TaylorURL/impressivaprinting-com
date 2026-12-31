@@ -1,5 +1,5 @@
 import { ArrowRight, Phone } from 'lucide-react';
-import { quotePath } from '@constants/routes/RouteConstants.js';
+import { quotePath } from '@utils/routes/RouteUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import Button from '@components/ui/Button.jsx';
 

@@ -1,0 +1,270 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "de7172cf4e25 md-files:a62a0b26ab2d",
+    "README.md": "3604c30349c2 md-files:99c9e267af36",
+    "eslint.config.js": "d6ba81eb7873",
+    "middleware.js": "d4109a0f78cb",
+    "postcss.config.js": "e32657baf631",
+    "scripts/AVIFClapService.py": "97ac33053c3a shared-state:c4c10017180a",
+    "scripts/CriticalCSSService.js": "e4bc9c4ce387 shared-state:363a11ce060e",
+    "scripts/PaintFirstService.js": "7251bb4c5ade shared-state:07ea32cd508b",
+    "scripts/images.sh": "766661bac63f",
+    "src/App.jsx": "af45c229da6b",
+    "src/components/layout/AdminLayout.jsx": "cf11394ed0d6",
+    "src/components/layout/AuthShell.jsx": "7cb7e2739619",
+    "src/components/layout/BuiltByRail.jsx": "b87a86b59236",
+    "src/components/layout/Footer.jsx": "4bd50d173e1e",
+    "src/components/layout/Layout.jsx": "ba81af682e73",
+    "src/components/layout/LegalPage.jsx": "ce91d5778764",
+    "src/components/layout/MobileQuoteButton.jsx": "a02523d3539a",
+    "src/components/layout/Nav.jsx": "595ade818b53",
+    "src/components/layout/PageHeader.jsx": "f6eb7cdaf2e5",
+    "src/components/layout/PortalLayout.jsx": "1bb1c9421ba0",
+    "src/components/layout/ScrollProgressBar.jsx": "3a4bf798cd65",
+    "src/components/motion/ClickSpark.jsx": "64344a5b164b",
+    "src/components/motion/Reveal.jsx": "99a629851c04",
+    "src/components/ordering/BusinessSection.jsx": "2ffd54e21a5e",
+    "src/components/ordering/OrderSteps.jsx": "ca8fe7b5e7bd",
+    "src/components/panel/ArtworkTile.jsx": "a4c58f272235",
+    "src/components/panel/CommandPalette.jsx": "b4af7fd0f06a",
+    "src/components/panel/EmptyState.jsx": "c05cf09f9d9f",
+    "src/components/panel/EventTimeline.jsx": "1a57bd211660",
+    "src/components/panel/FilterTabs.jsx": "c54a47e1f768",
+    "src/components/panel/NoteComposer.jsx": "ef2c059dee89",
+    "src/components/panel/OrderActions.jsx": "97dc368c7014",
+    "src/components/panel/OrderList.jsx": "9fe204b2c31a",
+    "src/components/panel/OrderStepper.jsx": "42a26e113d6e",
+    "src/components/panel/PanelButton.jsx": "7a1dc922cc81",
+    "src/components/panel/PanelCard.jsx": "7efab71cd5b6",
+    "src/components/panel/PanelError.jsx": "48fab2330dd5",
+    "src/components/panel/PanelLoading.jsx": "ebf7d6d35b8f",
+    "src/components/panel/PanelPage.jsx": "f409a2cbebea",
+    "src/components/panel/PanelShell.jsx": "3abba8eb5641",
+    "src/components/panel/SectionTitle.jsx": "6b17cb529824",
+    "src/components/panel/SpecList.jsx": "c603de1be77b",
+    "src/components/panel/StatGrid.jsx": "735225f1e11d",
+    "src/components/panel/StatusChip.jsx": "35b8c1340c95",
+    "src/components/panel/UploadDrop.jsx": "cc56b29ad2ed",
+    "src/components/projects/ProjectGallery.jsx": "789a8f3c4270",
+    "src/components/projects/ProjectLightbox.jsx": "6b532e748836",
+    "src/components/projects/ProjectPhoto.jsx": "2d36da0e9d01",
+    "src/components/projects/ProjectTile.jsx": "63b22b86119d",
+    "src/components/reviews/ReviewSection.jsx": "c394951a55b1",
+    "src/components/routing/ProtectedRoute.jsx": "6bc0820127a6",
+    "src/components/routing/RouteErrorBoundary.jsx": "e00388d9eb71",
+    "src/components/routing/RouteFallback.jsx": "32d20a91f68d",
+    "src/components/routing/RouteHead.jsx": "727e2dcd7b9f",
+    "src/components/services/ServiceCard.jsx": "54f1a1352446",
+    "src/components/services/ServiceGrid.jsx": "76884a050c1e",
+    "src/components/social/SocialIcons.jsx": "e014fb01d982",
+    "src/components/social/SocialRail.jsx": "5495c93ab532",
+    "src/components/social/SocialSection.jsx": "3b5c80452c6f",
+    "src/components/social/TikTokIcon.jsx": "c502726cef37",
+    "src/components/ui/Button.jsx": "01c3d623efd7",
+    "src/components/ui/CallToAction.jsx": "c34384255f93",
+    "src/components/ui/ContactButtons.jsx": "0c97ade3505f",
+    "src/components/ui/Picture.jsx": "e8ec28bb052a",
+    "src/components/ui/PrintMarks.jsx": "d749c14a4b6b",
+    "src/components/ui/SectionHeading.jsx": "096b6b9fdb40",
+    "src/constants/layout/LayoutConstants.js": "5912603d89bd",
+    "src/constants/ordering/OrderingConstants.js": "8c9225f72a93",
+    "src/constants/orders/OrderConstants.js": "345f97046232",
+    "src/constants/panel/PanelConstants.js": "ed5b2d43faf3",
+    "src/constants/projects/ProjectConstants.js": "2498ca71ff02",
+    "src/constants/quotes/QuoteConstants.js": "1ceacd242311",
+    "src/constants/reviews/ReviewConstants.js": "f7ab61215557",
+    "src/constants/routes/RouteConstants.js": "3ce9b0273312",
+    "src/constants/seo/SEOConstants.js": "663d0a1b7964",
+    "src/constants/services/ServiceConstants.js": "f8e870a89001",
+    "src/constants/site/SiteConstants.js": "590e186ea036",
+    "src/constants/social/SocialIconConstants.jsx": "c50950fe797f",
+    "src/constants/supabase/SupabaseConfig.js": "e651cd67c87b",
+    "src/constants/tracking/TrackingConfig.js": "68ff875a531b",
+    "src/context/auth/AuthContext.jsx": "cfa9beb8a1ed",
+    "src/hooks/auth/useAuth.js": "e656b9856374",
+    "src/hooks/keyboard/useHotkeys.js": "9687200e2ea1",
+    "src/hooks/projects/useProjects.js": "ade99e3c7722",
+    "src/hooks/store/useSaveQueue.js": "a14ec1b67aeb",
+    "src/hooks/store/useStoreQuery.js": "73e52d375df4",
+    "src/main.jsx": "d648349dcc3b",
+    "src/services/errors/ErrorReporterService.js": "ce84397bc84e",
+    "src/services/errors/__tests__/ErrorReporterService.test.js": "8e195003eb53 tests:eb3178825329",
+    "src/services/projects/ProjectAdminService.js": "cfb6ede55aca",
+    "src/services/projects/ProjectService.js": "3da1bc6c93de",
+    "src/services/quotes/QuoteAdminService.js": "094b40fe6264 shared-state:ceb16736de96",
+    "src/services/quotes/QuoteRequestService.js": "542ec8e1e69d shared-state:f72c23d8fe61",
+    "src/services/routes/ChunkRecoveryService.js": "40535c4c474a shared-state:144601894dd4",
+    "src/services/store/StoreService.js": "75a04982d694",
+    "src/services/supabase/SupabaseClientService.js": "54d7080075c9",
+    "src/services/supabase/SupabaseSessionService.js": "599ce32947ea",
+    "src/services/tracking/TrackingService.js": "0f53c4d9a1b6",
+    "src/utils/files/FileUtility.js": "6ec1e26dcfc1",
+    "src/utils/format/FormatUtility.js": "697e30be71bb",
+    "src/utils/images/PhotoUtility.js": "3ace2a476bfb",
+    "src/utils/projects/ProjectUtility.js": "c40e01911c59",
+    "src/utils/quotes/QuoteFormUtility.js": "a5bb75ba7bcc",
+    "src/utils/quotes/QuoteUtility.js": "0099f492eeff",
+    "src/utils/routes/RouteUtility.js": "468834b20cc3",
+    "src/utils/seo/SEOUtility.js": "e0a61c9f64e2",
+    "src/utils/services/ServiceUtility.js": "5d15d863fb15",
+    "src/utils/ui/FieldUtility.js": "0b21da5ae135",
+    "src/views/admin/AdminCustomerDetailView.jsx": "b252573906de",
+    "src/views/admin/AdminCustomersView.jsx": "33066aeb661e",
+    "src/views/admin/AdminDashboardView.jsx": "cd836ddd8710",
+    "src/views/admin/AdminOrderDetailView.jsx": "a0eae4a9b09c",
+    "src/views/admin/AdminOrdersView.jsx": "727453b9192b",
+    "src/views/admin/AdminPortfolioView.jsx": "906393839415",
+    "src/views/admin/AdminQuotesView.jsx": "30bd60bebb1a",
+    "src/views/admin/parts/InquiryTable.jsx": "ec4b2652a3a3",
+    "src/views/admin/parts/QuoteCard.jsx": "7936d83e6a16",
+    "src/views/auth/ForgotPasswordView.jsx": "63c57e28f2bf",
+    "src/views/auth/LoginView.jsx": "b0b86bd75d77",
+    "src/views/auth/ResetPasswordView.jsx": "bc940cfb216b",
+    "src/views/auth/SignupView.jsx": "c123b7aba083",
+    "src/views/companies/AboutView.jsx": "84a25044a24e",
+    "src/views/companies/ContactView.jsx": "627a8f474897",
+    "src/views/errors/NotFoundView.jsx": "556911e0374e",
+    "src/views/home/HomeView.jsx": "525088de9efc",
+    "src/views/legal/PrivacyView.jsx": "a785c73e452b",
+    "src/views/legal/TermsView.jsx": "cf88a82cb997",
+    "src/views/ordering/OrderingView.jsx": "61c37d428061",
+    "src/views/ordering/parts/FAQList.jsx": "1e524cdb347f",
+    "src/views/portal/NewOrderView.jsx": "c89426c20d63",
+    "src/views/portal/PortalDashboardView.jsx": "545a25557a00",
+    "src/views/portal/PortalOrderDetailView.jsx": "88d04fa6b7cd",
+    "src/views/portal/PortalOrdersView.jsx": "746e6eda7660",
+    "src/views/portal/PortalProfileView.jsx": "e816d866b3da",
+    "src/views/quotes/QuoteView.jsx": "7e62c9132de4",
+    "src/views/quotes/parts/QuoteFileField.jsx": "f17aea023852",
+    "src/views/quotes/parts/QuoteForm.jsx": "795db373601e",
+    "src/views/services/ServiceDetailView.jsx": "5d4122367da7",
+    "src/views/services/ServicesView.jsx": "1c20d86dedda",
+    "src/views/work/WorkView.jsx": "d5dced931605",
+    "tailwind.config.js": "db8faea6ab25",
+    "vite.config.js": "6d3b11712f0b"
+  },
+  "states": {
+    "orders.status": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "the update matches the status the caller saw, and updated_at for a proof approval (src/services/store/StoreService.js:104, src/services/store/StoreService.js:105); the status is read after a file is saved or removed and again after the move (src/services/store/StoreService.js:310, src/services/store/StoreService.js:335)",
+      "verdict": "guarded"
+    },
+    "order_files rows": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "the delete returns the row to one caller only, which logs it (src/services/store/StoreService.js:320)",
+      "verdict": "guarded"
+    },
+    "order_events rows": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "rows are only ever added",
+      "verdict": "harmless"
+    },
+    "customer_notes.note": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "the saved note is read and compared just before the write (src/services/store/StoreService.js:202), a first note is held by the primary key (src/services/store/StoreService.js:214), and one person's saves run in turn (src/hooks/store/useSaveQueue.js:8); a colleague saving between that read and the write is still overwritten; closing that gap needs a database change, a version column or a function that compares and writes in one step",
+      "verdict": "guarded"
+    },
+    "profiles row": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "only the fields that differ from the last saved profile are sent, one save after another (src/views/portal/PortalProfileView.jsx:47)",
+      "verdict": "guarded"
+    },
+    "customer and order removal": {
+      "writers": "src/services/store/StoreService.js",
+      "guard": "each is one statement, and the second finds nothing",
+      "verdict": "harmless"
+    },
+    "quotes.status": {
+      "writers": "src/services/quotes/QuoteAdminService.js",
+      "guard": "the update matches the status last seen or saved by this card (src/services/quotes/QuoteAdminService.js:58), and one person's saves run in turn (src/hooks/store/useSaveQueue.js:8)",
+      "verdict": "guarded"
+    },
+    "quotes.shop_note": {
+      "writers": "src/services/quotes/QuoteAdminService.js",
+      "guard": "the saved note is read and compared just before the write (src/services/quotes/QuoteAdminService.js:74), and one person's saves run in turn (src/hooks/store/useSaveQueue.js:8); a colleague saving between that read and the write is still overwritten; closing that gap needs a database change, a version column or a function that compares and writes in one step",
+      "verdict": "guarded"
+    },
+    "quotes row and quote files": {
+      "writers": "src/services/quotes/QuoteRequestService.js, src/services/quotes/QuoteAdminService.js",
+      "guard": "each request has its own random id, and a second delete finds nothing",
+      "verdict": "harmless"
+    },
+    "quotes.notified_at": {
+      "writers": "supabase/functions/quote-notify/index.ts",
+      "guard": "the claim matches an empty notified_at before the email goes out, and a refused or failed send gives back only its own claim (supabase/functions/quote-notify/index.ts:80); each quote is called for once, so a claim whose holder died holds up no later call and the quote still shows in the admin list",
+      "verdict": "guarded"
+    },
+    "projects.is_cover": {
+      "writers": "src/services/projects/ProjectAdminService.js",
+      "guard": "after every pick, all but the oldest are unticked (src/services/projects/ProjectAdminService.js:81, src/services/projects/ProjectAdminService.js:92); a failed tidy-up leaves the photo saved",
+      "verdict": "guarded"
+    },
+    "projects row and portfolio photos": {
+      "writers": "src/services/projects/ProjectAdminService.js",
+      "guard": "each photo has its own random name, and a second delete finds nothing",
+      "verdict": "harmless"
+    },
+    "site_events rows": {
+      "writers": "src/services/tracking/TrackingService.js",
+      "guard": "rows are only ever added",
+      "verdict": "harmless"
+    },
+    "sign-in session": {
+      "writers": "src/context/auth/AuthContext.jsx",
+      "guard": "the Supabase client keeps one session per browser and tells each tab of a change (src/context/auth/AuthContext.jsx:83)",
+      "verdict": "guarded"
+    },
+    "user in the sign-in context": {
+      "writers": "src/context/auth/AuthContext.jsx",
+      "guard": "a late profile replaces only the same signed-in user (src/context/auth/AuthContext.jsx:194)",
+      "verdict": "guarded"
+    },
+    "uploaded projects request": {
+      "writers": "src/services/projects/ProjectService.js",
+      "guard": "a failed read is dropped so the next caller asks again, and only its own entry is cleared (src/services/projects/ProjectService.js:42)",
+      "verdict": "guarded"
+    },
+    "sessionStorage marks": {
+      "writers": "src/services/routes/ChunkRecoveryService.js, src/services/quotes/QuoteRequestService.js, scripts/PaintFirstService.js",
+      "guard": "one tab, one writer",
+      "verdict": "one writer"
+    },
+    "reporter-console flag": {
+      "writers": "src/services/errors/ErrorReporterService.js",
+      "guard": "the last flip is the one asked for",
+      "verdict": "harmless"
+    },
+    "pause answer": {
+      "writers": "middleware.js",
+      "guard": "each stores an answer less than 1.5 seconds old, asked again within a minute",
+      "verdict": "harmless"
+    },
+    "image work files": {
+      "writers": "scripts/images.sh",
+      "guard": "each run has a folder of its own",
+      "verdict": "guarded"
+    },
+    "image copies and built page": {
+      "writers": "scripts/AVIFClapService.py, scripts/CriticalCSSService.js, scripts/PaintFirstService.js",
+      "guard": "one step at a time",
+      "verdict": "one writer"
+    }
+  },
+  "kept": {
+    "api": "c59cd0d0b7cd",
+    "supabase/functions/quote-notify": "18354a52271f"
+  },
+  "misses": [],
+  "seal": "ba8f31b1d20e"
+}

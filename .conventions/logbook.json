@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 136,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/services/routes/ChunkRecoveryService.js": "the reload mark is read back after it is written, so storage that cannot be written never reloads without end.",
+    "src/utils/routes/RouteUtility.js": "finding 8 accepted; path builders, lookups and the alt text left the constants for RouteUtility, QuoteUtility, ServiceUtility and ProjectUtility.",
+    "src/context/auth/AuthContext.jsx": "finding 7 accepted; the idle load fails quietly, and only a sign-in or a stored session may reload the page.",
+    "src/services/projects/ProjectService.js": "finding 6 accepted; a failed read is not kept.",
+    "src/services/projects/ProjectAdminService.js": "finding 5 accepted; a failed tidy-up no longer fails an add or a pick that was saved.",
+    "src/views/portal/PortalProfileView.jsx": "finding 4 accepted; fields are compared with the profile the last save returned.",
+    "src/hooks/store/useSaveQueue.js": "findings 2 and 3 accepted; one person's saves run one after another, so a second edit or a double click is never refused.",
+    "src/views/admin/parts/QuoteCard.jsx": "finding 1 accepted; the card holds the last status it saved and its saves run in turn.",
+    "supabase/functions/quote-notify/index.ts": "the admin link names the bare domain, since the www one only redirects to it.",
+    "api and supabase/functions/quote-notify": "both folder names are live addresses; the deploy proof asks for /api/version, and open tabs can still post to quote-notify, so both stay pinned.",
+    "rounds": "run directly against step 3's end conditions, since the Ralph loop script cannot drive a worktree on another machine.",
+    "src/constants/orders/OrderConstants.js": "only a proof approval also matches updated_at; a note or upload changes that time, and refusing every action over it would discard typed notes.",
+    "src/styles/index.css": "a stylesheet and not a code file, so the 500-line limit does not apply; the build inlines from it in its present order.",
+    "src/services/errors/__tests__/ErrorReporterService.test.js": "kept; it guards which errors are reported and which are dropped.",
+    "src/services/store/StoreService.js": "orders and accounts stay in one file, since its row mappers and reads are shared by both and it is under 500 lines.",
+    "src/services/supabase/SupabaseSessionService.js": "the session check reads browser storage, so it is a service and not a setting; it stays free of the Supabase client.",
+    "src/utils/seo/SEOUtility.js": "the functions that build page meta and schema compute only, so they left the constants file.",
+    "src/components/layout": "layouts, the error boundary, route head and click spark are used by the app shell and not by one view, so they stay components.",
+    "src/views/ordering/parts": "FAQList is used by the ordering view alone.",
+    "src/views/quotes/parts": "QuoteForm and QuoteFileField are used by the quote view alone.",
+    "src/views/admin/parts": "QuoteCard and InquiryTable are used by the quotes view alone, so they sit in the view's parts folder.",
+    "scripts/": "renamed to PascalCase with Service, since each runs a job on files; images.sh keeps its name as a shell script."
+  },
+  "misses": []
+}

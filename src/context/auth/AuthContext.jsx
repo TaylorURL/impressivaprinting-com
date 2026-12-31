@@ -1,6 +1,6 @@
 import { createContext, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
-import { mayHoldSession } from '@constants/supabase/SupabaseConfig.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
+import { mayHoldSession } from '@/services/supabase/SupabaseSessionService.js';
 
 // Shares one fetch between callers. A failed fetch is forgotten, so the next sign-in
 // tries again.
@@ -17,10 +17,11 @@ function once(load) {
 
 // Loaded after the first screen, since most visitors never sign in. Retries like the routes do,
 // so a tab open across a deploy does not report a failed login for a real session.
-const loadClient = once(
-  withBuildRefresh(() => import('@/services/supabase/SupabaseClientService.js')),
-);
+const importClient = () => import('@/services/supabase/SupabaseClientService.js');
+const loadClient = once(withBuildRefresh(importClient));
 const getSupabase = () => loadClient().then((m) => m.supabase);
+// The idle load never reloads the page: the visitor may be halfway through a form.
+const getSupabaseQuietly = () => importClient().then((m) => m.supabase);
 
 const loadStore = once(withBuildRefresh(() => import('@/services/store/StoreService.js')));
 const getStore = () => loadStore().then((m) => m.store);
@@ -66,9 +67,9 @@ export function AuthProvider({ children }) {
     // The client arrives later, so cleanup reads the subscription from this binding. An
     // unmount before the client arrives leaves `active` false, so nothing leaks.
     let unsubscribe;
-    const connect = () => {
+    const connect = (load) => {
       if (!active) return;
-      getSupabase()
+      load()
         .then((supabase) => {
           if (!active) return;
           // getClaims verifies the token's signature; getSession reports whatever
@@ -95,10 +96,10 @@ export function AuthProvider({ children }) {
     // With no stored session, `ready` is already true, so the client download waits for idle
     // and the first screen keeps the connection to itself.
     if (mayHoldSession()) {
-      connect();
+      connect(getSupabase);
     } else {
       setReady(true);
-      whenIdle(connect);
+      whenIdle(() => connect(getSupabaseQuietly));
     }
     return () => {
       active = false;
@@ -183,13 +184,15 @@ export function AuthProvider({ children }) {
     startTransition(() => setUser(null));
   }, []);
 
-  // Re-resolves the profile, so edits made through the store show up in
-  // context immediately.
+  // Shows profile edits at once. A profile that arrives after a log out is dropped, or it
+  // would sign the visitor back in on screen.
   const refresh = useCallback(() => {
     if (!sessionUserId) return;
     getStore()
       .then((store) => store.getProfile(sessionUserId))
-      .then((profile) => profile && setUser(profile))
+      .then((profile) => {
+        if (profile) setUser((current) => (current?.id === profile.id ? profile : current));
+      })
       .catch(() => {});
   }, [sessionUserId]);
 

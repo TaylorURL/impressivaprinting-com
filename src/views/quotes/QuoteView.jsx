@@ -1,10 +1,10 @@
 import { useSearchParams } from 'react-router-dom';
-import { serviceById } from '@constants/services/ServiceConstants.js';
+import { serviceById } from '@utils/services/ServiceUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 import { rememberedService } from '@/services/quotes/QuoteRequestService.js';
 import PageHeader from '@components/layout/PageHeader.jsx';
-import QuoteForm from '@components/quotes/QuoteForm.jsx';
+import QuoteForm from '@views/quotes/parts/QuoteForm.jsx';
 
 export default function QuoteView() {
   const [params] = useSearchParams();

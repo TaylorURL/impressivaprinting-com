@@ -60,12 +60,10 @@ function collector() {
   new vm.Script(reporter, { filename: 'https://impressivaprinting.com/' }).runInContext(context);
   return {
     posted,
-    /** Sends an event to the reporter's `unhandledrejection` listener. */
     rejects(reason) {
       for (const handler of listeners.unhandledrejection || [])
         handler({ reason, preventDefault() {} });
     },
-    /** Sends an event to the reporter's error listener. */
     throws(event) {
       for (const handler of listeners.error || [])
         handler({ preventDefault() {}, target: sandbox, ...event });

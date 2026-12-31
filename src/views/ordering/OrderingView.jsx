@@ -2,7 +2,7 @@ import { FAQS } from '@constants/ordering/OrderingConstants.js';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 import BusinessSection from '@components/ordering/BusinessSection.jsx';
 import CallToAction from '@components/ui/CallToAction.jsx';
-import FAQList from '@components/ordering/FAQList.jsx';
+import FAQList from '@views/ordering/parts/FAQList.jsx';
 import OrderSteps from '@components/ordering/OrderSteps.jsx';
 import PageHeader from '@components/layout/PageHeader.jsx';
 import SectionHeading from '@components/ui/SectionHeading.jsx';

@@ -174,9 +174,3 @@ export const SERVICES = [
       'Business cards and flyers designed and printed in Pasadena, TX for Houston area businesses. Matched to your logo and shirts. Free quotes.',
   },
 ];
-
-export const serviceById = (id) => SERVICES.find((service) => service.id === id) || null;
-
-export const serviceName = (id) => serviceById(id)?.name || 'Not sure yet';
-
-export const serviceImage = (id) => `/services/${id}`;

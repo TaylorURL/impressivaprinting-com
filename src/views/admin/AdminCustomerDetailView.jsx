@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Check, UserX } from 'lucide-react';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
+import { useSaveQueue } from '@hooks/store/useSaveQueue.js';
 import { ACTIVE_STATUSES } from '@constants/orders/OrderConstants.js';
-import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { adminOrderPath } from '@utils/routes/RouteUtility.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
@@ -40,6 +42,9 @@ export default function AdminCustomerDetailView() {
 
   const customer = data?.customer;
   const [note, setNote] = useState('');
+  // One object per customer on show, so a save that lands late never touches the next one.
+  const saved = useRef({ note: '' });
+  const enqueue = useSaveQueue();
   const [noteSaved, setNoteSaved] = useState(false);
   const [error, setError] = useState('');
 
@@ -47,6 +52,7 @@ export default function AdminCustomerDetailView() {
   // show — including when the route param changes without a remount.
   useEffect(() => {
     setNote(customer?.shopNote || '');
+    saved.current = { note: customer?.shopNote || '' };
     setNoteSaved(false);
   }, [customer]);
 
@@ -82,8 +88,13 @@ export default function AdminCustomerDetailView() {
     e.preventDefault();
     setError('');
     try {
-      await store.saveShopNote(customer.id, note.trim());
-      setNoteSaved(true);
+      const next = note.trim();
+      const base = saved.current;
+      await enqueue(async () => {
+        await store.saveShopNote(customer.id, next, base.note);
+        base.note = next;
+      });
+      if (saved.current === base) setNoteSaved(true);
     } catch (err) {
       setError(err.message);
     }

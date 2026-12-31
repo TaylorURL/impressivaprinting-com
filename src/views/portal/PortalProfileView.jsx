@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { useAuth } from '@hooks/auth/useAuth.js';
 import { store } from '@/services/store/StoreService.js';
+import { useSaveQueue } from '@hooks/store/useSaveQueue.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
@@ -26,6 +27,9 @@ export default function PortalProfileView() {
     company: user.company || '',
     phone: user.phone || '',
   });
+  // What the database last confirmed, since `user` can lag behind a save.
+  const saved = useRef(user);
+  const enqueue = useSaveQueue();
   const [passwords, setPasswords] = useState({ current: '', next: '', confirm: '' });
   const [profileSaved, setProfileSaved] = useState(false);
   const [profileError, setProfileError] = useState('');
@@ -38,10 +42,15 @@ export default function PortalProfileView() {
     setProfileError('');
     if (!profile.name.trim()) return;
     try {
-      await store.updateUser(user.id, {
-        name: profile.name.trim(),
-        company: profile.company.trim(),
-        phone: profile.phone.trim(),
+      // Only edited fields are sent, so an old tab does not undo a change made in another.
+      await enqueue(async () => {
+        const changes = Object.fromEntries(
+          Object.entries(profile)
+            .map(([key, value]) => [key, value.trim()])
+            .filter(([key, value]) => value !== (saved.current[key] || '')),
+        );
+        if (!Object.keys(changes).length) return;
+        saved.current = (await store.updateUser(user.id, changes)) || saved.current;
       });
       refresh();
       setProfileSaved(true);

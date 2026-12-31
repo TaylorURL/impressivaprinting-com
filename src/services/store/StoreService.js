@@ -7,6 +7,7 @@ import {
   ORDER_STATUSES,
   SHOP_ACTIONS,
 } from '@constants/orders/OrderConstants.js';
+import { NOTE_CHANGED } from '@constants/panel/PanelConstants.js';
 import { supabase } from '@/services/supabase/SupabaseClientService.js';
 
 // List views need only file names and counts; the large data URLs load only on an
@@ -15,6 +16,9 @@ const FILE_META_COLUMNS = 'id, file_name, file_type, size, uploaded_by, uploaded
 const EVENT_COLUMNS = 'id, actor, kind, label, note, at';
 const ORDER_COLUMNS =
   'id, number, user_id, product, qty, size, finish, due_date, notes, status, created_at, updated_at';
+
+// Postgres's code for a row that already exists.
+const DUPLICATE_ROW = '23505';
 
 const orderSelect = (withFileData) =>
   `${ORDER_COLUMNS}, order_files (${withFileData ? `${FILE_META_COLUMNS}, data_url` : FILE_META_COLUMNS}), order_events (${EVENT_COLUMNS})`;
@@ -90,6 +94,37 @@ async function insertEvent(orderId, { actor, kind, label, note = '' }) {
   if (error) fail(error);
 }
 
+// Moves the order only if it is still at `fromStatus` (and untouched since `seenAt`, when
+// given). Returns false when something else moved it first.
+async function moveIfStill(orderId, fromStatus, toStatus, actor, { label, note, seenAt } = {}) {
+  let query = supabase
+    .from('orders')
+    .update({ status: toStatus })
+    .eq('id', orderId)
+    .eq('status', fromStatus);
+  if (seenAt) query = query.eq('updated_at', seenAt);
+  const { data, error } = await query.select('id');
+  if (error) fail(error);
+  if (!data?.length) return false;
+  await insertEvent(orderId, {
+    actor,
+    kind: 'status',
+    label: label || `Status: ${ORDER_STATUSES[toStatus].label}`,
+    note,
+  });
+  return true;
+}
+
+async function readFileState(orderId) {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('status, order_files (id)')
+    .eq('id', orderId)
+    .maybeSingle();
+  if (error) fail(error);
+  return { status: data?.status, hasFiles: Boolean(data?.order_files?.length) };
+}
+
 async function fetchOrders(withFileData, filter) {
   let query = supabase.from('orders').select(orderSelect(withFileData));
   if (filter) query = filter(query);
@@ -156,17 +191,27 @@ export const store = {
     return mapProfile(data);
   },
 
-  async saveShopNote(userId, note) {
+  // `seen` is the note the draft started from; a different one saved since then is kept.
+  async saveShopNote(userId, note, seen) {
     const { data, error } = await supabase
       .from('customer_notes')
-      .update({ note })
+      .select('note')
       .eq('user_id', userId)
-      .select();
+      .maybeSingle();
     if (error) fail(error);
-    if (data?.length) return;
+    if ((data?.note ?? '') !== seen) throw new Error(NOTE_CHANGED);
+    if (data) {
+      const { error: saveError } = await supabase
+        .from('customer_notes')
+        .update({ note })
+        .eq('user_id', userId);
+      if (saveError) fail(saveError);
+      return;
+    }
     const { error: insertError } = await supabase
       .from('customer_notes')
       .insert({ user_id: userId, note });
+    if (insertError?.code === DUPLICATE_ROW) throw new Error(NOTE_CHANGED);
     if (insertError) fail(insertError);
   },
 
@@ -246,13 +291,6 @@ export const store = {
   // Files carry who put them there: customer files are artwork, shop files
   // are proofs. That difference drives labels, badges, and who may remove what.
   async addArtwork(orderId, file, actor = 'customer') {
-    const { data: order, error } = await supabase
-      .from('orders')
-      .select('id, status')
-      .eq('id', orderId)
-      .single();
-    if (error) fail(error);
-
     const { error: fileError } = await supabase.from('order_files').insert({
       order_id: orderId,
       file_name: file.fileName,
@@ -266,83 +304,62 @@ export const store = {
     const noun = actor === 'shop' ? 'Proof attached' : 'Artwork added';
     await insertEvent(orderId, { actor, kind: 'file', label: `${noun}: ${file.fileName}` });
 
-    // Fresh customer art lands the order back on the prepress desk.
-    if (actor === 'customer' && order.status === 'awaiting-artwork') {
-      await this.moveOrder(orderId, 'awaiting-artwork', 'in-review', actor);
+    // Fresh customer art lands the order back on the prepress desk. The status is read after
+    // the file is saved, so a removal in another tab cannot leave the file unreviewed.
+    if (actor !== 'customer') return;
+    const { status } = await readFileState(orderId);
+    if (status === 'awaiting-artwork') {
+      await moveIfStill(orderId, 'awaiting-artwork', 'in-review', actor);
     }
   },
 
   async removeArtwork(orderId, fileId, actor = 'customer') {
+    // Only the call that deletes the row gets it back, so one removal is logged once.
     const { data: file, error } = await supabase
       .from('order_files')
-      .select('id, file_name, uploaded_by')
+      .delete()
       .eq('id', fileId)
+      .select('file_name, uploaded_by')
       .maybeSingle();
     if (error) fail(error);
     if (!file) return;
-
-    const { error: deleteError } = await supabase.from('order_files').delete().eq('id', fileId);
-    if (deleteError) fail(deleteError);
 
     const noun = file.uploaded_by === 'shop' ? 'Proof removed' : 'Artwork removed';
     await insertEvent(orderId, { actor, kind: 'file', label: `${noun}: ${file.file_name}` });
 
     // Nothing left to review — hand the order back to the customer.
-    const { data: order } = await supabase
-      .from('orders')
-      .select('status, order_files (id)')
-      .eq('id', orderId)
-      .maybeSingle();
-    if (order?.status === 'in-review' && (order.order_files || []).length === 0) {
-      await this.moveOrder(orderId, 'in-review', 'awaiting-artwork', actor);
+    const before = await readFileState(orderId);
+    if (before.status !== 'in-review' || before.hasFiles) return;
+    if (!(await moveIfStill(orderId, 'in-review', 'awaiting-artwork', actor))) return;
+    // A file uploaded while the order was moving still needs its review.
+    const after = await readFileState(orderId);
+    if (after.status === 'awaiting-artwork' && after.hasFiles) {
+      await moveIfStill(orderId, 'awaiting-artwork', 'in-review', actor);
     }
   },
 
-  // Status changes are compare-and-set on the status the caller saw, so a button from a
-  // stale view refuses instead of overwriting. The database enforces this for customers too.
-  async moveOrder(orderId, fromStatus, toStatus, actor, { label, note = '' } = {}) {
-    const { data, error } = await supabase
-      .from('orders')
-      .update({ status: toStatus })
-      .eq('id', orderId)
-      .eq('status', fromStatus)
-      .select('id');
-    if (error) fail(error);
-    if (!data?.length) {
-      throw new Error('This order moved on in another tab. Reload to see where it is now.');
-    }
-    await insertEvent(orderId, {
-      actor,
-      kind: 'status',
-      label: label || `Status: ${ORDER_STATUSES[toStatus].label}`,
-      note,
-    });
-  },
-
-  // All pipeline moves run through the shared action table so the timeline
-  // reads the same no matter which panel triggered the change.
-  async applyOrderAction(orderId, actionId, note = '') {
+  // Every pipeline move goes through the action table, so the timeline reads the same from
+  // either panel. `order` is what the caller sees; a stale page is refused.
+  async applyOrderAction(order, actionId, note = '') {
     const action = ORDER_ACTIONS[actionId];
     if (!action) throw new Error(`Unknown order action: ${actionId}`);
     if (action.noteRequired && !note.trim()) {
       throw new Error('This action needs a note explaining what should change.');
     }
-    const { data: order, error } = await supabase
-      .from('orders')
-      .select('id, status')
-      .eq('id', orderId)
-      .single();
-    if (error) fail(error);
     const allowed = (action.actor === 'shop' ? SHOP_ACTIONS : CUSTOMER_ACTIONS)[order.status];
     if (!allowed?.includes(actionId)) {
       throw new Error(
         `This order is now ${ORDER_STATUSES[order.status].label}, so “${action.cta}” no longer applies.`,
       );
     }
-    await this.moveOrder(orderId, order.status, action.to, action.actor, {
+    const moved = await moveIfStill(order.id, order.status, action.to, action.actor, {
       label: action.label,
       note,
+      seenAt: action.needsLatest ? order.updatedAt : undefined,
     });
+    if (!moved) {
+      throw new Error('This order changed since the page loaded. Check it again before you act.');
+    }
   },
 
   async addOrderNote(orderId, actor, note) {

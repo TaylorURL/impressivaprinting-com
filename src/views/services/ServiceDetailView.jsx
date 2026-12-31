@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
-import { SERVICES, serviceById, serviceImage } from '@constants/services/ServiceConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { servicePath } from '@utils/routes/RouteUtility.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
+import { serviceById, serviceImage } from '@utils/services/ServiceUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { WRAP } from '@constants/layout/LayoutConstants.js';
 import { rememberService } from '@/services/quotes/QuoteRequestService.js';

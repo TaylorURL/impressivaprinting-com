@@ -1,4 +1,3 @@
-// Shown when a read against the database fails outright.
 export function PanelError({ message, onRetry }) {
   return (
     <div className="rounded-lg border border-flare/30 bg-flare/5 px-5 py-9 text-center">

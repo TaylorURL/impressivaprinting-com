@@ -4,7 +4,7 @@ import { FileText, Image as ImageIcon, X } from 'lucide-react';
 import { useAuth } from '@hooks/auth/useAuth.js';
 import { store } from '@/services/store/StoreService.js';
 import { SERVICES } from '@constants/services/ServiceConstants.js';
-import { portalOrderPath } from '@constants/routes/RouteConstants.js';
+import { portalOrderPath } from '@utils/routes/RouteUtility.js';
 import { buildFileRecords, formatBytes, isImageType } from '@utils/files/FileUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';

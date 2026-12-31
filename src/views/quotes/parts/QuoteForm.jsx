@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { SERVICES, serviceById, serviceName } from '@constants/services/ServiceConstants.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
+import { serviceById, serviceName } from '@utils/services/ServiceUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { rememberService, sendQuoteRequest } from '@/services/quotes/QuoteRequestService.js';
 import { trackQuote } from '@/services/tracking/TrackingService.js';
 import { fieldInput, fieldLabel } from '@utils/ui/FieldUtility.js';
 import { EMPTY_QUOTE, validateQuote } from '@utils/quotes/QuoteFormUtility.js';
 import Button from '@components/ui/Button.jsx';
-import QuoteFileField from '@components/quotes/QuoteFileField.jsx';
+import QuoteFileField from '@views/quotes/parts/QuoteFileField.jsx';
 
 const INPUT = `${fieldInput('paper')} bg-white px-3`;
 const LABEL = fieldLabel('paper');

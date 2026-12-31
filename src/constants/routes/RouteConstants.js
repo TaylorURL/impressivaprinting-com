@@ -26,12 +26,6 @@ export const ROUTES = {
   adminCustomers: '/admin/customers',
 };
 
-export const servicePath = (id) => `${ROUTES.products}/${id}`;
-export const quotePath = (id) => (id ? `${ROUTES.quote}?service=${id}` : ROUTES.quote);
-export const portalOrderPath = (id) => `${ROUTES.portalOrders}/${id}`;
-export const adminOrderPath = (id) => `${ROUTES.adminOrders}/${id}`;
-export const adminCustomerPath = (id) => `${ROUTES.adminCustomers}/${id}`;
-
 export const NAV_ITEMS = [
   { label: 'Home', to: ROUTES.home },
   { label: 'Services', to: ROUTES.products },

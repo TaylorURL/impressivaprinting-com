@@ -1,7 +1,5 @@
 const PANEL_WRAP = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
 
-// Compact toolbar header: page title with optional context line above it,
-// meta and actions on the right.
 export default function PanelPage({ context, title, meta, actions, children }) {
   return (
     <>

@@ -29,6 +29,25 @@ async function clearCover(service) {
   check(error);
 }
 
+// Two people picking a cover at once both clear before either sets, so this runs after the set.
+// Both keep the oldest. Callers ignore a failure here: the photo itself is already saved.
+async function keepOneCover(service) {
+  const { data, error } = await supabase
+    .from('projects')
+    .select('id')
+    .eq('service', service)
+    .eq('is_cover', true)
+    .order('created_at');
+  check(error);
+  const extra = data.slice(1).map((project) => project.id);
+  if (!extra.length) return;
+  const { error: clearError } = await supabase
+    .from('projects')
+    .update({ is_cover: false })
+    .in('id', extra);
+  check(clearError);
+}
+
 export async function listUploadedProjects() {
   const { data, error } = await supabase
     .from('projects')
@@ -59,6 +78,7 @@ export async function addProject({ title, client, category, service, isCover, ph
     await supabase.storage.from(PORTFOLIO_BUCKET).remove([main.path, art?.path].filter(Boolean));
   }
   check(error);
+  if (isCover) await keepOneCover(service).catch(() => {});
   forgetUploadedProjects();
 }
 
@@ -69,6 +89,7 @@ export async function setServiceCover(project, isCover) {
     .update({ is_cover: isCover })
     .eq('id', project.id);
   check(error);
+  if (isCover) await keepOneCover(project.service).catch(() => {});
   forgetUploadedProjects();
 }
 

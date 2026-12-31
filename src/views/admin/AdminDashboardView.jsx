@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
-import { ROUTES, adminOrderPath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { adminOrderPath } from '@utils/routes/RouteUtility.js';
 import { formatDateTime, plural } from '@utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
@@ -38,7 +39,6 @@ export default function AdminDashboardView() {
     { value: byStatus('ready').length, label: 'Ready' },
   ];
 
-  // The shop's court: artwork waiting on preflight, oldest first.
   const reviewQueue = byStatus('in-review').sort((a, b) => a.updatedAt.localeCompare(b.updatedAt));
 
   const activity = orders

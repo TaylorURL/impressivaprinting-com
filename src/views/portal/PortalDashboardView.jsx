@@ -8,7 +8,8 @@ import {
   ORDER_STATUSES,
   PIPELINE_STEPS,
 } from '@constants/orders/OrderConstants.js';
-import { ROUTES, portalOrderPath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { portalOrderPath } from '@utils/routes/RouteUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
@@ -28,7 +29,7 @@ const ATTENTION_CTA = {
   proofing: 'Review Proof',
 };
 
-// Index-aligned with PIPELINE_STEPS. Reference lines, not sales copy.
+// Index-aligned with PIPELINE_STEPS.
 const PIPELINE_NOTES = [
   'Upload print-ready files',
   'Prepress checks them',

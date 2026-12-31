@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { ROUTES, quotePath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { quotePath } from '@utils/routes/RouteUtility.js';
 import { SERVICES } from '@constants/services/ServiceConstants.js';
 
 const HIDDEN_ON = [

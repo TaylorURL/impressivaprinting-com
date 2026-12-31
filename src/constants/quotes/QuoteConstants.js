@@ -5,9 +5,6 @@ export const QUOTE_STATUSES = [
   { value: 'closed', label: 'Closed' },
 ];
 
-export const quoteStatusLabel = (value) =>
-  QUOTE_STATUSES.find((status) => status.value === value)?.label || value;
-
 export const QUOTE_BUCKET = 'quote-artwork';
 export const MAX_QUOTE_FILES = 6;
 export const MAX_QUOTE_FILE_BYTES = 25 * 1024 * 1024;
