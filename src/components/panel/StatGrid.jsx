@@ -6,7 +6,6 @@ const STAT_COLS = {
   4: 'sm:grid-cols-4',
 };
 
-// Static numbers. A dashboard reports; it doesn't animate.
 export function StatGrid({ stats }) {
   return (
     <div

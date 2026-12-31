@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { projectAlt } from '@constants/projects/ProjectConstants.js';
-import { quotePath } from '@constants/routes/RouteConstants.js';
-import { serviceName } from '@constants/services/ServiceConstants.js';
+import { projectAlt } from '@utils/projects/ProjectUtility.js';
+import { quotePath } from '@utils/routes/RouteUtility.js';
+import { serviceName } from '@utils/services/ServiceUtility.js';
 import Button from '@components/ui/Button.jsx';
 import ProjectPhoto from '@components/projects/ProjectPhoto.jsx';
 

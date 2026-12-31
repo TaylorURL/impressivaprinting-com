@@ -97,6 +97,8 @@ export const ORDER_ACTIONS = {
     cta: 'Approve Proof',
     label: 'Proof approved',
     variant: 'flare',
+    // Refused if anything on the order changed, so nobody approves a proof they have not seen.
+    needsLatest: true,
   },
   'request-proof-changes': {
     to: 'in-review',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PROJECT_CATEGORIES } from '@constants/projects/ProjectConstants.js';
-import { SERVICES, serviceName } from '@constants/services/ServiceConstants.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
+import { serviceName } from '@utils/services/ServiceUtility.js';
 import { CARD_CLASS, FIELD, LABEL } from '@constants/panel/PanelConstants.js';
 import {
   addProject,

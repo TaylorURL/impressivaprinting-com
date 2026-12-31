@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { servicePath } from '@utils/routes/RouteUtility.js';
 import { SERVICES } from '@constants/services/ServiceConstants.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';

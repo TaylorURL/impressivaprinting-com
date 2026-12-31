@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
-import { NAV_ITEMS, ROUTES, servicePath } from '@constants/routes/RouteConstants.js';
-import { SERVICES, serviceImage } from '@constants/services/ServiceConstants.js';
+import { NAV_ITEMS, ROUTES } from '@constants/routes/RouteConstants.js';
+import { servicePath } from '@utils/routes/RouteUtility.js';
+import { SERVICES } from '@constants/services/ServiceConstants.js';
+import { serviceImage } from '@utils/services/ServiceUtility.js';
 import { SITE } from '@constants/site/SiteConstants.js';
 import { useAuth } from '@hooks/auth/useAuth.js';
 import Picture from '@components/ui/Picture.jsx';

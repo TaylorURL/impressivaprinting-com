@@ -16,7 +16,7 @@ Website and customer portal for a print shop. The public side is eleven service 
 - The portfolio is `PROJECTS` in `ProjectConstants.js` plus whatever staff upload at `/admin/portfolio` (`projects` table, public `portfolio` bucket). Uploads show first, and one per service can replace that service's main picture.
 - The hero markup is in `HomeView.jsx` and again in `index.html` for the first paint. Change both.
 - Service ids are URLs, quote records and photo names. Never change one.
-- `scripts/critical-css.js` inlines the first screen's CSS, and `scripts/paint-first.js` waits for the first frame before loading the bundle.
+- `scripts/CriticalCSSService.js` inlines the first screen's CSS, and `scripts/PaintFirstService.js` waits for the first frame before loading the bundle.
 - The error reporter lives in `src/services/errors/ErrorReporterService.js`. The `inline-error-reporter` plugin in `vite.config.js` writes it into `index.html` as a plain inline script at build, so it runs before the bundle.
 
 ## Commands
@@ -25,6 +25,8 @@ Website and customer portal for a print shop. The public side is eleven service 
 npm install
 npm run dev
 npm run build
+npm run lint
+npm run format:check
 npm test
 ```
 

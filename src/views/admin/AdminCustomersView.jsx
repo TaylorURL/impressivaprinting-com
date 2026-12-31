@@ -4,7 +4,7 @@ import { Search } from 'lucide-react';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ACTIVE_STATUSES } from '@constants/orders/OrderConstants.js';
-import { adminCustomerPath } from '@constants/routes/RouteConstants.js';
+import { adminCustomerPath } from '@utils/routes/RouteUtility.js';
 import { formatDate, initials } from '@utils/format/FormatUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import { FIELD } from '@constants/panel/PanelConstants.js';

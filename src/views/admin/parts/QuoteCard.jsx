@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Trash2 } from 'lucide-react';
 import { QUOTE_STATUSES } from '@constants/quotes/QuoteConstants.js';
-import { serviceName } from '@constants/services/ServiceConstants.js';
+import { serviceName } from '@utils/services/ServiceUtility.js';
 import { FIELD } from '@constants/panel/PanelConstants.js';
-import { quoteFileUrl, removeQuote, updateQuote } from '@/services/quotes/QuoteAdminService.js';
+import {
+  quoteFileUrl,
+  removeQuote,
+  saveQuoteNote,
+  setQuoteStatus,
+} from '@/services/quotes/QuoteAdminService.js';
+import { useSaveQueue } from '@hooks/store/useSaveQueue.js';
 import { formatDateTime } from '@utils/format/FormatUtility.js';
 import { formatBytes } from '@utils/files/FileUtility.js';
 import { PanelButton } from '@components/panel/PanelButton.jsx';
@@ -14,17 +20,45 @@ const LINK = 'text-flare underline underline-offset-4';
 
 export default function QuoteCard({ quote, onChanged }) {
   const [note, setNote] = useState(quote.shopNote || '');
+  // The last values this card knows are saved: its own saves, or what a reload brought.
+  const seenNote = useRef(quote.shopNote);
+  const seenStatus = useRef(quote.status);
+  const enqueue = useSaveQueue();
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState('');
 
   const run = async (work) => {
     setError('');
     try {
-      await work();
-      onChanged();
+      if ((await enqueue(work)) !== false) onChanged();
     } catch (problem) {
       setError(problem.message);
     }
+  };
+
+  // A reload brings in a note saved elsewhere, unless a draft here is still unsaved.
+  useEffect(() => {
+    if (note !== (seenNote.current || '')) return;
+    seenNote.current = quote.shopNote;
+    setNote(quote.shopNote || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quote.shopNote]);
+
+  useEffect(() => {
+    seenStatus.current = quote.status;
+  }, [quote.status]);
+
+  // Compared when its turn comes, so undoing an edit that is still saving is saved too.
+  const saveNote = async () => {
+    if (note === (seenNote.current || '')) return false;
+    await saveQuoteNote(quote.id, note, seenNote.current);
+    seenNote.current = note;
+    return true;
+  };
+
+  const saveStatus = async (status) => {
+    await setQuoteStatus(quote.id, status, seenStatus.current);
+    seenStatus.current = status;
   };
 
   const openFile = async (file) => {
@@ -97,10 +131,7 @@ export default function QuoteCard({ quote, onChanged }) {
               rows={2}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              onBlur={() =>
-                note !== (quote.shopNote || '') &&
-                run(() => updateQuote(quote.id, { shopNote: note }))
-              }
+              onBlur={() => run(saveNote)}
               className={`${FIELD} mt-1.5`}
             />
           </label>
@@ -109,9 +140,10 @@ export default function QuoteCard({ quote, onChanged }) {
               Status
               <select
                 value={quote.status}
-                onChange={(event) =>
-                  run(() => updateQuote(quote.id, { status: event.target.value }))
-                }
+                onChange={(event) => {
+                  const { value } = event.target;
+                  run(() => saveStatus(value));
+                }}
                 className={`${FIELD} mt-1.5`}
               >
                 {QUOTE_STATUSES.map((status) => (

@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ORDER_STATUSES } from '@constants/orders/OrderConstants.js';
-import { adminOrderPath } from '@constants/routes/RouteConstants.js';
+import { adminOrderPath } from '@utils/routes/RouteUtility.js';
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';
 import { FIELD } from '@constants/panel/PanelConstants.js';

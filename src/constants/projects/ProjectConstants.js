@@ -176,6 +176,3 @@ export const PROJECTS = [
     photo: photo('zykotic-dropped-trucks', 700, 800),
   },
 ];
-
-export const projectAlt = (project) =>
-  project.client ? `${project.title} for ${project.client}` : project.title;

@@ -4,7 +4,8 @@ import { Trash2 } from 'lucide-react';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ORDER_STATUSES, SHOP_ACTIONS } from '@constants/orders/OrderConstants.js';
-import { ROUTES, adminCustomerPath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { adminCustomerPath } from '@utils/routes/RouteUtility.js';
 import { buildFileRecords } from '@utils/files/FileUtility.js';
 import { formatDate } from '@utils/format/FormatUtility.js';
 
@@ -70,7 +71,7 @@ export default function AdminOrderDetailView() {
   const handleAction = async (actionId, note) => {
     setError('');
     try {
-      await store.applyOrderAction(order.id, actionId, note);
+      await store.applyOrderAction(order, actionId, note);
     } catch (err) {
       setError(err.message);
     }

@@ -1,26 +1,8 @@
 #!/usr/bin/env python3
-"""Drops the clean aperture property out of an AVIF file, in place.
+"""Usage: scripts/AVIFClapService.py public/logo-800.avif ...
 
-macOS ImageIO writes a `clap` into every AVIF it encodes, marks it essential,
-and sets it to the frame the picture already is less one row or column. It
-crops nothing anybody asked for. But essential means essential: a reader that
-does not implement clean aperture is required to refuse the whole item rather
-than ignore the property it does not know, so a file carrying one decodes in
-some browsers and fails outright in others while answering perfectly on the
-wire. A picture that loads for most of the web and for nobody on Firefox is the
-shape that leaves behind.
-
-The AV1 bitstream is not touched. The property is removed from the container's
-property container, every item's associations are rewritten to match, and the
-bytes that frees are handed to a `free` box at the end of the metadata, so the
-metadata keeps the length it had and every absolute offset in `iloc` still
-points where it pointed. What changes is one row or column of picture coming
-back, which is the row that was always there.
-
-  scripts/avif-drop-clap.py public/logo-800.avif ...
-
-Prints a line per file and leaves one alone if it carries no clean aperture, so
-it is safe to run over a whole directory and safe to run twice.
+Drops the clean-aperture crop macOS writes into every AVIF and marks essential: a browser
+that cannot read it must refuse the whole image. Rewrites in place, and is safe to repeat.
 """
 
 import struct

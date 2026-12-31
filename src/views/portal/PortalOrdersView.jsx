@@ -4,7 +4,8 @@ import { useAuth } from '@hooks/auth/useAuth.js';
 import { useStoreQuery } from '@hooks/store/useStoreQuery.js';
 import { store } from '@/services/store/StoreService.js';
 import { ACTIVE_STATUSES, CLOSED_STATUSES } from '@constants/orders/OrderConstants.js';
-import { ROUTES, portalOrderPath } from '@constants/routes/RouteConstants.js';
+import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { portalOrderPath } from '@utils/routes/RouteUtility.js';
 
 import PanelPage from '@components/panel/PanelPage.jsx';
 import OrderList from '@components/panel/OrderList.jsx';

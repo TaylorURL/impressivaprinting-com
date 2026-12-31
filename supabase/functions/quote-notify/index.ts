@@ -1,10 +1,9 @@
-// Emails the shop about a saved quote request. It takes only a quote id, always writes to the
-// shop's own inbox, and claims the row first, so a caller can neither pick the recipient nor
-// send the same notice twice.
+// Emails the shop about a saved quote. It takes only an id and claims the row first, so a
+// caller can neither pick the recipient nor send the same notice twice.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const SHOP_INBOX = 'impressivaprinting@gmail.com';
-const ADMIN_URL = 'https://www.impressivaprinting.com/admin/quotes';
+const ADMIN_URL = 'https://impressivaprinting.com/admin/quotes';
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 const headers = {
@@ -55,9 +54,10 @@ Deno.serve(async (request) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     { auth: { persistSession: false } },
   );
+  const claimedAt = new Date().toISOString();
   const { data: quote } = await db
     .from('quotes')
-    .update({ notified_at: new Date().toISOString() })
+    .update({ notified_at: claimedAt })
     .eq('id', id)
     .is('notified_at', null)
     .select()
@@ -74,9 +74,10 @@ Deno.serve(async (request) => {
       subject: `Quote request Q-${quote.number}: ${label(quote.service)} for ${quote.company || quote.name}`,
       text: messageText(quote),
     }),
-  });
-  if (!response.ok) {
-    await db.from('quotes').update({ notified_at: null }).eq('id', id);
+  }).catch(() => null);
+  if (!response?.ok) {
+    // Gives back only this call's own claim, so the notice can be sent again.
+    await db.from('quotes').update({ notified_at: null }).eq('id', id).eq('notified_at', claimedAt);
     return reply(502, { error: 'Email was not accepted' });
   }
   return reply(200, { sent: true });

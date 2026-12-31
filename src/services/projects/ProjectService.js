@@ -25,15 +25,25 @@ export function mapProject(row) {
 
 let request = null;
 
-// One read per visit. The built-in pieces stand on their own when it fails.
+// One read per visit. The built-in pieces stand on their own when it fails, and the next
+// caller asks again.
 export function loadUploadedProjects() {
-  request ||= fetch(`${SUPABASE_URL}/rest/v1/projects?select=*&order=created_at.desc&limit=200`, {
-    headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
-  })
-    .then((response) => (response.ok ? response.json() : []))
+  if (request) return request;
+  const current = fetch(
+    `${SUPABASE_URL}/rest/v1/projects?select=*&order=created_at.desc&limit=200`,
+    { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } },
+  )
+    .then((response) => {
+      if (!response.ok) throw new Error(`Projects answered ${response.status}`);
+      return response.json();
+    })
     .then((rows) => rows.map(mapProject))
-    .catch(() => []);
-  return request;
+    .catch(() => {
+      if (request === current) request = null;
+      return [];
+    });
+  request = current;
+  return current;
 }
 
 export function forgetUploadedProjects() {

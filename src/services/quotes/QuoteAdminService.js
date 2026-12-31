@@ -1,4 +1,5 @@
 import { QUOTE_BUCKET } from '@constants/quotes/QuoteConstants.js';
+import { NOTE_CHANGED } from '@constants/panel/PanelConstants.js';
 import { supabase } from '@/services/supabase/SupabaseClientService.js';
 
 const LINK_SECONDS = 600;
@@ -48,12 +49,34 @@ export async function listSiteEvents(since) {
   return data;
 }
 
-export async function updateQuote(id, { status, shopNote }) {
-  const patch = {};
-  if (status !== undefined) patch.status = status;
-  if (shopNote !== undefined) patch.shop_note = shopNote;
-  const { error } = await supabase.from('quotes').update(patch).eq('id', id);
+// Writes only over the status the caller saw, so two people never overwrite each other.
+export async function setQuoteStatus(id, status, seen) {
+  const { data, error } = await supabase
+    .from('quotes')
+    .update({ status })
+    .eq('id', id)
+    .eq('status', seen)
+    .select('id');
   check(error);
+  if (!data.length) {
+    throw new Error('Someone else changed this status. Reload the page to see it.');
+  }
+}
+
+// `seen` is the note the draft started from; a different one saved since then is kept.
+export async function saveQuoteNote(id, note, seen) {
+  const { data, error } = await supabase
+    .from('quotes')
+    .select('shop_note')
+    .eq('id', id)
+    .maybeSingle();
+  check(error);
+  if ((data?.shop_note || '') !== (seen || '')) throw new Error(NOTE_CHANGED);
+  const { error: saveError } = await supabase
+    .from('quotes')
+    .update({ shop_note: note })
+    .eq('id', id);
+  check(saveError);
 }
 
 export async function quoteFileUrl(file) {
