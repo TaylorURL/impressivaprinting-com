@@ -7,7 +7,7 @@ import ProjectPhoto from '@components/projects/ProjectPhoto.jsx';
 
 const PHOTO_SIZE = { width: 800, height: 1000 };
 
-export default function ServiceCard({ service, cover }) {
+export default function ServiceCard({ service, cover, eager = false }) {
   return (
     <Link
       to={servicePath(service.id)}
@@ -17,6 +17,7 @@ export default function ServiceCard({ service, cover }) {
         <ProjectPhoto
           photo={cover ? cover.photo : { src: serviceImage(service.id), ...PHOTO_SIZE }}
           alt={cover ? projectAlt(cover) : service.alt}
+          eager={eager}
           sizes="(min-width: 1024px) 330px, 50vw"
           className="aspect-square w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
         />

@@ -14,9 +14,10 @@ Website and customer portal for a print shop. The public side is eleven service 
 - `supabase/functions/quote-notify` emails the shop about a new quote. It sends only when the function secrets `RESEND_API_KEY` and `QUOTE_FROM` are set. Its JWT check is off in `supabase/config.toml`, because visitors call it.
 - Taps on phone and directions links go to `site_events` with the service page they came from; `/admin/quotes` counts them beside quotes. The same actions reach Google Analytics once `GA4_MEASUREMENT_ID` is set in `src/constants/tracking/TrackingConfig.js`.
 - The portfolio is `PROJECTS` in `ProjectConstants.js` plus whatever staff upload at `/admin/portfolio` (`projects` table, public `portfolio` bucket). Uploads show first, and one per service can replace that service's main picture.
-- The hero markup is in `HomeView.jsx` and again in `index.html` for the first paint. Change both.
+- The build writes one HTML file per public page (`scripts/PrerenderPagesService.js`), and the app takes that markup over in the browser. A public view must draw the same thing in Node as on its first browser render: read storage, the query string or the date only once `useHydrated()` is true.
+- A new public page needs a line in `ViewConstants.js`, one in `SEOConstants.js` and one in `public/sitemap.xml`; the build stops when the sitemap and the pages differ. An address with no file answers 404, and `vercel.json` sends only `/portal/*` and `/admin/*` to the app.
 - Service ids are URLs, quote records and photo names. Never change one.
-- `scripts/CriticalCSSService.js` inlines the first screen's CSS, and `scripts/PaintFirstService.js` waits for the first frame before loading the bundle.
+- `scripts/CriticalCSSService.js` inlines each page's CSS, and `scripts/PaintFirstService.js` waits for the first frame before loading the bundle.
 - The error reporter lives in `src/services/errors/ErrorReporterService.js`. The `inline-error-reporter` plugin in `vite.config.js` writes it into `index.html` as a plain inline script at build, so it runs before the bundle.
 
 ## Commands

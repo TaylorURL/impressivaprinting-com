@@ -41,7 +41,7 @@ export default function WorkView() {
               </button>
             ))}
           </div>
-          <ProjectGallery key={filter} projects={shown} />
+          <ProjectGallery key={filter} projects={shown} eagerFirst />
         </div>
       </section>
       <CallToAction />

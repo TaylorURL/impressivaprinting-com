@@ -1,5 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/portal/:path*", "destination": "/portal" },
+    { "source": "/admin/:path*", "destination": "/admin" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

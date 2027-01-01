@@ -1,9 +1,8 @@
 // Starts the bundle after the first frame so the page's own markup paints first; a hidden
 // tab never paints, so it starts at once. A SyntaxError never reloads: it would fail again.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const file = 'dist/index.html';
-const html = readFileSync(file, 'utf8');
+const html = readFileSync('dist/index.html', 'utf8');
 const entry = html.match(/^[ \t]*<script type="module" crossorigin src="([^"]+)"><\/script>\n/m);
 if (!entry) throw new Error('PaintFirstService: dist/index.html carries no module entry');
 const [tag, src] = entry;
@@ -34,9 +33,22 @@ const boot =
   `const hidden=()=>{if(document.visibilityState==='hidden')boot()};` +
   `document.addEventListener('visibilitychange',hidden);` +
   `requestAnimationFrame(()=>setTimeout(boot,0));hidden()</script>\n`;
-const out = html
-  .replace(tag, `${preload}${boot}`)
-  .replaceAll('<link rel="modulepreload" crossorigin', '<link rel="modulepreload" fetchpriority="low" crossorigin');
-if (/<link rel="modulepreload" (?!fetchpriority)/.test(out))
-  throw new Error('PaintFirstService: a module preload still outranks the first screen');
-writeFileSync(file, out);
+// Every page of the app carries the same entry tag.
+for (const name of readdirSync('dist', { recursive: true })) {
+  if (!name.endsWith('.html')) continue;
+  const file = `dist/${name}`;
+  const page = readFileSync(file, 'utf8');
+  if (!page.includes('id="root"')) continue;
+  if (!page.includes(tag)) throw new Error(`PaintFirstService: ${file} carries no module entry`);
+  const out = page
+    .replace(tag, () => `${preload}${boot}`)
+    .replaceAll(
+      '<link rel="modulepreload" crossorigin',
+      '<link rel="modulepreload" fetchpriority="low" crossorigin',
+    );
+  if (/<link rel="modulepreload" (?!fetchpriority)/.test(out))
+    throw new Error(
+      `PaintFirstService: a module preload still outranks the first screen in ${file}`,
+    );
+  writeFileSync(file, out);
+}

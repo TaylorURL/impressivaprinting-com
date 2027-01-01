@@ -1,5 +1,5 @@
-import { Suspense, useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Suspense, useEffect, useRef } from 'react';
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import BuiltByRail from '@components/layout/BuiltByRail.jsx';
 import MobileQuoteButton from '@components/layout/MobileQuoteButton.jsx';
 import Nav from '@components/layout/Nav.jsx';
@@ -11,7 +11,14 @@ import SocialRail from '@components/social/SocialRail.jsx';
 export default function Layout() {
   const { pathname } = useLocation();
 
+  // The page is readable before the app starts, so a first load keeps the reader's place.
+  const arriving = useRef(useNavigationType() === 'POP');
+
   useEffect(() => {
+    if (arriving.current) {
+      arriving.current = false;
+      return;
+    }
     window.scrollTo(0, 0);
   }, [pathname]);
 

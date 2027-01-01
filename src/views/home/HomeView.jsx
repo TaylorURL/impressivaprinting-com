@@ -18,7 +18,6 @@ import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 
 const RECENT_COUNT = 6;
 
-// index.html carries this same markup for the first paint; change the two together.
 function Hero() {
   return (
     <section className="relative border-b border-paper-100/10 bg-ink-950">

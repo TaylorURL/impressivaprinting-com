@@ -12,12 +12,12 @@ export default function OrderingView() {
     <>
       <PageHeader
         kicker="How to Order"
-        title="How It"
-        accent="Works"
+        title="How to"
+        accent="Order"
         lead="Five steps from your first message to picking up the finished order."
       >
         <div className="mt-8">
-          <OrderSteps />
+          <OrderSteps titleAs="h2" />
         </div>
       </PageHeader>
       <section className="bg-paper-50 text-ink-950">
