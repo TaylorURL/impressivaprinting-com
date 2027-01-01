@@ -7,29 +7,17 @@ import RouteErrorBoundary from '@components/routing/RouteErrorBoundary.jsx';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
 import RouteHead from '@components/routing/RouteHead.jsx';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
+import { PUBLIC_VIEWS } from '@constants/routes/ViewConstants.js';
 import { withBuildRefresh } from '@/services/routes/ChunkRecoveryService.js';
-import HomeView from '@views/home/HomeView.jsx';
 
-// Home ships in the entry chunk because most visitors land there. Every other route
-// is its own chunk, which keeps the portal and admin out of the storefront download.
-const ServicesView = lazy(withBuildRefresh(() => import('@views/services/ServicesView.jsx')));
-const ServiceDetailView = lazy(
-  withBuildRefresh(() => import('@views/services/ServiceDetailView.jsx')),
-);
-const QuoteView = lazy(withBuildRefresh(() => import('@views/quotes/QuoteView.jsx')));
-const OrderingView = lazy(withBuildRefresh(() => import('@views/ordering/OrderingView.jsx')));
-const WorkView = lazy(withBuildRefresh(() => import('@views/work/WorkView.jsx')));
-const AboutView = lazy(withBuildRefresh(() => import('@views/companies/AboutView.jsx')));
-const ContactView = lazy(withBuildRefresh(() => import('@views/companies/ContactView.jsx')));
-const PrivacyView = lazy(withBuildRefresh(() => import('@views/legal/PrivacyView.jsx')));
-const TermsView = lazy(withBuildRefresh(() => import('@views/legal/TermsView.jsx')));
+// Each of these is its own chunk, which keeps the portal and admin out of the storefront
+// download. The public pages are in ViewConstants.js.
 const LoginView = lazy(withBuildRefresh(() => import('@views/auth/LoginView.jsx')));
 const SignupView = lazy(withBuildRefresh(() => import('@views/auth/SignupView.jsx')));
 const ForgotPasswordView = lazy(
   withBuildRefresh(() => import('@views/auth/ForgotPasswordView.jsx')),
 );
 const ResetPasswordView = lazy(withBuildRefresh(() => import('@views/auth/ResetPasswordView.jsx')));
-const NotFoundView = lazy(withBuildRefresh(() => import('@views/errors/NotFoundView.jsx')));
 
 const PortalLayout = lazy(withBuildRefresh(() => import('@components/layout/PortalLayout.jsx')));
 const PortalDashboardView = lazy(
@@ -74,21 +62,13 @@ export default function App() {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route element={<Layout />}>
-              <Route path={ROUTES.home} element={<HomeView />} />
-              <Route path={ROUTES.products} element={<ServicesView />} />
-              <Route path={`${ROUTES.products}/:serviceId`} element={<ServiceDetailView />} />
-              <Route path={ROUTES.quote} element={<QuoteView />} />
-              <Route path={ROUTES.ordering} element={<OrderingView />} />
-              <Route path={ROUTES.work} element={<WorkView />} />
-              <Route path={ROUTES.about} element={<AboutView />} />
-              <Route path={ROUTES.contact} element={<ContactView />} />
-              <Route path={ROUTES.privacy} element={<PrivacyView />} />
-              <Route path={ROUTES.terms} element={<TermsView />} />
+              {PUBLIC_VIEWS.map(({ path, View }) => (
+                <Route key={path} path={path} element={<View />} />
+              ))}
               <Route path={ROUTES.login} element={<LoginView />} />
               <Route path={ROUTES.signup} element={<SignupView />} />
               <Route path={ROUTES.forgotPassword} element={<ForgotPasswordView />} />
               <Route path={ROUTES.resetPassword} element={<ResetPasswordView />} />
-              <Route path="*" element={<NotFoundView />} />
             </Route>
 
             {/* /account carries no view of its own; it points at the portal. */}

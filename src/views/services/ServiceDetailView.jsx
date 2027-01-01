@@ -77,6 +77,8 @@ export default function ServiceDetailView() {
             }
             alt={cover ? cover.title : service.alt}
             sizes="(min-width: 1024px) 560px, 100vw"
+            eager
+            priority
             className="aspect-[4/5] max-h-[620px] w-full object-cover"
           />
         </div>

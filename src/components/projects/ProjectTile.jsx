@@ -7,7 +7,13 @@ const TONES = {
   paper: { title: 'text-ink-950', client: 'text-ink-950/75', border: 'border-ink-950/15' },
 };
 
-export default function ProjectTile({ project, onOpen, tone = 'paper', crop = false }) {
+export default function ProjectTile({
+  project,
+  onOpen,
+  tone = 'paper',
+  crop = false,
+  eager = false,
+}) {
   const colors = TONES[tone];
   return (
     <button
@@ -20,6 +26,7 @@ export default function ProjectTile({ project, onOpen, tone = 'paper', crop = fa
         <ProjectPhoto
           photo={project.photo}
           alt={projectAlt(project)}
+          eager={eager}
           sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 50vw"
           className={`w-full transition-transform duration-500 ease-editorial group-hover:scale-[1.03] ${
             crop ? 'aspect-[4/5] object-cover' : 'h-auto'

@@ -2,10 +2,7 @@ import { ROUTES } from '@constants/routes/RouteConstants.js';
 import { servicePath } from '@utils/routes/RouteUtility.js';
 import { SERVICES } from '@constants/services/ServiceConstants.js';
 
-// Must be absolute: crawlers drop a relative og:image.
 export const ORIGIN = 'https://impressivaprinting.com';
-export const OG_IMAGE = `${ORIGIN}/og-card.png`;
-export const TWITTER_CARD = 'summary_large_image';
 
 // Titles run 30-60 characters and descriptions 120-160, which is what a result
 // row renders before it truncates. No two routes share either.

@@ -61,7 +61,7 @@ function Sent({ values, onAgain }) {
   );
 }
 
-export default function QuoteForm({ initialService = '' }) {
+export default function QuoteForm({ ready, initialService = '' }) {
   const [values, setValues] = useState({ ...EMPTY_QUOTE, service: initialService });
   const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
@@ -152,107 +152,115 @@ export default function QuoteForm({ initialService = '' }) {
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Name" error={errors.name}>
-          <input type="text" autoComplete="name" maxLength={120} {...input('name')} />
-        </Field>
-        <Field id="company" label="Company" optional>
-          <input type="text" autoComplete="organization" maxLength={160} {...input('company')} />
-        </Field>
-        <Field id="phone" label="Phone" error={errors.phone}>
-          <input type="tel" autoComplete="tel" maxLength={40} {...input('phone')} />
-        </Field>
-        <Field id="email" label="Email" error={errors.email}>
-          <input type="email" autoComplete="email" maxLength={200} {...input('email')} />
-        </Field>
-        <Field id="service" label="Product" error={errors.service}>
-          <select {...input('service')} onChange={(event) => chooseService(event.target.value)}>
-            <option value="">Choose a product</option>
-            {SERVICES.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field id="quantity" label="Estimated Quantity" error={errors.quantity}>
-          <input type="number" inputMode="numeric" min="1" step="1" {...input('quantity')} />
-        </Field>
-        {showGarment ? (
-          <>
-            <Field id="garmentColors" label="Garment Color" optional>
-              <input
-                type="text"
-                placeholder="Black, heather gray"
-                maxLength={300}
-                {...input('garmentColors')}
-              />
-            </Field>
-            <Field id="sizes" label="Sizes" optional>
-              <input
-                type="text"
-                placeholder="5 M, 10 L, 5 XL"
-                maxLength={300}
-                {...input('sizes')}
-              />
-            </Field>
-          </>
-        ) : null}
-      </div>
-
-      {service?.placements.length ? (
-        <fieldset>
-          <legend className={LABEL}>
-            {service.garment ? 'Print Locations' : 'Location'}
-            <span className="font-400 text-ink-950/75"> (choose any)</span>
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {service.placements.map((name) => (
-              <label
-                key={name}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-ink-950/30 bg-white px-4 text-base text-ink-950 has-[:checked]:border-flare-deep"
-              >
+    <form ref={formRef} onSubmit={submit} noValidate>
+      {/* Locked until the app starts, so nothing typed before then is lost. */}
+      <fieldset disabled={!ready} className="min-w-0 space-y-5">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" error={errors.name}>
+            <input type="text" autoComplete="name" maxLength={120} {...input('name')} />
+          </Field>
+          <Field id="company" label="Company" optional>
+            <input type="text" autoComplete="organization" maxLength={160} {...input('company')} />
+          </Field>
+          <Field id="phone" label="Phone" error={errors.phone}>
+            <input type="tel" autoComplete="tel" maxLength={40} {...input('phone')} />
+          </Field>
+          <Field id="email" label="Email" error={errors.email}>
+            <input type="email" autoComplete="email" maxLength={200} {...input('email')} />
+          </Field>
+          <Field id="service" label="Product" error={errors.service}>
+            <select {...input('service')} onChange={(event) => chooseService(event.target.value)}>
+              <option value="">Choose a product</option>
+              {SERVICES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field id="quantity" label="Estimated Quantity" error={errors.quantity}>
+            <input type="number" inputMode="numeric" min="1" step="1" {...input('quantity')} />
+          </Field>
+          {showGarment ? (
+            <>
+              <Field id="garmentColors" label="Garment Color" optional>
                 <input
-                  type="checkbox"
-                  checked={values.placements.includes(name)}
-                  onChange={() => togglePlacement(name)}
-                  className="h-5 w-5 accent-flare-deep"
+                  type="text"
+                  placeholder="Black, heather gray"
+                  maxLength={300}
+                  {...input('garmentColors')}
                 />
-                {name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ) : null}
+              </Field>
+              <Field id="sizes" label="Sizes" optional>
+                <input
+                  type="text"
+                  placeholder="5 M, 10 L, 5 XL"
+                  maxLength={300}
+                  {...input('sizes')}
+                />
+              </Field>
+            </>
+          ) : null}
+        </div>
 
-      <QuoteFileField files={files} onChange={setFiles} />
+        {service?.placements.length ? (
+          <fieldset>
+            <legend className={LABEL}>
+              {service.garment ? 'Print Locations' : 'Location'}
+              <span className="font-400 text-ink-950/75"> (choose any)</span>
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {service.placements.map((name) => (
+                <label
+                  key={name}
+                  className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-ink-950/30 bg-white px-4 text-base text-ink-950 has-[:checked]:border-flare-deep"
+                >
+                  <input
+                    type="checkbox"
+                    checked={values.placements.includes(name)}
+                    onChange={() => togglePlacement(name)}
+                    className="h-5 w-5 accent-flare-deep"
+                  />
+                  {name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ) : null}
 
-      <Field id="neededBy" label="Date You Need It" optional className="sm:max-w-xs">
-        <input type="date" min={today()} {...input('neededBy')} />
-      </Field>
+        <QuoteFileField files={files} onChange={setFiles} />
 
-      <Field id="notes" label="Additional Instructions" optional>
-        <textarea rows={4} maxLength={4000} {...input('notes')} />
-      </Field>
+        <Field id="neededBy" label="Date You Need It" optional className="sm:max-w-xs">
+          <input type="date" min={ready ? today() : undefined} {...input('neededBy')} />
+        </Field>
 
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+        <Field id="notes" label="Additional Instructions" optional>
+          <textarea rows={4} maxLength={4000} {...input('notes')} />
+        </Field>
 
-      {problem ? (
-        <p role="alert" className="border-l-4 border-flare bg-white p-4 text-base text-ink-950">
-          {problem}
-        </p>
-      ) : null}
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
 
-      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending' : 'Send Quote Request'}
-        <ArrowRight className="h-4 w-4" aria-hidden />
-      </Button>
+        {problem ? (
+          <p role="alert" className="border-l-4 border-flare bg-white p-4 text-base text-ink-950">
+            {problem}
+          </p>
+        ) : null}
+
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={status === 'sending'}
+        >
+          {status === 'sending' ? 'Sending' : 'Send Quote Request'}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Button>
+      </fieldset>
     </form>
   );
 }

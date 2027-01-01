@@ -48,6 +48,8 @@ export default function AboutView() {
               width="988"
               height="718"
               sizes="(min-width: 1024px) 640px, 100vw"
+              eager
+              priority
               className="h-auto w-full"
             />
             <figcaption className="mt-2 text-base text-ink-950/75">

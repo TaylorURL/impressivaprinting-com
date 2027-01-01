@@ -10,13 +10,13 @@ export default function ServicesView() {
     <>
       <PageHeader
         kicker="Services"
-        title="What We"
-        accent="Make"
+        title="Printing & Embroidery"
+        accent="Services"
         lead="Pick a product to see what it is good for, the options and finished examples."
       />
       <section className="bg-paper-50 text-ink-950">
         <div className={`${WRAP} py-10 sm:py-14`}>
-          <ServiceGrid covers={covers} />
+          <ServiceGrid covers={covers} eagerCount={2} />
         </div>
       </section>
       <CallToAction />

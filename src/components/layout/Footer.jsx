@@ -6,9 +6,11 @@ import { SITE } from '@constants/site/SiteConstants.js';
 import { PrintMarks } from '@components/ui/PrintMarks.jsx';
 import Picture from '@components/ui/Picture.jsx';
 import SocialIcons from '@components/social/SocialIcons.jsx';
+import { useHydrated } from '@hooks/hydration/useHydrated.js';
 import { currentYear } from '@utils/format/FormatUtility.js';
 
 const PAGES = [
+  { label: 'All Services', to: ROUTES.products },
   { label: 'Our Work', to: ROUTES.work },
   { label: 'How to Order', to: ROUTES.ordering },
   { label: 'About', to: ROUTES.about },
@@ -21,6 +23,7 @@ const HEAD = 'font-head text-base font-700 text-paper-100';
 const LINK = 'inline-block py-1 text-base text-paper-100/85 hover:text-flare';
 
 export default function Footer({ children }) {
+  const hydrated = useHydrated();
   return (
     <footer className="relative bg-ink-950 pb-20 lg:pb-0">
       <PrintMarks className="h-2" />
@@ -99,7 +102,7 @@ export default function Footer({ children }) {
       <div className="border-t border-paper-100/10">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 text-sm text-paper-100/80 sm:px-8">
           <span>
-            © {currentYear()} {SITE.name}. All Rights Reserved
+            © {hydrated ? currentYear() : null} {SITE.name}. All Rights Reserved
           </span>
           <span className="flex gap-5">
             <Link to={ROUTES.privacy} className="py-1 hover:text-flare">

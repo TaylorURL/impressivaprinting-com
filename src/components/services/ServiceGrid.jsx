@@ -4,11 +4,16 @@ import { SERVICES } from '@constants/services/ServiceConstants.js';
 import { ROUTES } from '@constants/routes/RouteConstants.js';
 import ServiceCard from '@components/services/ServiceCard.jsx';
 
-export default function ServiceGrid({ covers = {} }) {
+export default function ServiceGrid({ covers = {}, eagerCount = 0 }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-      {SERVICES.map((service) => (
-        <ServiceCard key={service.id} service={service} cover={covers[service.id]} />
+      {SERVICES.map((service, i) => (
+        <ServiceCard
+          key={service.id}
+          service={service}
+          cover={covers[service.id]}
+          eager={i < eagerCount}
+        />
       ))}
       <Link
         to={ROUTES.quote}

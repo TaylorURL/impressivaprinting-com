@@ -3,7 +3,7 @@ import { NOT_FOUND_META, ORIGIN, PAGE_META, PRIVATE_META } from '@constants/seo/
 
 const PRIVATE_PREFIXES = [ROUTES.portal, ROUTES.admin, ROUTES.account];
 
-export function metaFor(pathname) {
+function metaFor(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (PRIVATE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
     return { ...PRIVATE_META, path };
@@ -13,7 +13,7 @@ export function metaFor(pathname) {
 }
 
 // Home is always the first crumb, and a service sits under the services page.
-export function breadcrumbFor(meta) {
+function breadcrumbFor(meta) {
   if (!meta.breadcrumb || meta.noindex) return null;
   const crumbs = [{ name: 'Home', item: `${ORIGIN}/` }];
   if (meta.service) crumbs.push({ name: 'Services', item: `${ORIGIN}${ROUTES.products}` });
@@ -29,7 +29,7 @@ export function breadcrumbFor(meta) {
   };
 }
 
-export function serviceSchemaFor(meta) {
+function serviceSchemaFor(meta) {
   if (!meta.service) return null;
   return {
     '@context': 'https://schema.org',
@@ -40,5 +40,28 @@ export function serviceSchemaFor(meta) {
     url: `${ORIGIN}${meta.path}`,
     provider: { '@id': `${ORIGIN}/#business` },
     areaServed: ['Pasadena, TX', 'Houston, TX'],
+  };
+}
+
+/**
+ * Everything in the head that changes from page to page. The build writes it into each file
+ * and RouteHead applies it on navigation. A null address means the tag is left out.
+ */
+export function headFor(pathname) {
+  const meta = metaFor(pathname);
+  const canonical = meta.noindex ? null : `${ORIGIN}${meta.path}`;
+  return {
+    title: meta.title,
+    canonical,
+    metas: [
+      ['name', 'description', meta.description],
+      ['name', 'robots', meta.noindex ? 'noindex, follow' : 'index, follow'],
+      ['property', 'og:title', meta.title],
+      ['property', 'og:description', meta.description],
+      ['property', 'og:url', canonical],
+      ['name', 'twitter:title', meta.title],
+      ['name', 'twitter:description', meta.description],
+    ],
+    schemas: [breadcrumbFor(meta), serviceSchemaFor(meta)].filter(Boolean),
   };
 }

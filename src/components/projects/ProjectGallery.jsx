@@ -3,7 +3,12 @@ import ProjectLightbox from '@components/projects/ProjectLightbox.jsx';
 import ProjectTile from '@components/projects/ProjectTile.jsx';
 
 // `crop` gives an even grid; without it each photo keeps its own shape in columns.
-export default function ProjectGallery({ projects, tone = 'paper', crop = false }) {
+export default function ProjectGallery({
+  projects,
+  tone = 'paper',
+  crop = false,
+  eagerFirst = false,
+}) {
   const [open, setOpen] = useState(-1);
   return (
     <>
@@ -16,7 +21,13 @@ export default function ProjectGallery({ projects, tone = 'paper', crop = false 
       >
         {projects.map((project, i) => (
           <div key={project.id} className={crop ? '' : 'mb-6 break-inside-avoid'}>
-            <ProjectTile project={project} tone={tone} crop={crop} onOpen={() => setOpen(i)} />
+            <ProjectTile
+              project={project}
+              tone={tone}
+              crop={crop}
+              eager={eagerFirst && i === 0}
+              onOpen={() => setOpen(i)}
+            />
           </div>
         ))}
       </div>

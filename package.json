@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/CriticalCSSService.js && node scripts/PaintFirstService.js",
+    "build": "vite build && node scripts/PrerenderPagesService.js && node scripts/CriticalCSSService.js && node scripts/PaintFirstService.js",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "node --test \"src/**/__tests__/*.test.js\"",
