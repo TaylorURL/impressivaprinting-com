@@ -5,6 +5,7 @@ import App from '@/App.jsx';
 import { preloadView } from '@constants/routes/ViewConstants.js';
 import { AuthProvider } from '@context/auth/AuthContext.jsx';
 import { startTracking } from '@/services/tracking/TrackingService.js';
+import { unwrapDetectedLinks } from '@utils/hydration/DetectedLinkUtility.js';
 import './styles/index.css';
 
 startTracking();
@@ -31,6 +32,7 @@ async function start() {
       () => false,
     );
     if (ready && window.impressivaAvif !== false) {
+      unwrapDetectedLinks(root);
       hydrateRoot(root, app);
       return;
     }

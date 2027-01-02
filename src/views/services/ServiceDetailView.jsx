@@ -92,8 +92,8 @@ export default function ServiceDetailView() {
           <div>
             <h2 className="font-head text-xl font-800 text-ink-950">Where We Work</h2>
             <p className="mt-3 text-lg leading-relaxed text-ink-950/85">
-              Our shop is at {SITE.address}. We take {service.name.toLowerCase()} orders from{' '}
-              {SITE.areas}.
+              Our shop is at <span>{SITE.address}</span>. We take {service.name.toLowerCase()}{' '}
+              orders from {SITE.areas}.
             </p>
           </div>
         </div>

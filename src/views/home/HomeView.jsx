@@ -35,7 +35,7 @@ function Hero() {
             <a href={SITE.phoneHref} className="hover:text-flare">
               {SITE.phone}
             </a>{' '}
-            · {SITE.hoursLine}
+            · <span>{SITE.hoursLine}</span>
           </p>
         </div>
         <div className="grid grid-cols-[1.55fr_1fr] gap-2 sm:gap-3">

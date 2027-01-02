@@ -90,7 +90,7 @@ export default function PrivacyView() {
 
       <LegalSection title="Contact">
         <LegalText>
-          {SITE.name}, {SITE.address}.{' '}
+          <span>{`${SITE.name}, ${SITE.address}`}</span>.{' '}
           <a className="text-flare underline underline-offset-4" href={SITE.phoneHref}>
             {SITE.phone}
           </a>
