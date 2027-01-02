@@ -83,7 +83,11 @@ export default function TermsView() {
 
       <LegalSection title="Contact">
         <LegalText>
-          {SITE.name}, {SITE.address}. {SITE.phone}.{' '}
+          {SITE.name}, {SITE.address}.{' '}
+          <a className="text-flare underline underline-offset-4" href={SITE.phoneHref}>
+            {SITE.phone}
+          </a>
+          .{' '}
           <a className="text-flare underline underline-offset-4" href={`mailto:${SITE.email}`}>
             {SITE.email}
           </a>

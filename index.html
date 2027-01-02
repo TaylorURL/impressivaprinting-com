@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07080a" />
+    <!-- iOS Safari wraps phone numbers, dates and addresses in links of its own before the app
+         starts, and the page then no longer matches what React expects. -->
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
 
     <!-- Browsers request files in the order they find them, so the hero photo (the largest
          thing on the first screen) comes first and the rest follow by importance. -->

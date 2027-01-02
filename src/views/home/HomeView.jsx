@@ -32,7 +32,10 @@ function Hero() {
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper-100/85">{SITE.blurb}</p>
           <ContactButtons className="mt-6" />
           <p className="mt-4 text-base text-paper-100/85">
-            {SITE.phone} · {SITE.hoursLine}
+            <a href={SITE.phoneHref} className="hover:text-flare">
+              {SITE.phone}
+            </a>{' '}
+            · {SITE.hoursLine}
           </p>
         </div>
         <div className="grid grid-cols-[1.55fr_1fr] gap-2 sm:gap-3">
